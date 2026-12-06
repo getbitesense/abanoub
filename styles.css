@@ -329,6 +329,8 @@ html[dir="rtl"] .contact-title{font-family:var(--display-ar);font-weight:800;fon
 }
 @media (max-width:760px){
   .burger{display:block;position:relative;z-index:52}
+  .brand{position:relative;z-index:49}
+  .header-tools{position:relative;z-index:51}
   .nav{
     position:fixed;inset:0;z-index:48;
     display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;
