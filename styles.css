@@ -328,19 +328,37 @@ html[dir="rtl"] .contact-title{font-family:var(--display-ar);font-weight:800;fon
   .sec-note{grid-column:1}
 }
 @media (max-width:760px){
-  .burger{display:block}
+  .burger{display:block;position:relative;z-index:52}
   .nav{
-    position:fixed;inset-inline:0;top:74px;z-index:45;
-    flex-direction:column;align-items:stretch;gap:0;
-    background:rgba(8,7,10,.97);backdrop-filter:blur(16px);
-    border-bottom:1px solid var(--line);
-    max-height:0;overflow:hidden;transition:max-height .35s ease;
-    padding-inline:clamp(20px,5vw,48px);
+    position:fixed;inset:0;z-index:48;
+    display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;
+    padding:96px clamp(22px,6vw,44px) 40px;
+    background:radial-gradient(130% 75% at 50% 0%,#1a060b 0%,#08070a 58%,#08070a 100%);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .32s ease,visibility .32s ease;
+    overflow-y:auto;
   }
-  .nav.is-open{max-height:360px;padding-block:8px 18px}
-  .nav a{padding-block:14px;border-bottom:1px solid var(--line-soft);font-size:16px}
-  .nav .nav-cta{border-radius:0;border:0;text-align:start;padding-inline:0}
-  .nav .nav-cta:hover{background:none;color:var(--red-lit)}
+  .nav.is-open{opacity:1;visibility:visible;pointer-events:auto}
+  .nav a{
+    padding-block:17px;border-bottom:1px solid var(--line-soft);
+    font-size:clamp(21px,6.2vw,27px);font-weight:500;color:var(--ink);
+    opacity:0;transform:translateY(16px);
+    transition:opacity .45s ease,transform .45s ease,color .2s;
+  }
+  .nav a::after{display:none}
+  .nav.is-open a{opacity:1;transform:none}
+  .nav.is-open a:nth-child(1){transition-delay:.06s}
+  .nav.is-open a:nth-child(2){transition-delay:.12s}
+  .nav.is-open a:nth-child(3){transition-delay:.18s}
+  .nav.is-open a:nth-child(4){transition-delay:.24s}
+  .nav.is-open a:nth-child(5){transition-delay:.30s}
+  .nav .nav-cta{
+    margin-top:28px;border:0;border-radius:999px;padding:17px 24px;
+    text-align:center;background:var(--red);color:#fff;font-size:18px;font-weight:500;
+    border-bottom:0;
+  }
+  .nav .nav-cta:hover{background:var(--red-lit);color:#fff}
+  body.menu-open{overflow:hidden}
   .brand-sub{display:none}
   .hero{padding-top:112px}
   .hero-facts{gap:14px 22px;font-size:12.5px}
