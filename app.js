@@ -232,6 +232,17 @@
     revealItems.forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  /* ---------------- service visuals: run only while on screen ---------------- */
+
+  var menu = document.querySelector('.menu');
+  if (menu && 'IntersectionObserver' in window) {
+    var mo = new IntersectionObserver(function (entries) {
+      var seen = entries.some(function (e) { return e.isIntersecting; });
+      menu.classList.toggle('is-live', seen);
+    }, { rootMargin: '160px 0px' });
+    mo.observe(menu);
+  }
+
   /* ---------------- parallax ---------------- */
 
   var parallaxItems = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));

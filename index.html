@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__abReady)document.documentElement.classList.remove("js");},3000);</script>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -54,6 +54,7 @@
   <section class="hero">
     <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
     <div class="wrap hero-inner">
+      <div class="hero-3d" id="hero3d" aria-hidden="true"><canvas id="spark3d"></canvas></div>
       <p class="eyebrow reveal">
         <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 6.2 5.1 10.6 11.3 11.3C17.1 12 12.7 16.4 12 22.6 11.3 16.4 6.9 12 .7 11.3 6.9 10.6 11.3 6.2 12 0Z"/></svg>
         <span data-ar="ماركتنج · هوية بصرية · محتوى" data-en="Marketing · Visual identity · Content">ماركتنج · هوية بصرية · محتوى</span>
@@ -102,7 +103,19 @@
             <p><span data-ar="قص وإيقاع، كابشن، تصحيح ألوان، وساوند ديزاين. ريلز، إعلانات، وفيديوهات تعريفية." data-en="Cutting and pacing, captions, colour correction and sound design. Reels, ads and intro videos.">قص وإيقاع، كابشن، تصحيح ألوان، وساوند ديزاين. ريلز، إعلانات، وفيديوهات تعريفية.</span></p>
             <p class="tags"><span data-ar="ريلز · إعلانات · فيديو تعريفي" data-en="Reels · Ads · Intro videos">ريلز · إعلانات · فيديو تعريفي</span></p>
           </div>
-          <span class="menu-price" aria-hidden="true">▶</span>
+          <div class="menu-motion">
+            <svg class="mg mg--video" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
+              <rect class="mg-frame" x="28" y="16" width="184" height="64" rx="8"/>
+              <rect class="mg-thumb" x="36" y="24" width="168" height="48" rx="5"/>
+              <rect class="mg-thumb" x="36" y="24" width="168" height="48" rx="5"/>
+              <rect class="mg-thumb" x="36" y="24" width="168" height="48" rx="5"/>
+              <rect class="mg-clip" x="28" y="100" width="72" height="16" rx="4"/>
+              <rect class="mg-clip" x="104" y="100" width="76" height="16" rx="4"/>
+              <rect class="mg-clip" x="184" y="100" width="28" height="16" rx="4"/>
+              <rect class="mg-pick" x="26" y="97" width="76" height="22" rx="7"/>
+              <rect class="mg-playhead" x="28" y="92" width="2" height="30" rx="1"/>
+            </svg>
+          </div>
         </li>
 
         <li class="menu-item reveal">
@@ -112,7 +125,16 @@
             <p><span data-ar="بوستات، بانرات، كروت، أغلفة، ومواد مطبوعة ورقمية، بشكل متناسق مع البراند." data-en="Posts, banners, cards, covers, print and digital material, all consistent with the brand.">بوستات، بانرات، كروت، أغلفة، ومواد مطبوعة ورقمية، بشكل متناسق مع البراند.</span></p>
             <p class="tags"><span data-ar="سوشيال · مطبوعات · بانرات" data-en="Social · Print · Banners">سوشيال · مطبوعات · بانرات</span></p>
           </div>
-          <span class="menu-price" aria-hidden="true">◧</span>
+          <div class="menu-motion">
+            <svg class="mg mg--design" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
+              <circle class="mg-ring" cx="120" cy="70" r="40"/>
+              <path class="mg-arc" d="M120 30 A40 40 0 0 1 160 70"/>
+              <rect class="mg-square" x="101" y="51" width="38" height="38" rx="9"/>
+              <circle class="mg-dot" cx="120" cy="70" r="5"/>
+              <path class="mg-draw" d="M22 114 C 58 114, 58 26, 96 26"/>
+              <path class="mg-draw d2" d="M218 26 C 182 26, 182 114, 144 114"/>
+            </svg>
+          </div>
         </li>
 
         <li class="menu-item reveal">
@@ -122,7 +144,28 @@
             <p><span data-ar="عروض تقديمية من الصفر: هيكل، سرد، سلايدات، وانتقالات تخلي العرض يتشاف." data-en="Decks built from scratch: structure, narrative, slides and transitions people actually watch.">عروض تقديمية من الصفر: هيكل، سرد، سلايدات، وانتقالات تخلي العرض يتشاف.</span></p>
             <p class="tags"><span data-ar="هيكل · سرد · سلايدات" data-en="Structure · Narrative · Slides">هيكل · سرد · سلايدات</span></p>
           </div>
-          <span class="menu-price" aria-hidden="true">▤</span>
+          <div class="menu-motion">
+            <svg class="mg mg--slides" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
+              <g class="mg-slide s3">
+                <rect class="card" x="62" y="30" width="116" height="72" rx="8"/>
+                <rect class="bar" x="76" y="46" width="42" height="6" rx="3"/>
+                <rect class="bar" x="76" y="60" width="70" height="6" rx="3"/>
+              </g>
+              <g class="mg-slide s2">
+                <rect class="card" x="62" y="30" width="116" height="72" rx="8"/>
+                <rect class="bar" x="76" y="44" width="52" height="6" rx="3"/>
+                <rect class="bar" x="76" y="58" width="82" height="6" rx="3"/>
+                <rect class="bar" x="76" y="72" width="34" height="6" rx="3"/>
+              </g>
+              <g class="mg-slide s1">
+                <rect class="card" x="62" y="30" width="116" height="72" rx="8"/>
+                <rect class="bar red" x="76" y="44" width="34" height="7" rx="3"/>
+                <rect class="bar" x="76" y="58" width="88" height="6" rx="3"/>
+                <rect class="bar" x="76" y="71" width="64" height="6" rx="3"/>
+                <rect class="bar red" x="76" y="84" width="26" height="9" rx="4"/>
+              </g>
+            </svg>
+          </div>
         </li>
 
         <li class="menu-item reveal">
@@ -132,7 +175,16 @@
             <p><span data-ar="الاسم، الرسالة، الشخصية، النبرة، والجمهور. البراند بيبدأ من الكلام قبل اللوجو." data-en="Name, message, personality, tone of voice and audience. A brand starts with the words before the logo.">الاسم، الرسالة، الشخصية، النبرة، والجمهور. البراند بيبدأ من الكلام قبل اللوجو.</span></p>
             <p class="tags"><span data-ar="استراتيجية · رسالة · نبرة" data-en="Strategy · Message · Tone">استراتيجية · رسالة · نبرة</span></p>
           </div>
-          <span class="menu-price" aria-hidden="true">✳</span>
+          <div class="menu-motion">
+            <svg class="mg mg--brand" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
+              <rect class="mg-block b1" x="65" y="44" width="34" height="24" rx="5"/>
+              <rect class="mg-block b2" x="103" y="44" width="34" height="24" rx="5"/>
+              <rect class="mg-block b3" x="141" y="44" width="34" height="24" rx="5"/>
+              <rect class="mg-block b4" x="65" y="72" width="34" height="24" rx="5"/>
+              <rect class="mg-block b5" x="103" y="72" width="34" height="24" rx="5"/>
+              <rect class="mg-block b6 red" x="141" y="72" width="34" height="24" rx="5"/>
+            </svg>
+          </div>
         </li>
 
         <li class="menu-item reveal">
@@ -142,7 +194,15 @@
             <p><span data-ar="لوجو، ألوان، خطوط، شبكة، أيقونات، ودليل استخدام كامل." data-en="Logo, colours, type, grid, icons and a complete usage guide.">لوجو، ألوان، خطوط، شبكة، أيقونات، ودليل استخدام كامل.</span></p>
             <p class="tags"><span data-ar="لوجو · ألوان · دليل هوية" data-en="Logo · Colours · Brand guide">لوجو · ألوان · دليل هوية</span></p>
           </div>
-          <span class="menu-price" aria-hidden="true">◉</span>
+          <div class="menu-motion">
+            <svg class="mg mg--id" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
+              <circle class="mg-ring" cx="120" cy="60" r="40"/>
+              <circle class="mg-core" cx="120" cy="60" r="29"/>
+              <circle class="mg-sw w1" cx="98" cy="118" r="7"/>
+              <circle class="mg-sw w2" cx="120" cy="118" r="7"/>
+              <circle class="mg-sw w3" cx="142" cy="118" r="7"/>
+            </svg>
+          </div>
         </li>
 
         <li class="menu-item reveal">
@@ -152,7 +212,14 @@
             <p><span data-ar="أفكار محتوى، هوكس، سكريبتات فيديو، وخطة نشر." data-en="Content ideas, hooks, video scripts and a publishing plan.">أفكار محتوى، هوكس، سكريبتات فيديو، وخطة نشر.</span></p>
             <p class="tags"><span data-ar="هوكس · سكريبت · خطة نشر" data-en="Hooks · Scripts · Publishing plan">هوكس · سكريبت · خطة نشر</span></p>
           </div>
-          <span class="menu-price" aria-hidden="true">✎</span>
+          <div class="menu-motion">
+            <svg class="mg mg--script" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
+              <rect class="mg-line l1" x="40" y="34" width="160" height="9" rx="4"/>
+              <rect class="mg-line l2" x="40" y="56" width="122" height="9" rx="4"/>
+              <rect class="mg-line l3" x="40" y="78" width="142" height="9" rx="4"/>
+              <rect class="mg-caret" x="40" y="100" width="3" height="14" rx="1.5"/>
+            </svg>
+          </div>
         </li>
       </ol>
 
@@ -263,7 +330,8 @@
   </div>
 </footer>
 
-<script src="work.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="work.js?v=4"></script>
+<script src="app.js?v=4"></script>
+<script type="module" src="sparkle3d.js?v=4"></script>
 </body>
 </html>
