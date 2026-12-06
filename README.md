@@ -34,6 +34,8 @@ Keep text pairs short: Arabic first, English second. No client names or results 
 
 ## Deploying
 
+`index.html` links the assets with a `?v=` number. Bump it whenever you change `styles.css`, `app.js` or `work.js` so browsers that cached the old file pick up the new one.
+
 Pages is set to `main` / root. Pushing to `main` publishes in about a minute.
 
 The account is `getbitesense`. This repo has a deploy key (`instinct site deploy key 2026-12-07`) with write access, but the private key was generated inside an ephemeral sandbox, so a later run needs to generate a new key and add it under Settings → Deploy keys (Allow write access), then push with:
