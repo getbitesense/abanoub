@@ -70,6 +70,7 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
 
     var done = false, endSpeaking = null;
     function dismiss() {
+      if (audio && !audio.paused) { try { audio.pause(); } catch (e) {} }
       box.classList.add('is-out');
       document.body.classList.remove('is-entry');
       window.setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 560);
