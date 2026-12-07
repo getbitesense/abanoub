@@ -287,44 +287,5 @@
     }, { passive: true });
   }
 
-  /* ---------------- copy email ---------------- */
-
-  var copyBtn = document.getElementById('copyEmail');
-  if (copyBtn) {
-    var label = copyBtn.querySelector('.copy-label');
-    var resetTimer = null;
-    copyBtn.addEventListener('click', function () {
-      var value = copyBtn.getAttribute('data-copy') || '';
-      var done = function () {
-        if (!label) return;
-        var ar = html.getAttribute('lang') === 'ar';
-        label.textContent = ar ? 'اتنسخ ✓' : 'Copied ✓';
-        copyBtn.classList.add('is-done');
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(function () {
-          label.textContent = ar ? 'انسخ الإيميل' : 'Copy email';
-          copyBtn.classList.remove('is-done');
-        }, 2200);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done).catch(function () { fallback(value, done); });
-      } else {
-        fallback(value, done);
-      }
-    });
-  }
-
-  function fallback(value, done) {
-    var ta = document.createElement('textarea');
-    ta.value = value;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) {}
-    document.body.removeChild(ta);
-  }
-
   window.__abReady = true;
 })();

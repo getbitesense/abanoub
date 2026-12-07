@@ -8,7 +8,7 @@ Static site, no build step. GitHub Pages serves `main` from the repo root.
 
 - `index.html` — the page. Every visible string carries `data-ar` / `data-en`; the language toggle swaps them and flips `dir`.
 - `styles.css` — all styling. Brand: background `#08070a`, red `#C80000`, Instrument Serif for Latin headlines, Noto Kufi Arabic for Arabic headlines, IBM Plex Sans Arabic for body.
-- `app.js` — language toggle, mobile menu, scroll reveals, parallax, card tilt, scroll progress, copy-email, and the switch that runs the service motion graphics only while the menu is on screen.
+- `app.js` — language toggle, mobile menu, scroll reveals, parallax, card tilt, scroll progress, and the switch that runs the service motion graphics only while the menu is on screen.
 - `sparkle3d.js` — the real 3D sparkle in the hero. Loads three.js from a CDN only when the canvas is about to be seen, stops drawing off-screen, and does nothing under prefers-reduced-motion. Hidden under 1024px.
 - `work.js` — the work/portfolio items. This is the only file to touch when adding real work.
 - The six service motion graphics are inline SVG in `index.html` (`.mg--video`, `.mg--design`, `.mg--slides`, `.mg--brand`, `.mg--id`, `.mg--script`) animated from `styles.css`. Their base states are the finished compositions, so they still read with animation off.
