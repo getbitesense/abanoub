@@ -863,6 +863,7 @@ html[dir="rtl"] .hero-hello{font-family:var(--display-ar);font-style:normal;font
   opacity:0;transition:transform 1.05s cubic-bezier(.16,.84,.24,1),opacity .8s ease;
 }
 html[dir="rtl"] .hero-inner > .hero-greet{transform:translateX(-64%)}
+html[dir="rtl"] .hero-inner > .hero-greet.in{transform:none}
 .hero-inner > .hero-greet.in{opacity:1;transform:none}
 .hero-greet img{display:block;height:100%;width:auto;filter:drop-shadow(0 26px 46px rgba(0,0,0,.5)) saturate(1.03) contrast(1.02) brightness(1.05)}
 .hero-greet::before{
@@ -877,6 +878,7 @@ html[dir="rtl"] .hero-inner > .hero-greet{transform:translateX(-64%)}
     margin:0;transform:translateX(45%);
   }
   html[dir="rtl"] .hero-inner > .hero-greet{transform:translateX(-45%)}
+  html[dir="rtl"] .hero-inner > .hero-greet.in{transform:none}
   .hero-inner > .hero-greet.in{transform:none}
 }
 @media (max-width:760px){
