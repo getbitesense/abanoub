@@ -837,3 +837,6 @@ html[dir="rtl"] .hero-hello{font-family:var(--display-ar);font-style:normal;font
   .ab-modal-copy{max-height:52%;padding-bottom:26px}
   .ab-modal-media{object-fit:contain}
 }
+@media (max-width:1023px){
+  .hero-title{width:auto}
+}
