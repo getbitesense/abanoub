@@ -124,7 +124,7 @@
     var skip = document.getElementById('entrySkip');
     var go = document.getElementById('entryGo');
     var hint = document.getElementById('entryHint');
-    var done = false, started = false, audio = null, guard = null, auto = null;
+    var closed = false, played = false, audio = null, guard = null, auto = null;
 
     document.body.classList.add('is-entry');
 
@@ -141,42 +141,48 @@
     }
     warm();
 
-    function dismiss() {
-      if (done) return;
-      done = true;
+    /* closing the overlay never touches the sound; the visitor can still hear it after the site opens */
+    function closeEntry() {
       if (guard) { clearTimeout(guard); guard = null; }
       if (auto) { clearTimeout(auto); auto = null; }
-      if (audio && !audio.paused && !audio.ended) { try { audio.pause(); } catch (e) {} }
+      if (closed || !box.parentNode) return;
+      closed = true;
       box.classList.add('is-out');
       document.body.classList.remove('is-entry');
       setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 600);
     }
+    function stopSound() {
+      played = true;
+      if (audio && !audio.paused) { try { audio.pause(); } catch (e) {} }
+      closeEntry();
+    }
 
-    /* one sound, started by the first thing the visitor does anywhere on the page */
+    /* one voice, started by the first thing the visitor does anywhere on the page */
     function startSound(how) {
-      if (done || started) return;
-      started = true;
-      if (auto) { clearTimeout(auto); auto = null; }   /* the auto-open never cuts the voice */
+      if (played) return;
+      if (audio && !audio.paused) return;
+      if (auto) { clearTimeout(auto); auto = null; }
       if (hint) hint.style.opacity = '0';
 
       var a = warm();
       var p = a.play();                                 /* inside the gesture when there is one */
       if (p && p.then) {
         p.then(function () {
+          played = true;
           window.__entry = 'playing:' + how;
-          a.addEventListener('ended', dismiss);
+          a.addEventListener('ended', closeEntry);
           var dur = (a.duration && isFinite(a.duration) && a.duration > 0) ? a.duration : 12;
-          guard = setTimeout(dismiss, Math.round((dur + 2) * 1000));
+          guard = setTimeout(closeEntry, Math.round((dur + 2) * 1000));
         }).catch(function (err) {
-          /* the browser refused this attempt: let the next gesture try again */
+          /* the browser refused this attempt: the next gesture tries again */
           window.__entry = 'retry:' + (err && err.name ? err.name : 'error');
-          started = false;
           if (hint) hint.style.opacity = '';
         });
       } else {
+        played = true;
         window.__entry = 'playing:' + how;
-        a.addEventListener('ended', dismiss);
-        guard = setTimeout(dismiss, 13000);
+        a.addEventListener('ended', closeEntry);
+        guard = setTimeout(closeEntry, 13000);
       }
     }
 
@@ -184,11 +190,10 @@
       if (e.target.closest('#entrySkip') || e.target.closest('#entryGo')) return;
       startSound('tap');
     });
-    if (skip) skip.addEventListener('click', function (e) { e.stopPropagation(); dismiss(); });
-    if (go) go.addEventListener('click', function (e) { e.stopPropagation(); dismiss(); });
+    if (skip) skip.addEventListener('click', function (e) { e.stopPropagation(); stopSound(); });
+    if (go) go.addEventListener('click', function (e) { e.stopPropagation(); stopSound(); });
     document.addEventListener('keydown', function (e) {
-      if (done) return;
-      if (e.key === 'Escape') dismiss();
+      if (e.key === 'Escape') { stopSound(); return; }
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startSound('key'); }
     });
 
@@ -196,10 +201,10 @@
     ['pointerdown', 'touchstart', 'touchend', 'touchmove', 'wheel', 'mousewheel', 'keydown', 'scroll'].forEach(function (ev) {
       window.addEventListener(ev, function () { startSound('gesture:' + ev); }, { passive: true });
     });
-    /* and if the browser happens to allow it, it starts on its own with no gesture at all */
+    /* and if the browser happens to allow it, it starts with no gesture at all */
     setTimeout(function () { startSound('autoplay'); }, 350);
-    /* nobody gets stuck behind it */
-    auto = setTimeout(function () { if (!started) dismiss(); }, 7000);
+    /* nobody gets stuck behind the overlay */
+    auto = setTimeout(function () { if (!played) closeEntry(); }, 7000);
   })();
 
   /* ---------------------------------------------------------------- works */
