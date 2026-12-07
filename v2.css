@@ -238,7 +238,6 @@ html[dir="rtl"] .btn svg:not(.i-wa){transform:scaleX(-1)}
 .hero-figure img{
   height:clamp(240px,56vh,560px);width:auto;max-width:100%;position:relative;z-index:2;
   filter:drop-shadow(0 30px 60px rgba(0,0,0,.75));
-  transform:translateY(2%);
 }
 .hero-figure-glow{
   position:absolute;bottom:6%;inset-inline-start:50%;transform:translateX(-50%);
