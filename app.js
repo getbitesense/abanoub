@@ -99,14 +99,14 @@
   /* ---------------- marquee ---------------- */
 
   var MARQUEE = [
-    ['مونتاج فيديو', 'Video editing'],
+    ['إدارة سوشيال ميديا', 'Social media management'],
+    ['استراتيجية محتوى', 'Content strategy'],
     ['تصميم جرافيك', 'Graphic design'],
+    ['مونتاج فيديو', 'Video editing'],
     ['بريزنتيشن', 'Presentations'],
-    ['هوية بصرية', 'Visual identity'],
-    ['بناء براند', 'Brand building'],
-    ['سكريبتات', 'Scripts'],
-    ['أفكار محتوى', 'Content ideas'],
-    ['موشن جرافيك', 'Motion graphics']
+    ['كوبي وسيو', 'Copy and SEO'],
+    ['تحليل أداء', 'Performance analysis'],
+    ['بناء مواقع', 'Website building']
   ];
 
   function renderMarquee() {
