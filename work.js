@@ -23,7 +23,7 @@
 window.WORK_ITEMS = [
   {
     art: 'identity',
-    image: 'assets/work/jew-bracelet.webp',
+    image: 'assets/work/jew-bracelet-v2.webp',
     video: '',
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
@@ -36,7 +36,7 @@ window.WORK_ITEMS = [
   },
   {
     art: 'identity',
-    image: 'assets/work/jew-necklace.webp',
+    image: 'assets/work/jew-necklace-v2.webp',
     video: '',
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
