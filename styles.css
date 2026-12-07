@@ -547,7 +547,8 @@ html[dir="rtl"] .contact-title{font-family:var(--display-ar);font-weight:800;fon
   .nav .nav-cta:hover{background:var(--red-lit);color:#fff}
   body.menu-open{overflow:hidden}
   .brand-sub{display:none}
-  .header-tools .mute-toggle{position:static;width:34px;height:34px;bottom:auto;inset-inline-start:auto}
+  .header-tools .entry.is-speaking .entry-actions,.entry.is-speaking .entry-skip{opacity:0;pointer-events:none;transition:opacity .35s ease}
+.mute-toggle{position:static;width:34px;height:34px;bottom:auto;inset-inline-start:auto}
   .header-tools .mute-toggle svg{width:15px;height:15px}
   .hero{padding-top:112px}
   .hero-facts{gap:14px 22px;font-size:12.5px}
@@ -858,19 +859,25 @@ html[dir="rtl"] .hero-hello{font-family:var(--display-ar);font-style:normal;font
 /* hero greeting clip: white-background render kept inside a deliberate rounded frame */
 .hero-inner > .hero-greet{
   position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);
-  width:min(20vw,250px);margin:0;background:none;border:0;overflow:visible;z-index:0;
+  width:min(26vw,300px);margin:0;background:none;border:0;overflow:hidden;z-index:0;
+  aspect-ratio:4/5;border-radius:22px;
+}
+/* close framing: head and hands, not the whole body */
+.hero-inner > .hero-greet::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(125% 85% at 50% 6%,rgba(6,5,8,.62),rgba(6,5,8,.18) 46%,transparent 72%);
 }
 .hero-greet::before{
   content:"";position:absolute;inset:-14% -22% -8%;border-radius:50%;
   background:radial-gradient(circle,rgba(200,0,0,.5),rgba(200,0,0,.12) 48%,transparent 70%);
   filter:blur(18px);z-index:-1;
 }
-.hero-greet-video{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 40px rgba(0,0,0,.55))}
-.hero-greet-video img{display:block;width:100%}
+.hero-greet-video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 6%;transform:scale(1.35);transform-origin:50% 8%;filter:drop-shadow(0 26px 40px rgba(0,0,0,.55)) saturate(.92) contrast(.94)}
+.hero-greet-video img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 6%;transform:scale(1.35);transform-origin:50% 8%}
 .hero-3d{display:none}          /* the greeting replaces the 3D mark in the hero */
 @media (max-width:1023px){
   .hero{padding-block:clamp(78px,11vh,110px) clamp(44px,7vw,72px)}
-  .hero-inner > .hero-greet{position:static;transform:none;width:min(56vw,230px);margin:2px auto 10px}
+  .hero-inner > .hero-greet{position:static;transform:none;width:min(62vw,260px);margin:2px auto 10px}
 
 }
 

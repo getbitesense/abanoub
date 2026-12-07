@@ -15,7 +15,7 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
         audio = document.createElement('audio');
         audio.preload = 'none';
         audio.loop = false;
-        audio.src = 'assets/welcome-' + (isAr() ? 'ar' : 'en') + '-v2.mp3?v=2';
+        audio.src = 'assets/welcome-' + (isAr() ? 'ar' : 'en') + '-v3.mp3?v=3';
         audio.style.display = 'none';
         document.body.appendChild(audio);
       }
@@ -64,7 +64,13 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
       if (done) return;
       done = true;
       set(ENTERED, '1');
-      if (withSound) playWelcome();
+      if (withSound) {
+        playWelcome();
+        box.classList.add('is-speaking');
+        window.setTimeout(function () { box.classList.add('is-out'); }, 2600);
+        window.setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); document.body.classList.remove('is-entry'); }, 3100);
+        return;
+      }
       box.classList.add('is-out');
       document.body.classList.remove('is-entry');
       window.setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 500);
