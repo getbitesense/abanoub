@@ -858,27 +858,29 @@ html[dir="rtl"] .hero-hello{font-family:var(--display-ar);font-style:normal;font
 /* hero greeting clip: white-background render kept inside a deliberate rounded frame */
 .hero-inner > .hero-greet{
   position:absolute;inset-inline-end:0;bottom:0;top:auto;transform:translateX(64%);
-  width:auto;height:min(38vh,360px);margin:0;margin-inline-end:min(0px,calc((100vw - 100%) / -2));padding:0;background:none;border:0;overflow:visible;z-index:0;
+  width:auto;height:min(76vh,680px);margin:0;
+  margin-inline-end:calc(min(0px,calc((100vw - 100%) / -2)) - 3.5vw);
+  padding:0;background:none;border:0;overflow:visible;z-index:0;
   opacity:0;transition:transform 1.05s cubic-bezier(.16,.84,.24,1),opacity .8s ease;
 }
-html[dir="rtl"] .hero-inner > .hero-greet{inset-inline-end:auto;inset-inline-start:0;transform:translateX(-64%)}
+html[dir="rtl"] .hero-inner > .hero-greet{
+  inset-inline-end:auto;inset-inline-start:0;margin-inline-end:0;
+  margin-inline-start:calc(min(0px,calc((100vw - 100%) / -2)) - 3.5vw);transform:translateX(-64%);
+}
 .hero-inner > .hero-greet.in{opacity:1;transform:none}
-.hero-greet img{display:block;height:100%;width:auto;filter:drop-shadow(0 26px 46px rgba(0,0,0,.48)) saturate(1.03) contrast(1.02) brightness(1.05)}
+.hero-greet img{display:block;height:100%;width:auto;filter:drop-shadow(0 26px 46px rgba(0,0,0,.5)) saturate(1.03) contrast(1.02) brightness(1.05)}
 .hero-greet::before{
-  content:"";position:absolute;inset:auto -8% 3% -12%;height:58%;border-radius:50%;z-index:-1;
-  background:radial-gradient(circle,rgba(200,0,0,.40),rgba(200,0,0,.10) 50%,transparent 72%);filter:blur(26px);
+  content:"";position:absolute;inset:auto -12% 1% -18%;height:40%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(200,0,0,.38),rgba(200,0,0,.09) 50%,transparent 72%);filter:blur(26px);
 }
 .hero-3d{display:none}          /* the greeting figure replaces the 3D mark in the hero */
 @media (max-width:1023px){
   .hero{padding-block:clamp(74px,10vh,104px) clamp(44px,7vw,72px)}
   .hero-inner > .hero-greet{
-    position:relative;top:auto;bottom:auto;inset-inline-end:auto;height:auto;width:min(44vw,190px);
-    margin:0 -10% 6px auto;transform:translateX(30%);
-    -webkit-mask-image:linear-gradient(to bottom,#000 84%,rgba(0,0,0,.55) 96%,transparent);
-    mask-image:linear-gradient(to bottom,#000 84%,rgba(0,0,0,.55) 96%,transparent);
+    position:absolute;top:auto;bottom:0;inset-inline-end:0;height:min(50vh,430px);width:auto;
+    margin:0;margin-inline-end:-5vw;transform:translateX(45%);
   }
-  .hero-greet img{width:100%;height:auto}
-  html[dir="rtl"] .hero-inner > .hero-greet{margin:0 auto 6px -10%;transform:translateX(-30%)}
+  html[dir="rtl"] .hero-inner > .hero-greet{margin-inline-end:0;margin-inline-start:-5vw;transform:translateX(-45%)}
   .hero-inner > .hero-greet.in{transform:none}
 }
 @media (prefers-reduced-motion:reduce){ .hero-inner > .hero-greet{transition:none} }
@@ -920,13 +922,13 @@ body.is-entry .hero-title .line-inner{animation-play-state:paused}
   body.is-entry .hero-title .line-inner{animation-play-state:running}
 }
 
-/* entry moment: the still figure leans in from the side edge */
+/* entry moment: the whole figure steps in from the side edge */
 .entry{justify-content:center}
-.entry-body{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vw,26px);text-align:center;max-width:620px;padding:24px;z-index:2;margin-inline-end:min(32vw,420px)}
+.entry-body{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vw,26px);text-align:center;max-width:620px;padding:24px;z-index:2;margin-inline-end:min(30vw,400px)}
 .entry-figure{
-  position:absolute;inset-block-end:0;inset-inline-end:0;height:min(72vh,600px);width:auto;z-index:1;
+  position:absolute;inset-block-end:0;inset-inline-end:0;height:min(78vh,640px);width:auto;z-index:1;
   pointer-events:none;opacity:0;transform:translateX(104%);
-  transition:transform .74s cubic-bezier(.16,.84,.24,1),opacity .5s ease;
+  transition:transform .8s cubic-bezier(.16,.84,.24,1),opacity .5s ease;
 }
 html[dir="rtl"] .entry-figure{inset-inline-end:auto;inset-inline-start:0;transform:translateX(-104%)}
 .entry.is-speaking .entry-figure{opacity:1;transform:none}
@@ -936,8 +938,8 @@ html[dir="rtl"] .entry-figure{inset-inline-end:auto;inset-inline-start:0;transfo
 .entry.is-speaking .entry-skip{opacity:.55;pointer-events:auto;transition:opacity .35s ease}
 .entry.is-speaking .entry-skip:hover{opacity:1}
 @media (max-width:760px){
-  .entry{justify-content:flex-start;padding-top:15vh}
+  .entry{justify-content:flex-start;padding-top:14vh}
   .entry-body{margin-inline-end:0;max-width:none}
-  .entry-figure{height:min(44vh,330px);inset-inline-end:-6%}
-  html[dir="rtl"] .entry-figure{inset-inline-start:-6%}
+  .entry-figure{height:min(54vh,440px);inset-inline-end:-4vw}
+  html[dir="rtl"] .entry-figure{inset-inline-start:-4vw}
 }
