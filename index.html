@@ -29,7 +29,7 @@ document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"l
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v2.css?v=2">
+<link rel="stylesheet" href="v2.css?v=4">
 </head>
 <body>
 
@@ -294,11 +294,51 @@ document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"l
     </div>
   </section>
 
-  <!-- ============ 06 contact ============ -->
-  <section class="section contact" id="contact">
+  <!-- ============ 06 animated email ============ -->
+  <section class="section section-alt" id="email-signature">
     <div class="wrap">
       <header class="sec-head">
         <span class="sec-num" aria-hidden="true">06</span>
+        <div>
+          <h2 class="sec-title"><span data-ar="إيميل متحرك" data-en="Animated email signature">إيميل متحرك</span></h2>
+          <p class="sec-note"><span data-ar="حاجة صغيرة في آخر الإيميل بتغيّر أول انطباع." data-en="A small thing at the end of an email that changes the first impression.">حاجة صغيرة في آخر الإيميل بتغيّر أول انطباع.</span></p>
+        </div>
+      </header>
+
+      <div class="email-feature">
+        <div class="email-feature-visual reveal">
+          <span class="email-avatar email-avatar--lg" aria-hidden="true">
+            <img class="avatar-layer avatar-portrait" src="assets/avatar-portrait.webp" alt="" width="240" height="240">
+            <img class="avatar-layer avatar-logo" src="assets/avatar-logo.webp" alt="" width="240" height="240">
+          </span>
+        </div>
+        <div class="email-feature-copy reveal">
+          <span class="email-offer-tag"><span class="email-offer-dot" aria-hidden="true"></span><span data-ar="خدمة متاحة" data-en="Available as a service">خدمة متاحة</span></span>
+          <p class="email-offer-line"><span data-ar="الإيميل اللي شايفه مش صورة بس: الصورة الأول، وبعدها اللوجو، في حركة واحدة، وبيعيد نفسه لوحده." data-en="What you are looking at is not just a picture: the photo first, then the logo, in one motion, looping on its own.">الإيميل اللي شايفه مش صورة بس: الصورة الأول، وبعدها اللوجو، في حركة واحدة، وبيعيد نفسه لوحده.</span></p>
+          <p class="email-offer-line"><span data-ar="إيميلك يقدر يبقى بالشكل ده كمان، سواء شركتك ليها هوية بصرية جاهزة، أو عايز تعمل لوجو أو رمز ليك يخليك مختلف." data-en="Yours can look like this too, whether your company already has a visual identity, or you want a logo or a symbol of your own that sets you apart.">إيميلك يقدر يبقى بالشكل ده كمان، سواء شركتك ليها هوية بصرية جاهزة، أو عايز تعمل لوجو أو رمز ليك يخليك مختلف.</span></p>
+          <p class="email-offer-say"><span data-ar="عايز إيميلك يبقى بالشكل ده؟ الخدمة متاحة." data-en="Want your email to look like this? The service is available.">عايز إيميلك يبقى بالشكل ده؟ الخدمة متاحة.</span></p>
+          <a class="btn btn-solid" href="#contact"><span data-ar="اطلبه" data-en="Ask for it">اطلبه</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ numbers band ============ -->
+  <section class="band" id="numbers" aria-labelledby="bandTitle">
+    <div class="wrap">
+      <div class="band-head">
+        <span class="band-kicker"><span class="dot" aria-hidden="true"></span><span data-ar="بأرقام الصفحة" data-en="In numbers">بأرقام الصفحة</span></span>
+        <h2 class="band-title" id="bandTitle"><span data-ar="كل رقم هنا محسوب من الشغل اللي فوق، مفيش رقم من برّه." data-en="Every number here is counted from the work above. Nothing from outside.">كل رقم هنا محسوب من الشغل اللي فوق، مفيش رقم من برّه.</span></h2>
+      </div>
+      <div class="gauges" id="gauges"></div>
+    </div>
+  </section>
+
+  <!-- ============ 07 contact ============ -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num" aria-hidden="true">07</span>
         <div><h2 class="sec-title"><span data-ar="عندك فكرة؟ خلّيها تتحقق." data-en="Have an idea? Let's make it real.">عندك فكرة؟ خلّيها تتحقق.</span></h2></div>
       </header>
       <p class="contact-lead reveal"><span data-ar="عندك مشروع أو فكرة أو فرصة تعاون؟ يلا نتكلم." data-en="Have a project, a creative idea, or an opportunity to collaborate? Let's talk.">عندك مشروع أو فكرة أو فرصة تعاون؟ يلا نتكلم.</span></p>
@@ -323,6 +363,10 @@ document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"l
       </div>
 
       <div class="contact-row reveal">
+        <span class="email-avatar email-avatar--sm" aria-hidden="true">
+          <img class="avatar-layer avatar-portrait" src="assets/avatar-portrait.webp" alt="" width="240" height="240">
+          <img class="avatar-layer avatar-logo" src="assets/avatar-logo.webp" alt="" width="240" height="240">
+        </span>
         <span class="contact-label"><span data-ar="الإيميل مباشرة" data-en="Email, direct">الإيميل مباشرة</span></span>
         <a class="mail" href="mailto:abanob.ashraf11111@gmail.com" dir="ltr">abanob.ashraf11111@gmail.com</a>
         <button class="copy-btn" id="copyEmail" type="button" data-copy="abanob.ashraf11111@gmail.com">
@@ -350,7 +394,7 @@ document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"l
   <div class="modal-body" id="modalBody"></div>
 </div>
 
-<script src="work.js?v=76"></script>
-<script src="v2.js?v=1"></script>
+<script src="work.js?v=77"></script>
+<script src="v2.js?v=2"></script>
 </body>
 </html>

@@ -26,6 +26,29 @@
 window.WORK_ITEMS = [
   {
     "group": "design",
+    "art": "identity",
+    "image": "",
+    "anim": "email",
+    "chip": {
+      "ar": "موشن",
+      "en": "Motion"
+    },
+    "tag": {
+      "ar": "هوية شخصية",
+      "en": "Personal identity"
+    },
+    "cat": "design",
+    "title": {
+      "ar": "إيميل متحرك — من الصورة للوجو",
+      "en": "Animated email — photo to logo"
+    },
+    "desc": {
+      "ar": "إيميل متحرك: صورتك الأول، وبعدها اللوجو، في حركة واحدة بتعيد نفسها كل ٦.٥ ثانية، معمولة بـ CSS على الموقع من غير أي ملف GIF. الحاجة اللي بتفضل في آخر كل إيميل بتبقى أول حاجة الناس تفتكرها.",
+      "en": "An animated signature: your photo first, then the logo, in one motion that repeats every 6.5 seconds. Built in CSS on this site, with no GIF file. The thing that sits at the end of every email is often the thing people remember."
+    }
+  },
+  {
+    "group": "design",
     "art": "script",
     "image": "assets/work/noore-brand-concept.webp",
     "video": "",

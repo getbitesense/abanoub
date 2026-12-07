@@ -567,3 +567,102 @@ html.lang-swap body{opacity:.55;transition:opacity .18s ease}
 
 /* anchor offset under the fixed header */
 section[id]{scroll-margin-top:88px}
+
+/* ---------------- animated email signature ---------------- */
+.email-avatar{
+  position:relative;display:block;flex:none;border-radius:16px;overflow:hidden;background:#000;
+  border:1px solid var(--line);box-shadow:0 18px 50px -24px rgba(255,23,53,.55);
+}
+.email-avatar--sm{width:58px;height:58px;border-radius:14px}
+.email-avatar--lg{width:clamp(132px,20vw,190px);height:clamp(132px,20vw,190px);border-radius:26px}
+.avatar-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.avatar-portrait{animation:avatarPortrait 6.5s linear infinite}
+.avatar-logo{opacity:0;animation:avatarLogo 6.5s linear infinite}
+@keyframes avatarPortrait{
+  0%,35.8%{opacity:1;filter:brightness(1)}
+  38.5%{opacity:1;filter:brightness(.45)}
+  38.6%{opacity:0;filter:brightness(.45)}
+  100%{opacity:0;filter:brightness(.45)}
+}
+@keyframes avatarLogo{
+  0%,47.7%{opacity:0}
+  55.4%{opacity:1}
+  86.2%{opacity:1}
+  91.2%{opacity:0}
+  100%{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .avatar-portrait{animation:none;opacity:0}
+  .avatar-logo{animation:none;opacity:1}
+}
+
+.email-feature{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center}
+.email-feature-visual{
+  display:grid;place-items:center;padding:clamp(20px,3vw,34px);border:1px solid var(--line-2);border-radius:24px;
+  background:radial-gradient(120% 100% at 30% 0%,rgba(255,23,53,.16),rgba(255,255,255,.014));
+}
+.email-offer-tag{
+  display:inline-flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff;border:1px solid rgba(255,23,53,.45);border-radius:999px;padding:6px 14px;background:rgba(255,23,53,.10);
+}
+html[lang="ar"] .email-offer-tag{letter-spacing:.02em;text-transform:none;font-size:11.5px}
+.email-offer-dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:pulse 2.4s var(--ease) infinite}
+.email-offer-line{margin-top:16px;color:#c2c2c9;font-size:clamp(14px,1.5vw,16.5px);line-height:1.8;max-width:56ch}
+.email-offer-say{margin-top:14px;font-family:var(--serif);font-size:clamp(19px,2.4vw,27px);line-height:1.3;color:#fff}
+html[lang="ar"] .email-offer-say{font-family:var(--ar-display);font-weight:700;font-size:clamp(16px,2vw,22px);line-height:1.6}
+.email-feature .btn{margin-top:22px}
+@media (max-width:760px){
+  .email-feature{grid-template-columns:1fr;justify-items:start}
+  .email-feature-visual{width:100%}
+}
+/* the piece inside the works grid and its dialog */
+.card-media--anim,.modal-media--anim{
+  display:grid;place-items:center;background:radial-gradient(120% 100% at 50% 0%,rgba(255,23,53,.16),#0b0b0d);
+}
+.card-media--anim{aspect-ratio:16/11}
+.modal-media--anim{min-height:min(46vh,380px)}
+.card-media--anim::after{display:none}
+
+/* ---------------- numbers band ---------------- */
+.band{
+  position:relative;z-index:1;padding-block:clamp(38px,6vh,74px);
+  border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+  background:
+    linear-gradient(180deg,rgba(255,23,53,.06),transparent 62%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 46px);
+}
+.band-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:clamp(22px,3.4vh,38px)}
+.band-kicker{
+  display:inline-flex;align-items:center;gap:.55em;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--red);font-weight:500;
+}
+html[lang="ar"] .band-kicker{letter-spacing:.03em;text-transform:none;font-size:12px}
+.band-kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse 2.4s var(--ease) infinite}
+.band-title{font-family:var(--serif);font-weight:400;font-size:clamp(16px,1.9vw,22px);color:#d6d6dc;line-height:1.3}
+html[lang="ar"] .band-title{font-family:var(--ar-display);font-weight:500;font-size:clamp(13px,1.6vw,17px);line-height:1.7}
+
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:clamp(12px,2vw,28px);align-items:start}
+.gauge{display:grid;justify-items:center;gap:10px}
+.gauge-figure{position:relative;display:grid;place-items:center;width:clamp(92px,9.5vw,124px);aspect-ratio:1}
+.gauge-ring{width:100%;height:100%;overflow:visible}
+.gauge-track{fill:none;stroke:rgba(255,255,255,.07);stroke-width:1}
+.gauge-tick{stroke:rgba(255,255,255,.2);stroke-width:2;stroke-linecap:round;opacity:.9;
+  transition:stroke .4s var(--ease),filter .4s var(--ease),opacity .4s var(--ease)}
+.gauge-tick.on{stroke:var(--red);opacity:1;filter:drop-shadow(0 0 6px rgba(255,23,53,.9))}
+.gauge-num{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--serif);font-size:clamp(24px,2.6vw,36px);line-height:1;color:#fff;
+}
+html[lang="ar"] .gauge-num{font-family:var(--ar-display);font-weight:800;font-size:clamp(19px,2.2vw,28px)}
+.gauge-label{
+  font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-align:center;
+  max-width:15ch;line-height:1.5;
+}
+html[lang="ar"] .gauge-label{letter-spacing:.01em;text-transform:none;font-size:12px;line-height:1.6;max-width:17ch}
+@media (max-width:560px){
+  .gauges{grid-template-columns:repeat(3,1fr);row-gap:22px}
+  .gauge-figure{width:clamp(76px,22vw,96px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .gauge-tick{transition:none}
+}

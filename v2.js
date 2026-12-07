@@ -124,44 +124,73 @@
     var skip = document.getElementById('entrySkip');
     var go = document.getElementById('entryGo');
     var hint = document.getElementById('entryHint');
-    var done = false;
-    var audio = null;
+    var done = false, started = false, audio = null, guard = null, auto = null;
 
     document.body.classList.add('is-entry');
+
+    /* the element is created and preloaded up front, so the tap only has to call play() */
+    function warm() {
+      if (audio) return audio;
+      var src = 'assets/welcome-' + (lang() === 'ar' ? 'ar' : 'en') + '-v3.mp3?v=3';
+      audio = new Audio();
+      audio.preload = 'auto';
+      audio.src = src;
+      try { audio.load(); } catch (e) {}
+      window.__entryAudio = function () { return audio; };
+      return audio;
+    }
+    warm();
 
     function dismiss() {
       if (done) return;
       done = true;
-      if (audio) { try { audio.pause(); } catch (e) {} }
+      if (guard) { clearTimeout(guard); guard = null; }
+      if (auto) { clearTimeout(auto); auto = null; }
+      if (audio && !audio.paused && !audio.ended) { try { audio.pause(); } catch (e) {} }
       box.classList.add('is-out');
       document.body.classList.remove('is-entry');
       setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 600);
     }
 
-    function play() {
+    function enter(withSound) {
       if (done) return;
-      var src = 'assets/welcome-' + (lang() === 'ar' ? 'ar' : 'en') + '-v3.mp3?v=3';
-      audio = new Audio(src);
-      audio.preload = 'auto';
-      var p = audio.play();
+      started = true;
+      if (auto) { clearTimeout(auto); auto = null; }   /* the auto-open never cuts the voice */
       if (hint) hint.style.opacity = '0';
-      var fallback = setTimeout(dismiss, 9000);
-      audio.addEventListener('ended', function () { clearTimeout(fallback); dismiss(); });
-      if (p && p.then) p.catch(function () { clearTimeout(fallback); setTimeout(dismiss, 700); });
+      if (!withSound) { setTimeout(dismiss, 1500); return; }
+
+      var a = warm();
+      var p = a.play();                                 /* still inside the tap gesture */
+      if (p && p.then) {
+        p.then(function () {
+          window.__entry = 'played-on-tap';
+          a.addEventListener('ended', dismiss);
+          var dur = (a.duration && isFinite(a.duration) && a.duration > 0) ? a.duration : 12;
+          guard = setTimeout(dismiss, Math.round((dur + 2) * 1000));
+        }).catch(function (err) {
+          window.__entry = 'blocked:' + (err && err.name ? err.name : 'error');
+          setTimeout(dismiss, 1200);
+        });
+      } else {
+        window.__entry = 'played-on-tap';
+        a.addEventListener('ended', dismiss);
+        guard = setTimeout(dismiss, 13000);
+      }
     }
 
     box.addEventListener('click', function (e) {
       if (e.target.closest('#entrySkip') || e.target.closest('#entryGo')) return;
-      play();
+      enter(true);
     });
-    if (skip) skip.addEventListener('click', function (e) { e.stopPropagation(); dismiss(); });
-    if (go) go.addEventListener('click', function (e) { e.stopPropagation(); dismiss(); });
+    if (skip) skip.addEventListener('click', function (e) { e.stopPropagation(); enter(false); });
+    if (go) go.addEventListener('click', function (e) { e.stopPropagation(); enter(false); });
     document.addEventListener('keydown', function (e) {
       if (done) return;
       if (e.key === 'Escape') dismiss();
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(true); }
     });
-    /* never trap anyone: after 7s the site opens on its own */
-    setTimeout(function () { if (!done) dismiss(); }, 7000);
+    /* nobody gets stuck behind it, and it never starts on its own */
+    auto = setTimeout(function () { if (!started) dismiss(); }, 7000);
   })();
 
   /* ---------------------------------------------------------------- works */
@@ -186,6 +215,12 @@
     if (typeof v === 'string') return { ar: v, en: v };
     return { ar: v.ar || v.en || '', en: v.en || v.ar || '' };
   }
+  function avatarHTML(cls) {
+    return '<span class="email-avatar ' + cls + '" aria-hidden="true">' +
+      '<img class="avatar-layer avatar-portrait" src="assets/avatar-portrait.webp" alt="" width="240" height="240">' +
+      '<img class="avatar-layer avatar-logo" src="assets/avatar-logo.webp" alt="" width="240" height="240">' +
+      '</span>';
+  }
   function langSpan(p, cls) {
     return '<span class="' + (cls || '') + '" data-ar="' + esc(p.ar) + '" data-en="' + esc(p.en) + '">' + esc(p[lang()]) + '</span>';
   }
@@ -194,11 +229,11 @@
     var title = pair(it.title);
     var cat = CATS[it.group] || CATS.design;
     var chip = it.chip ? pair(it.chip) : null;
-    var media = it.image
-      ? '<img src="' + esc(it.image) + '" alt="' + esc(title[lang()]) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '">'
-      : '';
+    var isAnim = it.anim === 'email';
+    var media = isAnim ? avatarHTML('email-avatar--lg')
+      : (it.image ? '<img src="' + esc(it.image) + '" alt="' + esc(title[lang()]) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '">' : '');
     return '<article class="card" role="button" tabindex="0" data-index="' + i + '" aria-label="' + esc(title[lang()]) + '">' +
-      '<span class="card-media">' + media +
+      '<span class="card-media' + (isAnim ? ' card-media--anim' : '') + '">' + media +
       (chip ? '<span class="card-chip">' + langSpan(chip) + '</span>' : '') +
       (it.skill === 'ai-ugc' ? '<span class="card-skill">AI UGC</span>' : '') +
       '</span>' +
@@ -268,7 +303,9 @@
         langSpan({ ar: 'افتح المشروع', en: 'Open the project' }) + ' ↗</a>';
     }
     modalBody.innerHTML =
-      '<div class="modal-media">' + (it.image ? '<img src="' + esc(it.image) + '" alt="' + esc(title[lang()]) + '">' : '') + '</div>' +
+      (it.anim === 'email'
+        ? '<div class="modal-media modal-media--anim">' + avatarHTML('email-avatar--lg') + '</div>'
+        : '<div class="modal-media">' + (it.image ? '<img src="' + esc(it.image) + '" alt="' + esc(title[lang()]) + '">' : '') + '</div>') +
       '<div class="modal-copy">' +
       '<span class="modal-cat">' + langSpan(cat) + '</span>' +
       '<h2 class="modal-title" id="modalTitle">' + langSpan(title) + '</h2>' +
@@ -402,11 +439,91 @@
     });
   }
 
+  /* --------------------------------------------------------- numbers band */
+  function buildBand() {
+    var host = document.getElementById('gauges');
+    if (!host) return;
+    var pieces = (window.WORK_ITEMS || []).length;
+    var cats = 0;
+    [].forEach.call(document.querySelectorAll('#workFilters [data-filter]'), function (c) {
+      if (c.getAttribute('data-filter') !== 'all') cats++;
+    });
+    var services = document.querySelectorAll('#services .disc li').length;
+    var certs = document.querySelectorAll('.cred-list li').length;
+    var items = [
+      { n: pieces, ar: 'شغل في الأعمال المختارة', en: 'selected works' },
+      { n: cats, ar: 'تصنيفات للشغل', en: 'work categories' },
+      { n: services, ar: 'خدمة في أربع مساحات', en: 'services across four disciplines' },
+      { n: certs, ar: 'شهادة من إدراك', en: 'Edraak certificates' },
+      { n: 2, ar: 'لغتين: عربي وإنجليزي', en: 'languages: Arabic and English' }
+    ];
+    host.innerHTML = items.map(function (it) {
+      var n = it.n || 0, ticks = '', i;
+      for (i = 0; i < n; i++) {
+        var rot = (360 / n) * i;
+        ticks += (n <= 4)
+          ? '<circle class="gauge-tick" cx="60" cy="11" r="3.6" transform="rotate(' + rot + ' 60 60)"></circle>'
+          : '<line class="gauge-tick" x1="60" y1="7" x2="60" y2="17" transform="rotate(' + rot + ' 60 60)"></line>';
+      }
+      return '<div class="gauge">' +
+        '<div class="gauge-figure">' +
+        '<svg class="gauge-ring" viewBox="0 0 120 120" aria-hidden="true">' +
+        '<circle class="gauge-track" cx="60" cy="60" r="52"></circle>' + ticks + '</svg>' +
+        '<span class="gauge-num" data-count="' + n + '">' + n + '</span>' +
+        '</div>' +
+        '<span class="gauge-label">' + langSpan({ ar: it.ar, en: it.en }) + '</span>' +
+        '</div>';
+    }).join('');
+
+    var gauges = [].slice.call(host.querySelectorAll('.gauge'));
+
+    function run(g) {
+      var ticks = [].slice.call(g.querySelectorAll('.gauge-tick'));
+      var numEl = g.querySelector('.gauge-num');
+      var target = parseInt(numEl.getAttribute('data-count'), 10) || 0;
+      if (reduce) {
+        ticks.forEach(function (t) { t.classList.add('on'); });
+        numEl.textContent = target;
+        return;
+      }
+      var total = 900, n = ticks.length || 1, step = total / n;
+      ticks.forEach(function (t, i) { setTimeout(function () { t.classList.add('on'); }, i * step); });
+      numEl.textContent = '0';
+      var start = null;
+      function frame(ts) {
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / total);
+        numEl.textContent = Math.round(target * (1 - Math.pow(1 - p, 2)));
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      /* the number always lands on the real figure, even if frames are starved */
+      setTimeout(function () { numEl.textContent = target; }, total + 80);
+    }
+
+    function maybeRun() {
+      gauges.forEach(function (g) {
+        if (g.getAttribute('data-done')) return;
+        var r = g.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.88 && r.bottom > 0) {
+          g.setAttribute('data-done', '1');
+          run(g);
+        }
+      });
+    }
+    if (reduce) { gauges.forEach(run); return; }
+    window.addEventListener('scroll', maybeRun, { passive: true });
+    window.addEventListener('resize', maybeRun);
+    maybeRun();
+    setTimeout(maybeRun, 400);
+  }
+
   /* ------------------------------------------------------------------ boot */
   var q = null;
   try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
   applyLang((q === 'en' || q === 'ar') ? q : lang(), false);
   renderWorks();
+  buildBand();
   if (mq) {
     var words2 = [
       { ar: 'سوشيال ميديا', en: 'SOCIAL MEDIA' },
