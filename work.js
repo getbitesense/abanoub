@@ -194,20 +194,6 @@ window.WORK_ITEMS = [
     }
   },
   {
-    art: 'identity',
-    image: 'assets/work/wedoremote-ad.webp',
-    video: '',
-    href: '',
-    chip: { ar: 'إعلان', en: 'Ad' },
-    tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
-    cat: 'social',
-    title: { ar: 'إعلان WEDOREMOTE', en: 'WEDOREMOTE ad' },
-    desc: {
-      ar: 'إعلان بتدرج أزرق لخدمات عن بعد: شخص قاعد على بيه باج بلابتوب، وحواليه دواير بيضاء بالخدمات (مالية، إدارية، محاسبة، تشغيل، تسويق، تصميم وبرمجة)، وهيدلاين عربي كبير.',
-      en: 'A blue-gradient ad for remote services: a man on a beanbag with a laptop, a ring of white bubbles naming the services (finance, admin, accounting, operations, marketing, design, programming), and a big Arabic headline.'
-    }
-  },
-  {
     art: 'video',
     image: 'assets/work/video-content-design.webp',
     video: '',
