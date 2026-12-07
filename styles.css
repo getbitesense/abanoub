@@ -869,3 +869,40 @@ html[dir="rtl"] .hero-hello{font-family:var(--display-ar);font-style:normal;font
 @media (max-width:1023px){
   .hero-inner > .hero-greet{position:static;transform:none;width:min(56vw,240px);margin:26px auto 4px}
 }
+
+/* ---------- voice welcome entry ---------- */
+.entry{
+  position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(18px,3vw,26px);padding:32px 24px;text-align:center;
+  background:radial-gradient(circle at 50% 38%,rgba(200,0,0,.30),rgba(6,5,9,.96) 62%),#060509;
+  animation:entryIn .5s ease both;
+}
+@keyframes entryIn{from{opacity:0}to{opacity:1}}
+.entry.is-out{animation:entryOut .45s ease forwards}
+@keyframes entryOut{to{opacity:0;visibility:hidden}}
+.entry-mark{font-family:var(--display-latin);font-size:clamp(24px,3.4vw,34px);letter-spacing:.01em}
+.entry-mark span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--muted);margin-top:8px}
+.entry-line{font-family:var(--display-latin);font-style:italic;font-size:clamp(17px,2vw,22px);color:var(--red-lit);max-width:26ch}
+html[dir="rtl"] .entry-line{font-family:var(--display-ar);font-style:normal;font-weight:600}
+.entry-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.entry-btn{border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:14px 26px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.entry-btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.entry-btn--solid{background:var(--red);border-color:var(--red);color:#fff}
+.entry-btn--solid:hover{background:var(--red-lit);border-color:var(--red-lit)}
+.entry-skip{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;letter-spacing:.02em;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px}
+.entry-skip:hover{color:var(--ink)}
+body.is-entry .hero-title .line-inner{animation-play-state:paused}
+.mute-toggle{
+  position:fixed;inset-inline-start:18px;bottom:18px;z-index:150;width:42px;height:42px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  background:rgba(12,11,16,.86);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(8px);
+}
+.mute-toggle:hover{border-color:var(--red);color:var(--red-lit)}
+.mute-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mute-toggle .off{display:none}
+.mute-toggle[aria-pressed="true"] .on{display:none}
+.mute-toggle[aria-pressed="true"] .off{display:inline}
+@media (prefers-reduced-motion:reduce){
+  .entry,.entry.is-out{animation:none}
+  body.is-entry .hero-title .line-inner{animation-play-state:running}
+}
