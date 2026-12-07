@@ -863,10 +863,7 @@ html[dir="rtl"] .hero-hello{font-family:var(--display-ar);font-style:normal;font
   padding:0;background:none;border:0;overflow:visible;z-index:0;
   opacity:0;transition:transform 1.05s cubic-bezier(.16,.84,.24,1),opacity .8s ease;
 }
-html[dir="rtl"] .hero-inner > .hero-greet{
-  inset-inline-end:auto;inset-inline-start:0;margin-inline-end:0;
-  margin-inline-start:calc(min(0px,calc((100vw - 100%) / -2)) - 3.5vw);transform:translateX(-64%);
-}
+html[dir="rtl"] .hero-inner > .hero-greet{transform:translateX(-64%)}
 .hero-inner > .hero-greet.in{opacity:1;transform:none}
 .hero-greet img{display:block;height:100%;width:auto;filter:drop-shadow(0 26px 46px rgba(0,0,0,.5)) saturate(1.03) contrast(1.02) brightness(1.05)}
 .hero-greet::before{
@@ -880,7 +877,7 @@ html[dir="rtl"] .hero-inner > .hero-greet{
     position:absolute;top:auto;bottom:0;inset-inline-end:0;height:min(50vh,430px);width:auto;
     margin:0;margin-inline-end:-5vw;transform:translateX(45%);
   }
-  html[dir="rtl"] .hero-inner > .hero-greet{margin-inline-end:0;margin-inline-start:-5vw;transform:translateX(-45%)}
+  html[dir="rtl"] .hero-inner > .hero-greet{transform:translateX(-45%)}
   .hero-inner > .hero-greet.in{transform:none}
 }
 @media (max-width:760px){
@@ -934,7 +931,7 @@ body.is-entry .hero-title .line-inner{animation-play-state:paused}
   pointer-events:none;opacity:0;transform:translateX(104%);
   transition:transform .8s cubic-bezier(.16,.84,.24,1),opacity .5s ease;
 }
-html[dir="rtl"] .entry-figure{inset-inline-end:auto;inset-inline-start:0;transform:translateX(-104%)}
+html[dir="rtl"] .entry-figure{transform:translateX(-104%)}
 .entry.is-speaking .entry-figure{opacity:1;transform:none}
 .entry-still{display:block;height:100%;width:auto;filter:drop-shadow(0 18px 42px rgba(0,0,0,.5)) saturate(1.03) brightness(1.04)}
 .entry.is-speaking .entry-mark{opacity:0;transition:opacity .35s ease}
@@ -945,5 +942,5 @@ html[dir="rtl"] .entry-figure{inset-inline-end:auto;inset-inline-start:0;transfo
   .entry{justify-content:flex-start;padding-top:14vh}
   .entry-body{margin-inline-end:0;max-width:none}
   .entry-figure{height:min(54vh,440px);inset-inline-end:-4vw}
-  html[dir="rtl"] .entry-figure{inset-inline-start:-4vw}
+
 }
