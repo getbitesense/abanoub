@@ -128,7 +128,7 @@
 
     document.body.classList.add('is-entry');
 
-    /* the element is created and preloaded up front, so the tap only has to call play() */
+    /* the element is created and preloaded up front, so the first gesture only has to call play() */
     function warm() {
       if (audio) return audio;
       var src = 'assets/welcome-' + (lang() === 'ar' ? 'ar' : 'en') + '-v3.mp3?v=3';
@@ -152,27 +152,29 @@
       setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 600);
     }
 
-    function enter(withSound) {
-      if (done) return;
+    /* one sound, started by the first thing the visitor does anywhere on the page */
+    function startSound(how) {
+      if (done || started) return;
       started = true;
       if (auto) { clearTimeout(auto); auto = null; }   /* the auto-open never cuts the voice */
       if (hint) hint.style.opacity = '0';
-      if (!withSound) { setTimeout(dismiss, 1500); return; }
 
       var a = warm();
-      var p = a.play();                                 /* still inside the tap gesture */
+      var p = a.play();                                 /* inside the gesture when there is one */
       if (p && p.then) {
         p.then(function () {
-          window.__entry = 'played-on-tap';
+          window.__entry = 'playing:' + how;
           a.addEventListener('ended', dismiss);
           var dur = (a.duration && isFinite(a.duration) && a.duration > 0) ? a.duration : 12;
           guard = setTimeout(dismiss, Math.round((dur + 2) * 1000));
         }).catch(function (err) {
-          window.__entry = 'blocked:' + (err && err.name ? err.name : 'error');
-          setTimeout(dismiss, 1200);
+          /* the browser refused this attempt: let the next gesture try again */
+          window.__entry = 'retry:' + (err && err.name ? err.name : 'error');
+          started = false;
+          if (hint) hint.style.opacity = '';
         });
       } else {
-        window.__entry = 'played-on-tap';
+        window.__entry = 'playing:' + how;
         a.addEventListener('ended', dismiss);
         guard = setTimeout(dismiss, 13000);
       }
@@ -180,16 +182,23 @@
 
     box.addEventListener('click', function (e) {
       if (e.target.closest('#entrySkip') || e.target.closest('#entryGo')) return;
-      enter(true);
+      startSound('tap');
     });
-    if (skip) skip.addEventListener('click', function (e) { e.stopPropagation(); enter(false); });
-    if (go) go.addEventListener('click', function (e) { e.stopPropagation(); enter(false); });
+    if (skip) skip.addEventListener('click', function (e) { e.stopPropagation(); dismiss(); });
+    if (go) go.addEventListener('click', function (e) { e.stopPropagation(); dismiss(); });
     document.addEventListener('keydown', function (e) {
       if (done) return;
       if (e.key === 'Escape') dismiss();
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(true); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startSound('key'); }
     });
-    /* nobody gets stuck behind it, and it never starts on its own */
+
+    /* any first interaction unlocks the sound: a scroll, a swipe, a wheel, a press, a key */
+    ['pointerdown', 'touchstart', 'touchend', 'touchmove', 'wheel', 'mousewheel', 'keydown', 'scroll'].forEach(function (ev) {
+      window.addEventListener(ev, function () { startSound('gesture:' + ev); }, { passive: true });
+    });
+    /* and if the browser happens to allow it, it starts on its own with no gesture at all */
+    setTimeout(function () { startSound('autoplay'); }, 350);
+    /* nobody gets stuck behind it */
     auto = setTimeout(function () { if (!started) dismiss(); }, 7000);
   })();
 
