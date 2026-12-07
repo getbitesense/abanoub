@@ -10,7 +10,7 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
 
     var audio = null;
     function playWelcome() {
-      if (get(MUTED) === '1') return;
+      if (get(MUTED) === '1') return null;
       if (!audio) {
         audio = document.createElement('audio');
         audio.preload = 'none';
@@ -21,6 +21,7 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
       }
       var p = audio.play();
       if (p && p.catch) p.catch(function () {});
+      return audio;
     }
 
     /* persistent mute control */
@@ -67,18 +68,35 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
       window.setTimeout(function () { entryVid.classList.add('on'); }, 900);
     }
 
-    var done = false;
+    var done = false, endSpeaking = null;
+    function dismiss() {
+      box.classList.add('is-out');
+      document.body.classList.remove('is-entry');
+      window.setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 560);
+    }
     function close(withSound) {
-      if (done) return;
+      if (done) { if (endSpeaking) endSpeaking(); return; }
       done = true;
       set(ENTERED, '1');
       if (withSound) {
-        playWelcome();
+        var a = playWelcome();
         var ev = box.querySelector('.entry-vid');
         if (ev) { ev.muted = true; try { ev.currentTime = 0; } catch (e) {} var vp = ev.play(); if (vp && vp.catch) vp.catch(function () {}); }
         box.classList.add('is-speaking');
-        window.setTimeout(function () { box.classList.add('is-out'); }, 6000);
-        window.setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); document.body.classList.remove('is-entry'); }, 6600);
+        var over = false;
+        endSpeaking = function () {
+          if (over) return;
+          over = true;
+          if (ev) { try { ev.pause(); } catch (e) {} }
+          dismiss();
+        };
+        if (a) {
+          a.addEventListener('ended', endSpeaking);
+          var dur = (a.duration && isFinite(a.duration) && a.duration > 0) ? a.duration : 9;
+          window.setTimeout(endSpeaking, Math.round((dur + 2) * 1000));
+        } else {
+          window.setTimeout(endSpeaking, 4800);
+        }
         return;
       }
       box.classList.add('is-out');
