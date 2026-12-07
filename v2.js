@@ -1,0 +1,423 @@
+/* =========================================================================
+   Abanob Bassily — Portfolio 2.0 behaviour
+   i18n · entry · works + dialog · reveals · counters · nav · motion
+   ========================================================================= */
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  html.classList.add('js');
+
+  var STORE = 'abanoub.lang';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isFine = window.matchMedia('(pointer:fine)').matches;
+
+  function lang() { return (html.getAttribute('lang') === 'en') ? 'en' : 'ar'; }
+  function t(ar, en) { return lang() === 'ar' ? ar : en; }
+
+  /* ------------------------------------------------------------------ i18n */
+  var TITLES = {
+    ar: 'أبانوب باسيلي — بورتفوليو إبداعي',
+    en: 'Abanob Bassily — Creative Portfolio'
+  };
+  var DESCS = {
+    ar: 'أبانوب باسيلي، تسويق رقمي إبداعي. سوشيال ميديا، تصميم بصري، فيديو وموشن، وتجارب رقمية. أعمال مختارة، طريقة الشغل، وإزاي تتواصل معايا.',
+    en: 'Abanob Bassily, creative digital marketer. Social media, visual design, video and motion, and digital experiences. Selected work, the way I work, and how to reach me.'
+  };
+
+  function applyLang(next, animate) {
+    var l = (next === 'en') ? 'en' : 'ar';
+    html.setAttribute('lang', l);
+    html.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    document.querySelectorAll('[data-ar][data-en]').forEach(function (el) {
+      var v = el.getAttribute('data-' + l);
+      if (v !== null) el.textContent = v;
+    });
+    document.title = TITLES[l];
+    var d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute('content', DESCS[l]);
+    var tg = document.getElementById('langToggle');
+    if (tg) {
+      var on = tg.querySelector('.lang-on');
+      if (on) { on.textContent = l === 'ar' ? 'EN' : 'العربية'; }
+      tg.setAttribute('aria-label', l === 'ar' ? 'Switch to English' : 'التبديل للعربية');
+    }
+    try { localStorage.setItem(STORE, l); } catch (e) {}
+    if (animate) { html.classList.add('lang-swap'); setTimeout(function () { html.classList.remove('lang-swap'); }, 320); }
+  }
+
+  var langBtn = document.getElementById('langToggle');
+  if (langBtn) langBtn.addEventListener('click', function () { applyLang(lang() === 'ar' ? 'en' : 'ar', true); });
+
+  /* --------------------------------------------------------------- header */
+  var header = document.getElementById('siteHeader');
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  var progress = document.getElementById('progress');
+  var sections = [].slice.call(document.querySelectorAll('main section[id]'));
+
+  if (burger) {
+    burger.addEventListener('click', function () {
+      var open = document.body.classList.toggle('nav-open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  if (nav) {
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        document.body.classList.remove('nav-open');
+        if (burger) burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle('is-stuck', y > 24);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+
+    var best = null, bestTop = -Infinity;
+    sections.forEach(function (s) {
+      var top = s.getBoundingClientRect().top;
+      if (top <= window.innerHeight * 0.4 && top > bestTop) { bestTop = top; best = s.id; }
+    });
+    if (best && nav) {
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.classList.toggle('is-active', a.getAttribute('href') === '#' + best);
+      });
+    }
+
+    if (!reduce) {
+      document.querySelectorAll('[data-parallax]').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+        var mid = r.top + r.height / 2 - window.innerHeight / 2;
+        var k = parseFloat(el.getAttribute('data-parallax')) || 0.05;
+        el.style.transform = 'translate3d(0,' + (-mid * k).toFixed(2) + 'px,0)';
+      });
+    }
+    fillSteps();
+  }
+
+  var stepsEl = document.getElementById('steps');
+  var stepsFill = document.getElementById('stepsFill');
+  function fillSteps() {
+    if (!stepsEl || !stepsFill) return;
+    var r = stepsEl.getBoundingClientRect();
+    var p = (window.innerHeight * 0.75 - r.top) / (r.height * 0.9);
+    stepsFill.style.width = Math.max(0, Math.min(1, p)) * 100 + '%';
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  /* ---------------------------------------------------------------- entry */
+  var MASCOT = { mode: 'still', still: 'assets/welcome-figure-full-v1.png?v=1' };
+  /* Upgrade path: to animate the character beyond motion on the still, drop a
+     looping video or sprite in here and set mode:'video' / 'sprite'. The entry
+     only ever reads MASCOT, so the rest of the page needs no change. */
+  window.__mascot = MASCOT;
+
+  (function entry() {
+    var box = document.getElementById('entry');
+    if (!box) return;
+    var skip = document.getElementById('entrySkip');
+    var go = document.getElementById('entryGo');
+    var hint = document.getElementById('entryHint');
+    var done = false;
+    var audio = null;
+
+    document.body.classList.add('is-entry');
+
+    function dismiss() {
+      if (done) return;
+      done = true;
+      if (audio) { try { audio.pause(); } catch (e) {} }
+      box.classList.add('is-out');
+      document.body.classList.remove('is-entry');
+      setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 600);
+    }
+
+    function play() {
+      if (done) return;
+      var src = 'assets/welcome-' + (lang() === 'ar' ? 'ar' : 'en') + '-v3.mp3?v=3';
+      audio = new Audio(src);
+      audio.preload = 'auto';
+      var p = audio.play();
+      if (hint) hint.style.opacity = '0';
+      var fallback = setTimeout(dismiss, 9000);
+      audio.addEventListener('ended', function () { clearTimeout(fallback); dismiss(); });
+      if (p && p.then) p.catch(function () { clearTimeout(fallback); setTimeout(dismiss, 700); });
+    }
+
+    box.addEventListener('click', function (e) {
+      if (e.target.closest('#entrySkip') || e.target.closest('#entryGo')) return;
+      play();
+    });
+    if (skip) skip.addEventListener('click', function (e) { e.stopPropagation(); dismiss(); });
+    if (go) go.addEventListener('click', function (e) { e.stopPropagation(); dismiss(); });
+    document.addEventListener('keydown', function (e) {
+      if (done) return;
+      if (e.key === 'Escape') dismiss();
+    });
+    /* never trap anyone: after 7s the site opens on its own */
+    setTimeout(function () { if (!done) dismiss(); }, 7000);
+  })();
+
+  /* ---------------------------------------------------------------- works */
+  var CATS = {
+    social: { ar: 'سوشيال ومحتوى', en: 'Social & content' },
+    design: { ar: 'تصميم وهوية', en: 'Design & branding' },
+    video: { ar: 'فيديو وموشن', en: 'Video & motion' },
+    web: { ar: 'تجارب رقمية', en: 'Digital experiences' }
+  };
+  var grid = document.getElementById('workGrid');
+  var filters = document.getElementById('workFilters');
+  var items = (window.WORK_ITEMS || []).slice();
+  var currentFilter = 'all';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function pair(v, fallback) {
+    if (!v) v = fallback || '';
+    if (typeof v === 'string') return { ar: v, en: v };
+    return { ar: v.ar || v.en || '', en: v.en || v.ar || '' };
+  }
+  function langSpan(p, cls) {
+    return '<span class="' + (cls || '') + '" data-ar="' + esc(p.ar) + '" data-en="' + esc(p.en) + '">' + esc(p[lang()]) + '</span>';
+  }
+
+  function cardHTML(it, i) {
+    var title = pair(it.title);
+    var cat = CATS[it.group] || CATS.design;
+    var chip = it.chip ? pair(it.chip) : null;
+    var media = it.image
+      ? '<img src="' + esc(it.image) + '" alt="' + esc(title[lang()]) + '" loading="' + (i < 4 ? 'eager' : 'lazy') + '">'
+      : '';
+    return '<article class="card" role="button" tabindex="0" data-index="' + i + '" aria-label="' + esc(title[lang()]) + '">' +
+      '<span class="card-media">' + media +
+      (chip ? '<span class="card-chip">' + langSpan(chip) + '</span>' : '') +
+      (it.skill === 'ai-ugc' ? '<span class="card-skill">AI UGC</span>' : '') +
+      '</span>' +
+      '<span class="card-body">' +
+      '<span class="card-cat">' + langSpan(cat) + '</span>' +
+      '<span class="card-title">' + langSpan(title) + '</span>' +
+      '<span class="card-go">' + langSpan({ ar: 'اعرض الشغل', en: 'View project' }) +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>' +
+      '</span></article>';
+  }
+
+  function renderWorks() {
+    if (!grid) return;
+    var shown = items.filter(function (it) { return currentFilter === 'all' || it.group === currentFilter; });
+    grid.innerHTML = shown.map(function (it) { return cardHTML(it, items.indexOf(it)); }).join('');
+    var all = document.getElementById('countAll');
+    if (all) all.textContent = items.length;
+    observeCards();
+  }
+
+  function observeCards() {
+    var cards = grid ? [].slice.call(grid.querySelectorAll('.card')) : [];
+    if (reduce || !('IntersectionObserver' in window)) {
+      cards.forEach(function (c) { c.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var el = en.target;
+          var i = cards.indexOf(el);
+          setTimeout(function () { el.classList.add('in'); }, Math.min(i, 6) * 55);
+          io.unobserve(el);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    cards.forEach(function (c) { io.observe(c); });
+  }
+
+  if (filters) {
+    filters.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-filter]');
+      if (!b) return;
+      currentFilter = b.getAttribute('data-filter');
+      filters.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('is-on', c === b); });
+      renderWorks();
+    });
+  }
+
+  /* ---------------------------------------------------------------- modal */
+  var modal = document.getElementById('modal');
+  var modalBody = document.getElementById('modalBody');
+  var modalClose = document.getElementById('modalClose');
+
+  function openModal(index) {
+    var it = items[index];
+    if (!it || !modal) return;
+    var title = pair(it.title);
+    var desc = pair(it.desc);
+    var cat = CATS[it.group] || CATS.design;
+    var meta = [];
+    if (it.tag) meta.push(langSpan(pair(it.tag)));
+    if (it.chip) meta.push(langSpan(pair(it.chip)));
+    var link = '';
+    if (it.href) {
+      link = '<a class="modal-link" href="' + esc(it.href) + '" target="_blank" rel="noopener">' +
+        langSpan({ ar: 'افتح المشروع', en: 'Open the project' }) + ' ↗</a>';
+    }
+    modalBody.innerHTML =
+      '<div class="modal-media">' + (it.image ? '<img src="' + esc(it.image) + '" alt="' + esc(title[lang()]) + '">' : '') + '</div>' +
+      '<div class="modal-copy">' +
+      '<span class="modal-cat">' + langSpan(cat) + '</span>' +
+      '<h2 class="modal-title" id="modalTitle">' + langSpan(title) + '</h2>' +
+      '<p class="modal-desc">' + langSpan(desc) + '</p>' +
+      (meta.length ? '<div class="modal-meta">' + meta.join('') + '</div>' : '') +
+      link +
+      '</div>';
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { modal.classList.add('in'); });
+    if (modalClose) modalClose.focus();
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.classList.remove('in');
+    document.body.style.overflow = '';
+    setTimeout(function () { modal.hidden = true; modalBody.innerHTML = ''; }, 380);
+  }
+
+  if (grid) {
+    grid.addEventListener('click', function (e) {
+      var card = e.target.closest('.card');
+      if (card) openModal(parseInt(card.getAttribute('data-index'), 10));
+    });
+    grid.addEventListener('keydown', function (e) {
+      var card = e.target.closest('.card');
+      if (card && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openModal(parseInt(card.getAttribute('data-index'), 10));
+      }
+    });
+  }
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  /* -------------------------------------------------------------- reveals */
+  var revealEls = [].slice.call(document.querySelectorAll('.reveal'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el) { rio.observe(el); });
+  }
+
+  /* -------------------------------------------------------------- counters */
+  var counters = [].slice.call(document.querySelectorAll('.count'));
+  function runCount(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var prefix = el.getAttribute('data-prefix') || '';
+    if (reduce) { el.textContent = prefix + target.toLocaleString('en-US'); return; }
+    var start = null, dur = 1500;
+    function frame(ts) {
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + Math.round(target * eased).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if (counters.length) {
+    if (!('IntersectionObserver' in window)) {
+      counters.forEach(runCount);
+    } else {
+      var cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { runCount(en.target); cio.unobserve(en.target); }
+        });
+      }, { threshold: 0.4 });
+      counters.forEach(function (c) { cio.observe(c); });
+    }
+  }
+
+  /* ---------------------------------------------------------------- cursor */
+  var dot = document.getElementById('cursorDot');
+  if (dot && isFine && !reduce) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+    window.addEventListener('mousemove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      document.body.classList.add('has-cursor');
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    function loop() {
+      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+      dot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%)';
+      if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) raf = requestAnimationFrame(loop);
+      else raf = null;
+    }
+    document.addEventListener('mouseleave', function () { document.body.classList.remove('has-cursor'); });
+  }
+
+  /* --------------------------------------------------------------- marquee */
+  var mq = document.getElementById('marqueeTrack');
+  if (mq) {
+    var words = [
+      { ar: 'سوشيال ميديا', en: 'SOCIAL MEDIA' },
+      { ar: 'تصميم بصري', en: 'VISUAL DESIGN' },
+      { ar: 'فيديو وموشن', en: 'VIDEO & MOTION' },
+      { ar: 'محتوى إبداعي', en: 'CREATIVE CONTENT' },
+      { ar: 'تجارب رقمية', en: 'DIGITAL EXPERIENCES' }
+    ];
+    var htmls = words.map(function (w) { return langSpan(w); }).join('');
+    mq.innerHTML = htmls + htmls;
+  }
+
+  /* ------------------------------------------------------------ copy email */
+  var copyBtn = document.getElementById('copyEmail');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var value = copyBtn.getAttribute('data-copy') || '';
+      var done = function () {
+        var txt = copyBtn.querySelector('.copy-txt');
+        copyBtn.classList.add('done');
+        if (txt) { txt.setAttribute('data-ar', 'اتنسخ'); txt.setAttribute('data-en', 'Copied'); txt.textContent = t('اتنسخ', 'Copied'); }
+        setTimeout(function () {
+          copyBtn.classList.remove('done');
+          if (txt) { txt.setAttribute('data-ar', 'انسخ'); txt.setAttribute('data-en', 'Copy'); txt.textContent = t('انسخ', 'Copy'); }
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done, done);
+      } else { done(); }
+    });
+  }
+
+  /* ------------------------------------------------------------------ boot */
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  applyLang((q === 'en' || q === 'ar') ? q : lang(), false);
+  renderWorks();
+  if (mq) {
+    var words2 = [
+      { ar: 'سوشيال ميديا', en: 'SOCIAL MEDIA' },
+      { ar: 'تصميم بصري', en: 'VISUAL DESIGN' },
+      { ar: 'فيديو وموشن', en: 'VIDEO & MOTION' },
+      { ar: 'محتوى إبداعي', en: 'CREATIVE CONTENT' },
+      { ar: 'تجارب رقمية', en: 'DIGITAL EXPERIENCES' }
+    ];
+    var h2 = words2.map(function (w) { return langSpan(w); }).join('');
+    mq.innerHTML = h2 + h2;
+  }
+  requestAnimationFrame(function () { html.classList.add('ready'); });
+  onScroll();
+})();

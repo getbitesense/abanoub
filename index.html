@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <script>
@@ -8,33 +8,59 @@ try{q=new URLSearchParams(location.search).get("lang");}catch(e){}
 var l=(q==="en"||q==="ar")?q:(s==="en"?"en":"ar");
 document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"ltr";}catch(e){}})();
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abanob Bassily - Creative Digital Marketer</title>
-<meta name="description" content="Abanob Bassily: creative digital marketing, visual storytelling and digital experiences. Social media management, content strategy, design, video editing, presentations, copy and performance analysis.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abanob Bassily — Creative Portfolio</title>
+<meta name="description" content="Abanob Bassily, creative digital marketer. Social media, visual design, video and motion, and digital experiences. Selected work, the way I work, and how to reach me.">
 <link rel="canonical" href="https://getbitesense.github.io/abanoub/">
-<meta property="og:title" content="Abanob Bassily - Creative Digital Marketer">
-<meta property="og:description" content="I turn ideas into experiences people notice. Creative marketing, visual storytelling and digital experiences.">
+<meta property="og:title" content="Abanob Bassily — Creative Portfolio">
+<meta property="og:description" content="I turn ideas into experiences. Social media, visual design, video and motion, digital experiences.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getbitesense.github.io/abanoub/">
 <meta property="og:image" content="https://getbitesense.github.io/abanoub/assets/work/hero-banner.webp">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Abanob Bassily","alternateName":"Abanoub Ashraf Makram","jobTitle":"Creative Digital Marketer","url":"https://getbitesense.github.io/abanoub/","email":"mailto:abanob.ashraf11111@gmail.com","knowsAbout":["Social media management","Content strategy","Graphic design","Video editing","Presentation design","Copywriting","SEO","Performance analysis"],"sameAs":["https://www.facebook.com/Abanoub.Bassily"]}
+{"@context":"https://schema.org","@type":"Person","name":"Abanob Bassily","alternateName":"Abanoub Ashraf Makram","jobTitle":"Creative Digital Marketer","url":"https://getbitesense.github.io/abanoub/","email":"mailto:abanob.ashraf11111@gmail.com","knowsAbout":["Social media management","Content strategy","Graphic design","Video editing","Presentation design","Copywriting","SEO","Digital experiences"],"sameAs":["https://www.facebook.com/Abanoub.Bassily","https://www.instagram.com/abanoub.bassily0"]}
 </script>
-<meta name="theme-color" content="#08070a">
+<meta name="theme-color" content="#090909">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__abReady)document.documentElement.classList.remove("js");},3000);</script>
-<link rel="stylesheet" href="styles.css?v=86">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v2.css?v=1">
 </head>
 <body>
+
 <div class="grain" aria-hidden="true"></div>
+<div class="glowfield" aria-hidden="true"><span class="g g1"></span><span class="g g2"></span><span class="g g3"></span></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<header class="site-header" id="top">
+<!-- ============ entry ============ -->
+<div class="entry" id="entry" role="dialog" aria-modal="true" aria-label="Welcome">
+  <button class="entry-skip" id="entrySkip" type="button">
+    <span data-ar="تخطي المقدمة" data-en="Skip intro">تخطي المقدمة</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+  </button>
+  <div class="entry-inner">
+    <p class="entry-kicker"><span data-ar="مرحباً" data-en="Welcome">مرحباً</span></p>
+    <h1 class="entry-title">
+      <span data-ar="أهلاً بيك في عالمي الإبداعي." data-en="Hey! Welcome to my creative world.">أهلاً بيك في عالمي الإبداعي.</span>
+    </h1>
+    <p class="entry-hint" id="entryHint"><span data-ar="دوس في أي حتة تسمعني" data-en="Tap anywhere to hear me">دوس في أي حتة تسمعني</span></p>
+  </div>
+  <div class="entry-mascot" id="entryMascot" data-mascot="still">
+    <img src="assets/welcome-figure-full-v1.png?v=1" alt="" aria-hidden="true" width="900" height="1200">
+  </div>
+  <button class="entry-go" id="entryGo" type="button" aria-label="Enter the site">
+    <span data-ar="ادخل" data-en="Enter">ادخل</span>
+  </button>
+</div>
+
+<!-- ============ header ============ -->
+<header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="AbanouB.BassilY">
       <span class="brand-mark"><img src="assets/logo-mark.png" alt="" width="96" height="96"></span>
@@ -43,478 +69,314 @@ document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"l
         <span class="brand-sub" dir="ltr">DIGITAL MARKETING</span>
       </span>
     </a>
-
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#services"><span data-ar="الخدمات" data-en="Services">Services</span></a>
-      <a href="#work"><span data-ar="الشغل" data-en="Work">Work</span></a>
-      <a href="#process"><span data-ar="الطريقة" data-en="Process">Process</span></a>
-      <a href="#about"><span data-ar="عني" data-en="About">About</span></a>
-      <a href="#contact" class="nav-cta"><span data-ar="كلمني" data-en="Contact">Contact</span></a>
+      <a href="#top" class="is-active"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+      <a href="#work"><span data-ar="الشغل" data-en="Works">الشغل</span></a>
+      <a href="#services"><span data-ar="الخدمات" data-en="Services">الخدمات</span></a>
+      <a href="#about"><span data-ar="عني" data-en="About">عني</span></a>
+      <a href="#contact" class="nav-cta"><span data-ar="كلمني" data-en="Contact">كلمني</span></a>
     </nav>
-
     <div class="header-tools">
       <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
-        <span class="lang-on" data-ar="EN" data-en="العربية">العربية</span>
+        <span class="lang-on" data-ar="EN" data-en="العربية">EN</span>
       </button>
       <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span>
+        <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <div class="hero-cursor" id="heroCursor" aria-hidden="true"></div>
-      <div class="hero-3d" id="hero3d" aria-hidden="true"><canvas id="spark3d"></canvas></div>
-      <figure class="hero-greet">
-        <img src="assets/welcome-figure-full-v1.png?v=1" alt="Abanob Bassily" width="259" height="719" loading="eager" decoding="async">
-      </figure>
-      <p class="eyebrow reveal">
-        <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 6.2 5.1 10.6 11.3 11.3C17.1 12 12.7 16.4 12 22.6 11.3 16.4 6.9 12 .7 11.3 6.9 10.6 11.3 6.2 12 0Z"/></svg>
-        <span data-ar="ماركتنج · هوية بصرية · محتوى" data-en="Marketing · Visual identity · Content">Marketing · Visual identity · Content</span>
-      </p>
+<main id="top">
 
-      <h1 class="hero-title">
-        <span class="line"><span class="line-inner" data-ar="بحوّل الأفكار" data-en="I turn ideas into">I turn ideas into</span></span>
-        <span class="line line--accent"><span class="line-inner" data-ar="لتجارب الناس تفتكرها." data-en="experiences people notice.">experiences people notice.</span></span>
-      </h1>
-
-      <span class="hero-hello" data-ar="أهلاً، أنا أبانوب." data-en="Hey, I'm Abanob.">Hey, I'm Abanob.</span>
-      <p class="hero-sub reveal" style="--d:.15s">
-        <span data-ar="ماركتنج إبداعي. حكي بصري. تجارب رقمية."
-              data-en="Creative Marketing. Visual Storytelling. Digital Experiences.">Creative Marketing. Visual Storytelling. Digital Experiences.</span>
-      </p>
-
-      <div class="hero-actions reveal" style="--d:.25s">
-        <a class="btn btn-solid" href="#work"><span data-ar="شوف الشغل" data-en="Explore my work">Explore my work</span></a>
-        <a class="btn btn-ghost" href="#contact"><span data-ar="يلا نشتغل" data-en="Let's work together">Let's work together</span></a>
+  <!-- ============ 01 hero ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-grid wrap">
+      <div class="hero-copy">
+        <p class="kicker reveal"><span class="dot" aria-hidden="true"></span><span data-ar="تسويق رقمي إبداعي — القاهرة" data-en="Creative digital marketer — Cairo">تسويق رقمي إبداعي — القاهرة</span></p>
+        <h1 class="hero-title">
+          <span class="line"><span class="line-in" data-ar="أحوّل الأفكار" data-en="I turn ideas">أحوّل الأفكار</span></span>
+          <span class="line"><span class="line-in" data-ar="لتجارب" data-en="into">لتجارب</span></span>
+          <span class="line"><span class="line-in accent" data-ar="حقيقية." data-en="experiences.">حقيقية.</span></span>
+        </h1>
+        <p class="hero-desc reveal">
+          <span data-ar="التفكير الإبداعي بيلتقي بالسرد البصري. ببني تجارب رقمية ليها معنى، من خلال التصميم والمحتوى والإبداع." data-en="Creative thinking meets visual storytelling. I build meaningful digital experiences through design, content and creativity.">التفكير الإبداعي بيلتقي بالسرد البصري. ببني تجارب رقمية ليها معنى، من خلال التصميم والمحتوى والإبداع.</span>
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-solid" href="#work"><span data-ar="شوف الشغل" data-en="Explore my work">شوف الشغل</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#contact"><span data-ar="يلا نتكلم" data-en="Let's connect">يلا نتكلم</span></a>
+        </div>
       </div>
-
-      <ul class="hero-facts reveal" style="--d:.35s">
-        <li><b data-ar="٨" data-en="8">8</b> <span data-ar="خدمات أساسية" data-en="core services">core services</span></li>
-        <li><b data-ar="عربي + إنجليزي" data-en="Arabic + English">Arabic + English</b></li>
-        <li><b data-ar="تسليم" data-en="Delivery">Delivery</b> <span data-ar="بملفات مفتوحة" data-en="with open files">with open files</span></li>
-      </ul>
+      <div class="hero-figure" id="heroFigure" data-parallax="0.06">
+        <div class="hero-figure-glow" aria-hidden="true"></div>
+        <img src="assets/welcome-figure-full-v1.png?v=1" alt="Abanob's mascot character" width="900" height="1200">
+      </div>
+    </div>
+    <div class="hero-foot wrap">
+      <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+      <a class="scroll-cue" href="#work" aria-label="Scroll to work">
+        <span data-ar="انزل" data-en="Scroll">انزل</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 13l6 6 6-6"/></svg>
+      </a>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marqueeTrack"></div>
-  </div>
-
-  <section class="section" id="services">
+  <!-- ============ 02 works ============ -->
+  <section class="section" id="work">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="num">01</span>
-        <h2><span data-ar="المنيو" data-en="The menu">The menu</span></h2>
-        <p class="sec-note"><span data-ar="كل حاجة تحت بعضها، تختار منها اللي محتاجه." data-en="Everything in one place. Pick what you need.">Everything in one place. Pick what you need.</span></p>
+      <header class="sec-head">
+        <span class="sec-num" aria-hidden="true">02</span>
+        <div>
+          <h2 class="sec-title"><span data-ar="أعمال مختارة" data-en="Selected works">أعمال مختارة</span></h2>
+          <p class="sec-note"><span data-ar="شغل حقيقي اتعمل، بلا أرقام ولا عملاء متألّفين." data-en="Real pieces, made for real clients. No invented numbers or clients.">شغل حقيقي اتعمل، بلا أرقام ولا عملاء متألّفين.</span></p>
+        </div>
+      </header>
+
+      <div class="filters" id="workFilters" role="group" aria-label="Filter work">
+        <button class="chip is-on" type="button" data-filter="all"><span data-ar="الكل" data-en="All">الكل</span><i id="countAll">22</i></button>
+        <button class="chip" type="button" data-filter="social"><span data-ar="سوشيال ومحتوى" data-en="Social & content">سوشيال ومحتوى</span></button>
+        <button class="chip" type="button" data-filter="design"><span data-ar="تصميم وهوية" data-en="Design & branding">تصميم وهوية</span></button>
+        <button class="chip" type="button" data-filter="video"><span data-ar="فيديو وموشن" data-en="Video & motion">فيديو وموشن</span></button>
+        <button class="chip" type="button" data-filter="web"><span data-ar="تجارب رقمية" data-en="Digital experiences">تجارب رقمية</span></button>
       </div>
 
-      <ol class="menu">
-        <li class="menu-item reveal">
-          <span class="menu-no">01</span>
-          <div class="menu-body">
-            <h3><span data-ar="إدارة السوشيال ميديا" data-en="Social media management">Social media management</span></h3>
-            <p><span data-ar="خطة محتوى، كالندر، تنظيم الصفحة، تنسيق النشر، ثبات الهوية، ودعم التفاعل مع الجمهور." data-en="Content planning, calendars, page organisation, publishing coordination, brand consistency and audience engagement support.">Content planning, calendars, page organisation, publishing coordination, brand consistency and audience engagement support.</span></p>
-            <p class="tags"><span data-ar="كالندر · تنظيم صفحة · نشر · تفاعل" data-en="Calendars · Page setup · Publishing · Engagement">Calendars · Page setup · Publishing · Engagement</span></p>
-          </div>
-          <div class="menu-motion">
-            <svg class="mg mg--id" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
-              <circle class="mg-ring" cx="120" cy="60" r="40"/>
-              <circle class="mg-core" cx="120" cy="60" r="29"/>
-              <circle class="mg-sw w1" cx="98" cy="118" r="7"/>
-              <circle class="mg-sw w2" cx="120" cy="118" r="7"/>
-              <circle class="mg-sw w3" cx="142" cy="118" r="7"/>
-            </svg>
-          </div>
-        </li>
-        <li class="menu-item reveal">
-          <span class="menu-no">02</span>
-          <div class="menu-body">
-            <h3><span data-ar="استراتيجية محتوى إبداعية" data-en="Creative content strategy">Creative content strategy</span></h3>
-            <p><span data-ar="أفكار محتوى، بحث الجمهور والمنافسين، محاور المحتوى، كونسبتات حملات، وتخطيط الريلز والشورت." data-en="Content ideas, audience and competitor research, content pillars, campaign concepts, and reels and short-form planning.">Content ideas, audience and competitor research, content pillars, campaign concepts, and reels and short-form planning.</span></p>
-            <p class="tags"><span data-ar="أفكار · بحث · محاور · حملات" data-en="Ideas · Research · Pillars · Campaigns">Ideas · Research · Pillars · Campaigns</span></p>
-          </div>
-          <div class="menu-motion">
-            <svg class="mg mg--brand" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
-              <rect class="mg-block b1" x="65" y="44" width="34" height="24" rx="5"/>
-              <rect class="mg-block b2" x="103" y="44" width="34" height="24" rx="5"/>
-              <rect class="mg-block b3" x="141" y="44" width="34" height="24" rx="5"/>
-              <rect class="mg-block b4" x="65" y="72" width="34" height="24" rx="5"/>
-              <rect class="mg-block b5" x="103" y="72" width="34" height="24" rx="5"/>
-              <rect class="mg-block b6 red" x="141" y="72" width="34" height="24" rx="5"/>
-            </svg>
-          </div>
-        </li>
-        <li class="menu-item reveal">
-          <span class="menu-no">03</span>
-          <div class="menu-body">
-            <h3><span data-ar="التصميم الجرافيكي" data-en="Graphic design">Graphic design</span></h3>
-            <p><span data-ar="تصاميم سوشيال، كرياتيف إعلانات، فيجوالز ترويجية، ومحتوى ملتزم بالهوية، كله على Canva." data-en="Social designs, ad creatives, promotional visuals and brand-consistent content, built in Canva.">Social designs, ad creatives, promotional visuals and brand-consistent content, built in Canva.</span></p>
-            <p class="tags"><span data-ar="تصاميم سوشيال · إعلانات · فيجوالز" data-en="Social designs · Ad creatives · Promo visuals">Social designs · Ad creatives · Promo visuals</span></p>
-          </div>
-          <div class="menu-motion">
-            <svg class="mg mg--design" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
-              <circle class="mg-ring" cx="120" cy="70" r="40"/>
-              <path class="mg-arc" d="M120 30 A40 40 0 0 1 160 70"/>
-              <rect class="mg-square" x="101" y="51" width="38" height="38" rx="9"/>
-              <circle class="mg-dot" cx="120" cy="70" r="5"/>
-              <path class="mg-draw" d="M22 114 C 58 114, 58 26, 96 26"/>
-              <path class="mg-draw d2" d="M218 26 C 182 26, 182 114, 144 114"/>
-            </svg>
-          </div>
-        </li>
-        <li class="menu-item reveal">
-          <span class="menu-no">04</span>
-          <div class="menu-body">
-            <h3><span data-ar="مونتاج الفيديو والحكي البصري" data-en="Video editing and visual storytelling">Video editing and visual storytelling</span></h3>
-            <p><span data-ar="مونتاج شورت، ريلز، إخراج سينمائي، تصحيح وتدريج ألوان، موشن جرافيك وتايبوجرافي، انتقالات، وتحسين بصري بمساعدة AI." data-en="Short-form editing, reels, cinematic direction, colour correction and grading, motion graphics and type, transitions, and AI-assisted visual enhancement.">Short-form editing, reels, cinematic direction, colour correction and grading, motion graphics and type, transitions, and AI-assisted visual enhancement.</span></p>
-            <p class="tags"><span data-ar="ريلز · تدريج ألوان · موشن · فيكس" data-en="Reels · Grading · Motion · VFX">Reels · Grading · Motion · VFX</span></p>
-          </div>
-          <div class="menu-motion">
-            <svg class="mg mg--video" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
-              <rect class="mg-frame" x="28" y="16" width="184" height="64" rx="8"/>
-              <rect class="mg-thumb" x="36" y="24" width="168" height="48" rx="5"/>
-              <rect class="mg-thumb" x="36" y="24" width="168" height="48" rx="5"/>
-              <rect class="mg-thumb" x="36" y="24" width="168" height="48" rx="5"/>
-              <rect class="mg-clip" x="28" y="100" width="72" height="16" rx="4"/>
-              <rect class="mg-clip" x="104" y="100" width="76" height="16" rx="4"/>
-              <rect class="mg-clip" x="184" y="100" width="28" height="16" rx="4"/>
-              <rect class="mg-pick" x="26" y="97" width="76" height="22" rx="7"/>
-              <rect class="mg-playhead" x="28" y="92" width="2" height="30" rx="1"/>
-            </svg>
-          </div>
-        </li>
-        <li class="menu-item reveal">
-          <span class="menu-no">05</span>
-          <div class="menu-body">
-            <h3><span data-ar="تصميم البريزنتيشن" data-en="Presentation design">Presentation design</span></h3>
-            <p><span data-ar="بريزنتيشن شركات وبيتش ديك، حكي بصري، ترتيب معلومات، تصوير بيانات، وتخطيطات سلايدات مبتكرة." data-en="Corporate and pitch decks, visual storytelling, information hierarchy, data visualisation and creative slide layouts.">Corporate and pitch decks, visual storytelling, information hierarchy, data visualisation and creative slide layouts.</span></p>
-            <p class="tags"><span data-ar="ديك · ترتيب معلومات · بيانات" data-en="Decks · Info hierarchy · Data visuals">Decks · Info hierarchy · Data visuals</span></p>
-          </div>
-          <div class="menu-motion">
-            <svg class="mg mg--slides" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
-              <g class="mg-slide s3">
-                <rect class="card" x="62" y="30" width="116" height="72" rx="8"/>
-                <rect class="bar" x="76" y="46" width="42" height="6" rx="3"/>
-                <rect class="bar" x="76" y="60" width="70" height="6" rx="3"/>
-              </g>
-              <g class="mg-slide s2">
-                <rect class="card" x="62" y="30" width="116" height="72" rx="8"/>
-                <rect class="bar" x="76" y="44" width="52" height="6" rx="3"/>
-                <rect class="bar" x="76" y="58" width="82" height="6" rx="3"/>
-                <rect class="bar" x="76" y="72" width="34" height="6" rx="3"/>
-              </g>
-              <g class="mg-slide s1">
-                <rect class="card" x="62" y="30" width="116" height="72" rx="8"/>
-                <rect class="bar red" x="76" y="44" width="34" height="7" rx="3"/>
-                <rect class="bar" x="76" y="58" width="88" height="6" rx="3"/>
-                <rect class="bar" x="76" y="71" width="64" height="6" rx="3"/>
-                <rect class="bar red" x="76" y="84" width="26" height="9" rx="4"/>
-              </g>
-            </svg>
-          </div>
-        </li>
-        <li class="menu-item reveal">
-          <span class="menu-no">06</span>
-          <div class="menu-body">
-            <h3><span data-ar="كتابة الكوبي ومحتوى السيو" data-en="Copywriting and SEO content">Copywriting and SEO content</span></h3>
-            <p><span data-ar="كوبي ماركتنج عربي، كابشنز، رسائل ترويجية، ومقالات وبوستات موجهة للسيو." data-en="Arabic marketing copy, captions, promotional messaging, and SEO-oriented articles and posts.">Arabic marketing copy, captions, promotional messaging, and SEO-oriented articles and posts.</span></p>
-            <p class="tags"><span data-ar="كوبي عربي · كابشن · مقالات سيو" data-en="Arabic copy · Captions · SEO articles">Arabic copy · Captions · SEO articles</span></p>
-          </div>
-          <div class="menu-motion">
-            <svg class="mg mg--script" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
-              <rect class="mg-line l1" x="40" y="34" width="160" height="9" rx="4"/>
-              <rect class="mg-line l2" x="40" y="56" width="122" height="9" rx="4"/>
-              <rect class="mg-line l3" x="40" y="78" width="142" height="9" rx="4"/>
-              <rect class="mg-caret" x="40" y="100" width="3" height="14" rx="1.5"/>
-            </svg>
-          </div>
-        </li>
-        <li class="menu-item reveal">
-          <span class="menu-no">07</span>
-          <div class="menu-body">
-            <h3><span data-ar="تحليل الأداء" data-en="Performance analysis">Performance analysis</span></h3>
-            <p><span data-ar="إنسايتس، تحليل أداء المحتوى والتفاعل، وليستة واضحة باللي يتحسّن بعد كده." data-en="Insights, content performance and engagement analysis, and a clear list of what to improve next.">Insights, content performance and engagement analysis, and a clear list of what to improve next.</span></p>
-            <p class="tags"><span data-ar="إنسايتس · أداء · خطوات" data-en="Insights · Performance · Next steps">Insights · Performance · Next steps</span></p>
-          </div>
-          <div class="menu-motion">
-            <svg class="mg mg--chart" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
-              <line class="mg-axis" x1="26" y1="114" x2="214" y2="114"/>
-              <rect class="mg-bar" x="38" y="74" width="22" height="40" rx="3"/>
-              <rect class="mg-bar" x="72" y="58" width="22" height="56" rx="3"/>
-              <rect class="mg-bar" x="106" y="66" width="22" height="48" rx="3"/>
-              <rect class="mg-bar" x="140" y="40" width="22" height="74" rx="3"/>
-              <rect class="mg-bar" x="174" y="26" width="22" height="88" rx="3"/>
-              <polyline class="mg-trend" points="49,68 83,52 117,60 151,34 185,20"/>
-            </svg>
-          </div>
-        </li>
-        <li class="menu-item reveal">
-          <span class="menu-no">08</span>
-          <div class="menu-body">
-            <h3><span data-ar="بناء المواقع" data-en="Website building">Website building</span></h3>
-            <p><span data-ar="لاندنج بيدج ومواقع بورتفوليو أو بروفايل: عربي وإنجليزي في نفس الصفحة، سريعة على الموبايل، وسهلة تعدلها بعد كده من غير ما تتبني من الأول." data-en="Landing pages and portfolio or profile sites: Arabic and English on the same page, fast on mobile, and easy to update afterwards without a rebuild.">Landing pages and portfolio or profile sites: Arabic and English on the same page, fast on mobile, and easy to update afterwards without a rebuild.</span></p>
-            <p class="tags"><span data-ar="لاندنج بيدج · مواقع بورتفوليو · عربي + إنجليزي · تعديلات سهلة" data-en="Landing pages · Portfolio sites · Arabic + English · Easy updates">Landing pages · Portfolio sites · Arabic + English · Easy updates</span></p>
-          </div>
-          <div class="menu-motion">
-            <svg class="mg mg--web" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
-              <rect class="mg-win" x="34" y="16" width="172" height="108" rx="8"/>
-              <line class="mg-winbar" x1="34" y1="38" x2="206" y2="38"/>
-              <circle class="mg-dot" cx="46" cy="27" r="3"/>
-              <circle class="mg-dot" cx="57" cy="27" r="3"/>
-              <circle class="mg-dot" cx="68" cy="27" r="3"/>
-              <rect class="mg-block" x="48" y="50" width="62" height="10" rx="3"/>
-              <rect class="mg-block" x="48" y="70" width="144" height="6" rx="3"/>
-              <rect class="mg-block" x="48" y="84" width="118" height="6" rx="3"/>
-              <rect class="mg-cta" x="48" y="98" width="54" height="14" rx="7"/>
-            </svg>
-          </div>
-        </li>
-      </ol>
-
+      <div class="work-grid" id="workGrid"></div>
     </div>
   </section>
 
-  <section class="section section-alt" id="work">
+  <!-- ============ 03 what i create ============ -->
+  <section class="section section-alt" id="services">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="num">02</span>
-        <h2><span data-ar="مختارات" data-en="Selected work">Selected work</span></h2>
-        <p class="sec-note"><span data-ar="نماذج من الشغل. المشاريع الكاملة والمصادر على الإيميل." data-en="Samples of the work. Full projects and source files by email.">Samples of the work. Full projects and source files by email.</span></p>
-      </div>
+      <header class="sec-head">
+        <span class="sec-num" aria-hidden="true">03</span>
+        <div>
+          <h2 class="sec-title"><span data-ar="بعمل إيه" data-en="What I create">بعمل إيه</span></h2>
+          <p class="sec-note"><span data-ar="أربع مساحات بشتغل فيها، وكل واحدة بتكمّل التانية." data-en="Four disciplines, each one feeding the next.">أربع مساحات بشتغل فيها، وكل واحدة بتكمّل التانية.</span></p>
+        </div>
+      </header>
 
-      <figure class="work-hero reveal">
-        <img src="assets/work/hero-banner.webp" alt="Abanob Bassily - digital marketer, content creator, designer" width="1600" height="898" loading="eager" decoding="async">
-      </figure>
+      <div class="disc-grid">
+        <article class="disc reveal">
+          <span class="disc-num" aria-hidden="true">01</span>
+          <h3><span data-ar="المحتوى الرقمي" data-en="Digital content">المحتوى الرقمي</span></h3>
+          <ul>
+            <li><span data-ar="إدارة سوشيال ميديا" data-en="Social media management">إدارة سوشيال ميديا</span></li>
+            <li><span data-ar="تخطيط محتوى" data-en="Content planning">تخطيط محتوى</span></li>
+            <li><span data-ar="صناعة المحتوى" data-en="Content creation">صناعة المحتوى</span></li>
+            <li><span data-ar="كتابة إعلانية" data-en="Copywriting">كتابة إعلانية</span></li>
+            <li><span data-ar="محتوى SEO" data-en="SEO content">محتوى SEO</span></li>
+          </ul>
+          <span class="disc-line" aria-hidden="true"></span>
+        </article>
 
-      <div class="work-filters reveal" id="workFilters" role="group" aria-label="Filter work by category"></div>
+        <article class="disc reveal">
+          <span class="disc-num" aria-hidden="true">02</span>
+          <h3><span data-ar="التصميم البصري" data-en="Visual design">التصميم البصري</span></h3>
+          <ul>
+            <li><span data-ar="تصميم جرافيك" data-en="Graphic design">تصميم جرافيك</span></li>
+            <li><span data-ar="تصاميم سوشيال ميديا" data-en="Social media designs">تصاميم سوشيال ميديا</span></li>
+            <li><span data-ar="تصميم على كانفا" data-en="Canva design">تصميم على كانفا</span></li>
+            <li><span data-ar="تصميم بريزنتيشن" data-en="Presentation design">تصميم بريزنتيشن</span></li>
+            <li><span data-ar="تواصل بصري" data-en="Visual communication">تواصل بصري</span></li>
+          </ul>
+          <span class="disc-line" aria-hidden="true"></span>
+        </article>
 
-      <div class="work-grid" id="workGrid">
-        <noscript><p class="sec-note">الشغل بيتعرض هنا. الإيميل: abanob.ashraf11111@gmail.com</p></noscript>
+        <article class="disc reveal">
+          <span class="disc-num" aria-hidden="true">03</span>
+          <h3><span data-ar="فيديو وموشن" data-en="Video & motion">فيديو وموشن</span></h3>
+          <ul>
+            <li><span data-ar="مونتاج فيديو" data-en="Video editing">مونتاج فيديو</span></li>
+            <li><span data-ar="ريلز وشورت" data-en="Reels and short-form">ريلز وشورت</span></li>
+            <li><span data-ar="موشن جرافيك" data-en="Motion graphics">موشن جرافيك</span></li>
+            <li><span data-ar="مؤثرات بصرية" data-en="Creative visual effects">مؤثرات بصرية</span></li>
+          </ul>
+          <span class="disc-line" aria-hidden="true"></span>
+        </article>
+
+        <article class="disc reveal">
+          <span class="disc-num" aria-hidden="true">04</span>
+          <h3><span data-ar="تجارب رقمية" data-en="Digital experiences">تجارب رقمية</span></h3>
+          <ul>
+            <li><span data-ar="مواقع بورتفوليو شخصية" data-en="Personal portfolio websites">مواقع بورتفوليو شخصية</span></li>
+            <li><span data-ar="مشاريع مواقع إبداعية" data-en="Creative website projects">مشاريع مواقع إبداعية</span></li>
+            <li><span data-ar="بريزنتيشن رقمي" data-en="Digital presentations">بريزنتيشن رقمي</span></li>
+            <li><span data-ar="تجارب تفاعلية" data-en="Interactive experiences">تجارب تفاعلية</span></li>
+          </ul>
+          <span class="disc-line" aria-hidden="true"></span>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="cases" hidden>
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="num">04</span>
-        <h2><span data-ar="دراسات حالة" data-en="Case studies">Case studies</span></h2>
-        <p class="sec-note"><span data-ar="المشروع من الأول: المشكلة، البحث، الاستراتيجية، التنفيذ، والنتيجة." data-en="The whole project: the challenge, the research, the strategy, the execution and the result.">The whole project: the challenge, the research, the strategy, the execution and the result.</span></p>
-      </div>
-      <div class="cases-grid" id="casesGrid"></div>
-    </div>
-  </section>
-
+  <!-- ============ 04 process ============ -->
   <section class="section" id="process">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="num">03</span>
-        <h2><span data-ar="الطريقة" data-en="The process">The process</span></h2>
-        <p class="sec-note"><span data-ar="سبع مراحل، من الفكرة للتحسين." data-en="Seven stages, from the first idea to the improvement.">Seven stages, from the first idea to the improvement.</span></p>
-      </div>
+      <header class="sec-head">
+        <span class="sec-num" aria-hidden="true">04</span>
+        <div>
+          <h2 class="sec-title"><span data-ar="طريقة الشغل" data-en="Creative process">طريقة الشغل</span></h2>
+          <p class="sec-note"><span data-ar="أربع مراحل من الفكرة لحد التسليم." data-en="Four stages, from the idea to the delivery.">أربع مراحل من الفكرة لحد التسليم.</span></p>
+        </div>
+      </header>
 
-      <ol class="timeline reveal">
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-body">
-              <span class="step-no">01</span>
-              <h3><span data-ar="الفكرة" data-en="Idea">Idea</span></h3>
-              <p><span data-ar="سطر واحد شايل الفكرة كلها." data-en="One line that carries the whole idea.">One line that carries the whole idea.</span></p>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-body">
-              <span class="step-no">02</span>
-              <h3><span data-ar="البحث" data-en="Research">Research</span></h3>
-              <p><span data-ar="الجمهور، السوق، واللي موجود بالفعل." data-en="The audience, the market, and what is already out there.">The audience, the market, and what is already out there.</span></p>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-body">
-              <span class="step-no">03</span>
-              <h3><span data-ar="الاستراتيجية" data-en="Strategy">Strategy</span></h3>
-              <p><span data-ar="الرسالة، الزاوية، وفين هتتنشر." data-en="The message, the angle, and where it goes.">The message, the angle, and where it goes.</span></p>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-body">
-              <span class="step-no">04</span>
-              <h3><span data-ar="الإنشاء" data-en="Creation">Creation</span></h3>
-              <p><span data-ar="تصميم ومونتاج وكتابة: الحاجة نفسها بتتعمل." data-en="Design, edit, write: the thing itself gets made.">Design, edit, write: the thing itself gets made.</span></p>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-body">
-              <span class="step-no">05</span>
-              <h3><span data-ar="التنفيذ" data-en="Execution">Execution</span></h3>
-              <p><span data-ar="نسخ ومقاسات وصيغ، جاهزة للنشر." data-en="Versions, formats and sizes, ready to publish.">Versions, formats and sizes, ready to publish.</span></p>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-body">
-              <span class="step-no">06</span>
-              <h3><span data-ar="التحليل" data-en="Analysis">Analysis</span></h3>
-              <p><span data-ar="إيه اللي مشي، وإيه اللي لأ، وليه." data-en="What landed, what did not, and why.">What landed, what did not, and why.</span></p>
-            </div>
-          </li>
-          <li class="tl-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-body">
-              <span class="step-no">07</span>
-              <h3><span data-ar="التحسين" data-en="Improvement">Improvement</span></h3>
-              <p><span data-ar="الدورة الجاية مبنية على الأرقام." data-en="The next round is built on the numbers.">The next round is built on the numbers.</span></p>
-            </div>
-          </li>
-        </ol>    </div>
+      <ol class="steps" id="steps">
+        <span class="steps-rail" aria-hidden="true"><span class="steps-fill" id="stepsFill"></span></span>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3><span data-ar="أفهم" data-en="Discover">أفهم</span></h3>
+          <p><span data-ar="أفهم الفكرة والجمهور والهدف والتحدي اللي محتاجين نحلّه." data-en="Understand the idea, the audience, the objectives and the challenge.">أفهم الفكرة والجمهور والهدف والتحدي اللي محتاجين نحلّه.</span></p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3><span data-ar="أستكشف" data-en="Explore">أستكشف</span></h3>
+          <p><span data-ar="بحث واستكشاف اتجاهات إبداعية وتطوير كونسبتات." data-en="Research, explore creative directions and develop concepts.">بحث واستكشاف اتجاهات إبداعية وتطوير كونسبتات.</span></p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3><span data-ar="أنفّذ" data-en="Create">أنفّذ</span></h3>
+          <p><span data-ar="أحوّل الكونسبت المختار لتجربة بصرية أو رقمية كاملة." data-en="Turn the chosen concept into a complete visual or digital experience.">أحوّل الكونسبت المختار لتجربة بصرية أو رقمية كاملة.</span></p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">04</span>
+          <h3><span data-ar="أصقل" data-en="Refine">أصقل</span></h3>
+          <p><span data-ar="مراجعة وتحسين وتطوير، وبعدها تسليم الشغل النهائي." data-en="Review, optimise, improve, then deliver the final work.">مراجعة وتحسين وتطوير، وبعدها تسليم الشغل النهائي.</span></p>
+        </li>
+      </ol>
+    </div>
   </section>
 
-  <section class="section section-alt" id="about">
+  <!-- ============ 05 results ============ -->
+  <section class="section section-alt" id="results">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-num" aria-hidden="true">05</span>
+        <div>
+          <h2 class="sec-title"><span data-ar="النتائج" data-en="Results &amp; impact">النتائج</span></h2>
+          <p class="sec-note"><span data-ar="أرقام من مشروع واحد حقيقي، ومنسوبة له بالاسم." data-en="Numbers from one real project, attributed to it by name.">أرقام من مشروع واحد حقيقي، ومنسوبة له بالاسم.</span></p>
+        </div>
+      </header>
+
+      <div class="stats">
+        <article class="stat reveal">
+          <span class="stat-tag"><span data-ar="نمو الصفحة" data-en="Page growth">نمو الصفحة</span></span>
+          <p class="stat-num stat-num--ltr"><span class="stat-pre">0</span><span class="stat-arrow" aria-hidden="true">→</span><span class="count" data-count="5000" data-prefix="~">~5,000</span></p>
+          <p class="stat-label"><span data-ar="متابع على صفحة د. مارينا، في حوالي ٣ لـ ٤ شهور." data-en="followers on Dr. Marina's page, in about 3–4 months.">متابع على صفحة د. مارينا، في حوالي ٣ لـ ٤ شهور.</span></p>
+        </article>
+
+        <article class="stat reveal">
+          <span class="stat-tag stat-tag--paid"><span data-ar="حملة إعلانية مدفوعة" data-en="Paid advertising campaign">حملة إعلانية مدفوعة</span></span>
+          <p class="stat-num"><span class="count" data-count="25000" data-prefix="~">~25,000</span><span class="stat-unit"><span data-ar="مشاهدة" data-en="views">مشاهدة</span></span></p>
+          <p class="stat-label"><span data-ar="في أول حملة وعي، خلال يومين. دي مشاهدات إعلان مدفوع — مش وصول عضوي." data-en="on the first awareness campaign, in two days. These are paid campaign views, not organic reach.">في أول حملة وعي، خلال يومين. دي مشاهدات إعلان مدفوع — مش وصول عضوي.</span></p>
+        </article>
+      </div>
+
+      <p class="stats-note reveal"><span data-ar="الأرقام دي من شغل مع د. مارينا. المشاهدات جاية من إعلان مدفوع، وبنسبها للإعلان — مش للنمو العضوي." data-en="Both figures come from work with Dr. Marina. The views come from paid advertising and are attributed to the campaign, not to organic reach.">الأرقام دي من شغل مع د. مارينا. المشاهدات جاية من إعلان مدفوع، وبنسبها للإعلان — مش للنمو العضوي.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 06 about ============ -->
+  <section class="section" id="about">
     <div class="wrap about-grid">
       <div class="about-mark reveal">
-        <img src="assets/logo-mark.png" alt="AbanouB.BassilY logo" data-parallax="0.05">
+        <img src="assets/logo-mark.png" alt="AbanouB.BassilY logo" data-parallax="0.05" width="900" height="900">
       </div>
-      <div class="about-text reveal">
-        <span class="num">05</span>
-        <h2><span data-ar="عني" data-en="About">About</span></h2>
-        <p class="about-lead"><span data-ar="أنا أبانوب باسيلي. بشتغل ماركتنج وتصميم." data-en="I'm Abanob Bassily. I work in marketing and design.">I'm Abanob Bassily. I work in marketing and design.</span></p>
-        <p><span data-ar="بعمل فيديوهات مونتاج، تصاميم، وبريزنتيشن، وببني براند من الصفر بهوية بصرية كاملة، وبجهز سكريبتات وأفكار. بحب الشغل اللي شكله حاد وواضح، والكلام اللي بيقول حاجة." data-en="I edit video, design, build presentations, build brands from scratch with a complete visual identity, and write scripts and ideas. I like work that looks sharp and says something.">I edit video, design, build presentations, build brands from scratch with a complete visual identity, and write scripts and ideas. I like work that looks sharp and says something.</span></p>
-        <p><span data-ar="بشتغل عربي وإنجليزي، وبسلّم بملفات مفتوحة تقدر تعدل عليها بعدين." data-en="I work in Arabic and English, and I deliver open files you can keep editing later.">I work in Arabic and English, and I deliver open files you can keep editing later.</span></p>
-        <ul class="about-approach">
-          <li><span data-ar="أفهم البراند" data-en="Understand the brand">Understand the brand</span></li>
-          <li><span data-ar="أحدد الجمهور" data-en="Identify the audience">Identify the audience</span></li>
-          <li><span data-ar="أطوّر أفكار" data-en="Develop the ideas">Develop the ideas</span></li>
-          <li><span data-ar="أحوّلها لمحتوى" data-en="Turn them into content">Turn them into content</span></li>
-          <li><span data-ar="أحسّن بالتحليل" data-en="Improve through analysis">Improve through analysis</span></li>
+      <div class="about-text">
+        <header class="sec-head sec-head--inline">
+          <span class="sec-num" aria-hidden="true">06</span>
+          <div><h2 class="sec-title"><span data-ar="عني" data-en="About me">عني</span></h2></div>
+        </header>
+        <h3 class="about-lead reveal"><span data-ar="الإبداع أكبر من إن الحاجة تبان حلوة." data-en="Creativity is more than making things look good.">الإبداع أكبر من إن الحاجة تبان حلوة.</span></h3>
+        <p class="reveal"><span data-ar="أنا أبانوب. مؤمن إن الإبداع هو تحويل الأفكار لتجارب ليها معنى، بتفضل في الذاكرة، وبتوصل. شغلي بيجمع بين التسويق الرقمي والتصميم وصناعة المحتوى والتفكير الإبداعي، علشان الفكرة تتكلم أحسن وتسيب أثر." data-en="I'm Abanob. I believe creativity is about transforming ideas into meaningful, memorable and effective experiences. My work brings together digital marketing, visual design, content creation and creative thinking, so an idea communicates better and leaves a mark.">أنا أبانوب. مؤمن إن الإبداع هو تحويل الأفكار لتجارب ليها معنى، بتفضل في الذاكرة، وبتوصل. شغلي بيجمع بين التسويق الرقمي والتصميم وصناعة المحتوى والتفكير الإبداعي، علشان الفكرة تتكلم أحسن وتسيب أثر.</span></p>
+        <p class="reveal"><span data-ar="بشتغل ماركتنج وتصميم: مونتاج فيديو، تصاميم، بريزنتيشن، بناء براند من الصفر بهوية بصرية كاملة، وسكريبتات وأفكار. بحب الشغل اللي شكله حاد وواضح، والكلام اللي بيقول حاجة." data-en="I work in marketing and design: video editing, design, presentations, building a brand from scratch with a complete visual identity, and writing scripts and ideas. I like work that looks sharp and says something.">بشتغل ماركتنج وتصميم: مونتاج فيديو، تصاميم، بريزنتيشن، بناء براند من الصفر بهوية بصرية كاملة، وسكريبتات وأفكار. بحب الشغل اللي شكله حاد وواضح، والكلام اللي بيقول حاجة.</span></p>
+        <p class="reveal"><span data-ar="بشتغل عربي وإنجليزي، وبسلّم بملفات مفتوحة تقدر تعدّل عليها بعدين." data-en="I work in Arabic and English, and I deliver open files you can keep editing later.">بشتغل عربي وإنجليزي، وبسلّم بملفات مفتوحة تقدر تعدّل عليها بعدين.</span></p>
+        <ul class="approach reveal">
+          <li><span data-ar="أفهم البراند" data-en="Understand the brand">أفهم البراند</span></li>
+          <li><span data-ar="أحدد الجمهور" data-en="Identify the audience">أحدد الجمهور</span></li>
+          <li><span data-ar="أطوّر أفكار" data-en="Develop the ideas">أطوّر أفكار</span></li>
+          <li><span data-ar="أحوّلها لمحتوى" data-en="Turn them into content">أحوّلها لمحتوى</span></li>
+          <li><span data-ar="أحسّن بالتحليل" data-en="Improve through analysis">أحسّن بالتحليل</span></li>
         </ul>
+
+        <div class="cred reveal">
+          <h4 class="cred-head"><span data-ar="شهادات" data-en="Credentials">شهادات</span></h4>
+          <ul class="cred-list">
+            <li>
+              <span class="cred-issuer">Edraak</span>
+              <span class="cred-title lat" dir="ltr">Digital Advertising — Managing Paid Campaigns</span>
+              <span class="cred-sub"><span class="lat" dir="ltr">16/9/2025</span> · <span data-ar="شهادة إتمام مستوى · ٤ ساعات" data-en="Level completion certificate · 4 hours">شهادة إتمام مستوى · ٤ ساعات</span></span>
+              <a class="cred-link" href="assets/certs/edraak-paid-campaigns.pdf" target="_blank" rel="noopener"><span data-ar="الشهادة" data-en="Certificate">الشهادة</span> ↗</a>
+            </li>
+            <li>
+              <span class="cred-issuer">Edraak</span>
+              <span class="cred-title lat" dir="ltr">Digital Marketing: SEO, Analytics, and Online Presence</span>
+              <span class="cred-sub"><span class="lat" dir="ltr">16/9/2025</span> · <span data-ar="شهادة تخصص · ٣ كورسات" data-en="Specialization certificate · 3 courses">شهادة تخصص · ٣ كورسات</span></span>
+              <a class="cred-link" href="assets/certs/edraak-seo-analytics.pdf" target="_blank" rel="noopener"><span data-ar="الشهادة" data-en="Certificate">الشهادة</span> ↗</a>
+            </li>
+          </ul>
+          <p class="cred-note"><span data-ar="الشهادتين مطبوعتين باسم أبانوب أشرف مكرم، الاسم الكامل — نفس الشخص." data-en="Both certificates are printed to Abanoub Ashraf Makram, his full name. Same person.">الشهادتين مطبوعتين باسم أبانوب أشرف مكرم، الاسم الكامل — نفس الشخص.</span></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="credentials">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="num">06</span>
-        <h2><span data-ar="شهادات" data-en="Credentials">Credentials</span></h2>
-        <p class="sec-note"><span data-ar="تدريب متوثّق بشهادات." data-en="Training, completed and certified.">Training, completed and certified.</span></p>
-      </div>
-
-      <div class="cred-grid">
-        <article class="cred-card reveal">
-          <button class="cred-shot" type="button" data-zoom="assets/certs/edraak-paid-campaigns.webp" data-zoom-title="Edraak certificate for Digital Advertising - Managing Paid Campaigns (PDF)" aria-label="Open the Edraak certificate for Digital Advertising - Managing Paid Campaigns (PDF)">
-            <img src="assets/certs/edraak-paid-campaigns.webp" alt="Edraak Level Completion Certificate for Digital Advertising - Managing Paid Campaigns, awarded to Abanoub Ashraf Makram on 16/9/2025" width="1933" height="1369" loading="lazy" decoding="async">
-          </button>
-          <div class="cred-meta">
-            <span class="cred-issuer lat">Edraak</span>
-            <h3 class="cred-title lat">Digital Advertising - Managing Paid Campaigns</h3>
-            <p class="cred-sub"><span data-ar="شهادة إتمام مستوى · صادرة في " data-en="Level Completion Certificate · Issued ">Level Completion Certificate · Issued </span><span class="lat">16/9/2025</span><span data-ar=" · 4 ساعات تدريب" data-en=" · 4 training hours"> · 4 training hours</span></p>
-            <a class="cred-link" href="assets/certs/edraak-paid-campaigns.pdf" target="_blank" rel="noopener"><span data-ar="اعرض الشهادة (PDF)" data-en="View certificate (PDF)">View certificate (PDF)</span> ↗</a>
-          </div>
-        </article>
-
-        <article class="cred-card reveal">
-          <button class="cred-shot" type="button" data-zoom="assets/certs/edraak-seo-analytics.webp" data-zoom-title="Edraak certificate for Digital Marketing: SEO, Analytics, and Online Presence (PDF)" aria-label="Open the Edraak certificate for Digital Marketing: SEO, Analytics, and Online Presence (PDF)">
-            <img src="assets/certs/edraak-seo-analytics.webp" alt="Edraak certificate for Digital Marketing: SEO, Analytics, and Online Presence, awarded to Abanoub Ashraf Makram on 16/9/2025" width="1933" height="1369" loading="lazy" decoding="async">
-          </button>
-          <div class="cred-meta">
-            <span class="cred-issuer lat">Edraak</span>
-            <h3 class="cred-title lat">Digital Marketing: SEO, Analytics, and Online Presence</h3>
-            <p class="cred-sub"><span data-ar="شهادة تخصص · صادرة في " data-en="Specialization certificate · Issued ">Specialization certificate · Issued </span><span class="lat">16/9/2025</span><span data-ar=" · 3 كورسات تخصص" data-en=" · 3 specialization courses"> · 3 specialization courses</span></p>
-            <a class="cred-link" href="assets/certs/edraak-seo-analytics.pdf" target="_blank" rel="noopener"><span data-ar="اعرض الشهادة (PDF)" data-en="View certificate (PDF)">View certificate (PDF)</span> ↗</a>
-          </div>
-        </article>
-      </div>
-
-      <p class="cred-note reveal"><span data-ar="الشهادتين مطبوعتين باسم أبانوب أشرف مكرم، وهو اسمه الكامل — نفس الشخص اللي بيشتغل باسم أبانوب باسيلي." data-en="Both certificates are printed to Abanoub Ashraf Makram, his full name. Same person as Abanoub Bassily.">Both certificates are printed to Abanoub Ashraf Makram, his full name. Same person as Abanoub Bassily.</span></p>
-    </div>
-  </section>
-
+  <!-- ============ 07 contact ============ -->
   <section class="section contact" id="contact">
     <div class="wrap">
-      <span class="num reveal">07</span>
-      <h2 class="contact-title reveal">
-        <span data-ar="خلينا نعمل حاجة الناس تفتكرها." data-en="Let's create something people remember.">Let's create something people remember.</span>
-      </h2>
-      <p class="contact-lead reveal">
-        <span data-ar="عندك فكرة، براند، أو مشروع في دماغك؟ خلينا نحوّله لحاجة ليها معنى." data-en="Have an idea, a brand, or a project in mind? Let's turn it into something meaningful.">Have an idea, a brand, or a project in mind? Let's turn it into something meaningful.</span>
-      </p>
-      <p class="contact-sub reveal">
-        <span data-ar="ابعتلي فكرة المشروع في سطرين، وأنا أرد عليك." data-en="Send me the idea in two lines, and I'll get back to you.">Send me the idea in two lines, and I'll get back to you.</span>
-      </p>
+      <header class="sec-head">
+        <span class="sec-num" aria-hidden="true">07</span>
+        <div><h2 class="sec-title"><span data-ar="عندك فكرة؟ خلّيها تتحقق." data-en="Have an idea? Let's make it real.">عندك فكرة؟ خلّيها تتحقق.</span></h2></div>
+      </header>
+      <p class="contact-lead reveal"><span data-ar="عندك مشروع أو فكرة أو فرصة تعاون؟ يلا نتكلم." data-en="Have a project, a creative idea, or an opportunity to collaborate? Let's talk.">عندك مشروع أو فكرة أو فرصة تعاون؟ يلا نتكلم.</span></p>
+
       <div class="contact-actions reveal">
-        <a class="btn btn-solid wa-btn" href="https://wa.me/abanoub.bassily0" target="_blank" rel="noopener">
-          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          <span data-ar="كلمني على واتساب" data-en="Message me on WhatsApp">Message me on WhatsApp</span>
+        <a class="btn btn-solid" href="https://wa.me/abanoub.bassily0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-wa"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.5 8.8c0 3 2.4 5.4 5.4 5.4"/></svg>
+          <span data-ar="واتساب" data-en="WhatsApp">واتساب</span>
         </a>
-
-        <!-- CONTACT EMAIL: this block is the email unit. Swap the whole div when the animated email treatment arrives. -->
-        <div class="contact-email" id="contactEmail">
-          <span class="email-avatar" aria-hidden="true">
-            <img class="avatar-layer avatar-portrait" src="assets/avatar-portrait.webp" alt="" width="240" height="240" decoding="async">
-            <img class="avatar-layer avatar-logo" src="assets/avatar-logo.webp" alt="" width="240" height="240" decoding="async">
-          </span>
-          <span class="contact-email-unit">
-            <a class="mail" href="mailto:abanob.ashraf11111@gmail.com?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF" dir="ltr">abanob.ashraf11111@gmail.com</a>
-            <button class="copy-btn" id="copyEmail" type="button" data-copy="abanob.ashraf11111@gmail.com">
-              <span class="copy-label" data-ar="انسخ الإيميل" data-en="Copy email">Copy email</span>
-            </button>
-          </span>
-        </div>
-        <!-- /CONTACT EMAIL -->
-
-        <div class="email-offer">
-          <span class="email-offer-tag"><span class="email-offer-dot" aria-hidden="true"></span><span data-ar="إيميل متحرك" data-en="Animated email">Animated email</span></span>
-          <p class="email-offer-line"><span data-ar="الإيميل اللي جنبك مش صورة بس: الصورة الأول، وبعدها اللوجو، في حركة واحدة. إيميلك يقدر يبقى بالشكل الاحترافي ده كمان، سواء شركتك ليها هوية بصرية، أو عايز تعمل لوجو أو رمز ليك يخليك مختلف." data-en="The email beside you is not just a picture: the photo first, then the logo, in one motion. Yours can look this professional too, whether your company already has a visual identity, or you want a logo or symbol of your own that sets you apart.">The email beside you is not just a picture: the photo first, then the logo, in one motion. Yours can look this professional too, whether your company already has a visual identity, or you want a logo or symbol of your own that sets you apart.</span></p>
-        </div>
+        <a class="btn btn-ghost" href="mailto:abanob.ashraf11111@gmail.com?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+          <span data-ar="إيميل" data-en="Email">إيميل</span>
+        </a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/abanoub.bassily0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg>
+          <span data-ar="إنستجرام" data-en="Instagram">إنستجرام</span>
+        </a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/Abanoub.Bassily" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z"/></svg>
+          <span data-ar="فيسبوك" data-en="Facebook">فيسبوك</span>
+        </a>
       </div>
 
-      <ul class="contact-socials reveal">
-        <li><a href="https://www.facebook.com/Abanoub.Bassily" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-          <span data-ar="فيسبوك" data-en="Facebook">Facebook</span>
-        </a></li>
-        <li><a href="https://www.instagram.com/abanoub.bassily0" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.44 1.44-1.44.793 0 1.44.646 1.44 1.44z"/></svg>
-          <span data-ar="إنستجرام" data-en="Instagram">Instagram</span>
-        </a></li>
-      </ul>
+      <div class="contact-row reveal">
+        <span class="contact-label"><span data-ar="الإيميل مباشرة" data-en="Email, direct">الإيميل مباشرة</span></span>
+        <a class="mail" href="mailto:abanob.ashraf11111@gmail.com" dir="ltr">abanob.ashraf11111@gmail.com</a>
+        <button class="copy-btn" id="copyEmail" type="button" data-copy="abanob.ashraf11111@gmail.com">
+          <span class="copy-txt" data-ar="انسخ" data-en="Copy">انسخ</span>
+        </button>
+      </div>
     </div>
   </section>
+
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <img src="assets/logo-mark.png" alt="" width="40" height="40">
-      <span>
-        <span class="footer-name" dir="ltr">AbanouB.BassilY</span>
-        <span class="footer-sub" dir="ltr">DIGITAL MARKETING</span>
-      </span>
-    </div>
-    <p class="footer-note"><span data-ar="© 2026 أبانوب باسيلي. كل الحقوق محفوظة." data-en="© 2026 Abanob Bassily. All rights reserved.">© 2026 Abanob Bassily. All rights reserved.</span></p>
-    <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+    <span class="footer-brand" dir="ltr">AbanouB.BassilY</span>
+    <span class="footer-mid"><span data-ar="تصميم وتطوير أبانوب باسيلي" data-en="Designed and built by Abanob Bassily">تصميم وتطوير أبانوب باسيلي</span></span>
+    <a class="to-top" href="#top"><span data-ar="فوق" data-en="Top">فوق</span> ↑</a>
   </div>
 </footer>
 
-<script src="work.js?v=75"></script>
-<script src="cases.js?v=71"></script>
-<script src="app.js?v=71"></script>
-<script src="entry-v8.js?v=1"></script>
-<script>
-(function(){var f=document.querySelector(".hero-greet");if(!f)return;
- var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(rm){f.classList.add("in");return;}
- window.setTimeout(function(){f.classList.add("in");},140);})();
-</script>
-<script type="module" src="sparkle3d.js?v=71"></script>
+<!-- ============ project dialog ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <button class="modal-close" id="modalClose" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="modal-body" id="modalBody"></div>
+</div>
+
+<script src="work.js?v=76"></script>
+<script src="v2.js?v=1"></script>
 </body>
 </html>
