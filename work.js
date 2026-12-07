@@ -14,6 +14,7 @@
      video: '',                                       // 'assets/work/clip.mp4' بدل الصورة
      href:  '',                                       // لينك الشغل، أو '' لو مفيش
      chip:  'Post' أو { ar: 'بوست', en: 'Post' },      // الشيب الصغير على الصورة
+     skill: '',                                       // 'ai-ugc' يضيف شارة مهارة تحت الصورة
      tag:   { ar: '...', en: '...' },
      title: { ar: '...', en: '...' },
      desc:  { ar: '...', en: '...' }
@@ -196,6 +197,7 @@ window.WORK_ITEMS = [
     image: 'assets/work/video-content-design.webp',
     video: '',
     href: '',
+    skill: 'ai-ugc',
     chip: { ar: 'تصميم محتوى', en: 'Content design' },
     tag: { ar: 'فيديو ومحتوى', en: 'Video + content' },
     title: { ar: 'جرافيك فيديو ومحتوى', en: 'Video and content graphic' },

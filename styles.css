@@ -604,3 +604,15 @@ html[dir="rtl"] .contact-title{font-family:var(--display-ar);font-weight:800;fon
 .lat{direction:ltr;text-align:left;unicode-bidi:isolate}
 html[dir="rtl"] .lat{text-align:right}
 @media (max-width:760px){.cred-grid{grid-template-columns:1fr}}
+
+/* skill badge on the video work: reads as a skill, not as a piece label */
+.work-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.skill-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;line-height:1;
+  color:var(--ink);background:rgba(244,241,236,.055);
+  border:1px solid var(--line-soft);border-radius:999px;
+  padding:4px 10px 4px 8px;direction:ltr;white-space:nowrap;
+}
+.skill-badge .skill-mark{width:12px;height:12px;flex:none;color:var(--red-lit);opacity:.9}
+.work-card:hover .skill-badge{border-color:rgba(200,0,0,.4)}

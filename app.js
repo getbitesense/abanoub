@@ -42,6 +42,12 @@
     return esc(value);
   }
 
+  // skill badges: a label on the work, not a claim about how it was made
+  var SPARK = '<svg class="skill-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.2l1.55 4.35 4.35 1.55-4.35 1.55L10.5 15l-1.55-4.35L4.6 9.1l4.35-1.55L10.5 3.2z"/><path d="M18.2 14.4l.72 2.02 2.02.72-2.02.72-.72 2.02-.72-2.02-2.02-.72 2.02-.72.72-2.02z"/></svg>';
+  var SKILLS = {
+    'ai-ugc': '<span class="skill-badge" dir="ltr">' + SPARK + 'AI UGC Creator</span>'
+  };
+
   function renderWork() {
     var grid = document.getElementById('workGrid');
     var items = window.WORK_ITEMS || [];
@@ -58,10 +64,12 @@
         media = ART[art] || ART.script;
       }
       var chip = item.chip ? '<span class="work-chip" dir="auto">' + bi(item.chip) + '</span>' : '';
+      var skill = SKILLS[item.skill] || '';
+      var kicker = '<div class="work-kicker">' + skill + '<span class="work-tag">' + bi(item.tag) + '</span></div>';
       var card =
         '<div class="work-visual work-visual--' + esc(art) + '">' + media + chip + '</div>' +
         '<div class="work-meta">' +
-          '<span class="work-tag">' + bi(item.tag) + '</span>' +
+          kicker +
           '<h3>' + bi(item.title) + '</h3>' +
           '<p>' + bi(item.desc) + '</p>' +
         '</div>';
