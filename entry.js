@@ -16,6 +16,8 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
         audio.preload = 'none';
         audio.loop = false;
         audio.src = 'assets/welcome-' + (isAr() ? 'ar' : 'en') + '-v2.mp3?v=2';
+        audio.style.display = 'none';
+        document.body.appendChild(audio);
       }
       var p = audio.play();
       if (p && p.catch) p.catch(function () {});
