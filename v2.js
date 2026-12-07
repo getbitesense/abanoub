@@ -450,6 +450,7 @@
     });
     var services = document.querySelectorAll('#services .disc li').length;
     var certs = document.querySelectorAll('.cred-list li').length;
+    var maxN = 1;
     var items = [
       { n: pieces, ar: 'شغل في الأعمال المختارة', en: 'selected works' },
       { n: cats, ar: 'تصنيفات للشغل', en: 'work categories' },
@@ -457,18 +458,25 @@
       { n: certs, ar: 'شهادة من إدراك', en: 'Edraak certificates' },
       { n: 2, ar: 'لغتين: عربي وإنجليزي', en: 'languages: Arabic and English' }
     ];
+    items.forEach(function (it) { maxN = Math.max(maxN, it.n || 0); });
+    var CIRC = 2 * Math.PI * 52;
     host.innerHTML = items.map(function (it) {
       var n = it.n || 0, ticks = '', i;
+      /* tick weight scales with the count, so 2 big beads and 23 fine ticks carry the same presence */
+      var bead = n <= 6, r = bead ? 6.4 : 0, w = n <= 12 ? 2.6 : 1.8;
       for (i = 0; i < n; i++) {
         var rot = (360 / n) * i;
-        ticks += (n <= 4)
-          ? '<circle class="gauge-tick" cx="60" cy="11" r="3.6" transform="rotate(' + rot + ' 60 60)"></circle>'
-          : '<line class="gauge-tick" x1="60" y1="7" x2="60" y2="17" transform="rotate(' + rot + ' 60 60)"></line>';
+        ticks += bead
+          ? '<circle class="gauge-tick" cx="60" cy="12" r="' + r + '" transform="rotate(' + rot + ' 60 60)"></circle>'
+          : '<line class="gauge-tick" x1="60" y1="6" x2="60" y2="17" stroke-width="' + w + '" transform="rotate(' + rot + ' 60 60)"></line>';
       }
+      var frac = maxN ? n / maxN : 0;
+      var off = (CIRC * (1 - frac)).toFixed(1);
       return '<div class="gauge">' +
         '<div class="gauge-figure">' +
         '<svg class="gauge-ring" viewBox="0 0 120 120" aria-hidden="true">' +
-        '<circle class="gauge-track" cx="60" cy="60" r="52"></circle>' + ticks + '</svg>' +
+        '<circle class="gauge-track" cx="60" cy="60" r="52"></circle>' +
+        '<circle class="gauge-arc" cx="60" cy="60" r="52" stroke-dasharray="' + CIRC.toFixed(1) + '" stroke-dashoffset="' + CIRC.toFixed(1) + '" data-to="' + off + '" transform="rotate(-90 60 60)"></circle>' + ticks + '</svg>' +
         '<span class="gauge-num" data-count="' + n + '">' + n + '</span>' +
         '</div>' +
         '<span class="gauge-label">' + langSpan({ ar: it.ar, en: it.en }) + '</span>' +
@@ -486,7 +494,21 @@
         numEl.textContent = target;
         return;
       }
+      var arc = g.querySelector('.gauge-arc');
       var total = 900, n = ticks.length || 1, step = total / n;
+      if (arc) {
+        if (reduce) { arc.style.strokeDashoffset = arc.getAttribute('data-to'); }
+        else {
+          var to = parseFloat(arc.getAttribute('data-to')), s0 = null;
+          (function grow(ts) {
+            if (!s0) s0 = ts;
+            var q = Math.min(1, (ts - s0) / total);
+            arc.style.strokeDashoffset = (CIRC - (CIRC - to) * (1 - Math.pow(1 - q, 2))).toFixed(1);
+            if (q < 1) requestAnimationFrame(grow);
+          })(performance.now());
+          setTimeout(function () { arc.style.strokeDashoffset = to; }, total + 80);
+        }
+      }
       ticks.forEach(function (t, i) { setTimeout(function () { t.classList.add('on'); }, i * step); });
       numEl.textContent = '0';
       var start = null;
@@ -557,11 +579,13 @@
       if (!on()) {
         sec.classList.remove('cine-on');
         sec.style.removeProperty('--cine-h');
+        [].forEach.call(grid.children, function (c) { c.style.opacity = ''; c.style.transform = ''; });
         grid.style.transform = '';
         if (bar) bar.style.transform = '';
         return;
       }
       sec.classList.add('cine-on');
+      [].forEach.call(grid.children, function (c) { c.style.opacity = '1'; c.style.transform = 'none'; });
       grid.style.transform = 'translate3d(0,0,0)';
       requestAnimationFrame(function () {
         travel = Math.max(0, grid.scrollWidth - grid.clientWidth);

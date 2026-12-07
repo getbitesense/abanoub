@@ -700,3 +700,9 @@ html[dir="rtl"] .cine-bar i{transform-origin:100% 50%}
 .cine-hint{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(240,240,243,.4)}
 html[lang="ar"] .cine-hint{letter-spacing:.02em;text-transform:none;font-size:11px}
 @media (prefers-reduced-motion:reduce){.cine-rail{display:none}}
+
+/* gauges: one family — faint full ring, proportional red arc, ticks that scale with the count */
+.gauge-arc{fill:none;stroke:rgba(255,23,53,.5);stroke-width:3.4;stroke-linecap:round}
+.gauge-tick{fill:none;stroke:currentColor}
+.gauge circle.gauge-tick{stroke:none;fill:rgba(255,23,53,.85)}
+.gauge-tick.on{opacity:1}
