@@ -15,6 +15,8 @@
      href:  '',                                       // لينك الشغل، أو '' لو مفيش
      chip:  'Post' أو { ar: 'بوست', en: 'Post' },      // الشيب الصغير على الصورة
      skill: '',                                       // 'ai-ugc' يضيف شارة مهارة تحت الصورة
+     cat:   'social' | 'video' | 'design' | 'presentation' | 'strategy',
+     notes: { objective: '', concept: '', execution: '', deliverables: '' }, // اختياري: بيظهر في صفحة الشغل
      tag:   { ar: '...', en: '...' },
      title: { ar: '...', en: '...' },
      desc:  { ar: '...', en: '...' }
@@ -30,6 +32,7 @@ window.WORK_ITEMS = [
     wide: true,
     chip: { ar: 'كونسبت', en: 'Concept' },
     tag: { ar: 'بناء أفكار براند', en: 'Brand ideation' },
+    cat: 'strategy',
     title: { ar: 'كونسبت براند - Noore', en: 'Brand concept - Noore' },
     desc: {
       ar: 'بورد فكرة براند لماركة ملابس، تلات اتجاهات إبداعية جانب بعض: كل اتجاه بعنوانه، تلات فريمات ستوري بورد بالتوقيتات، وهوك وسطر طريقة تصوير وهدف، مع اسكتشات وماركات للوجو.',
@@ -43,6 +46,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'مجموعة', en: 'Set' },
     tag: { ar: 'تصاميم سوشيال', en: 'Social designs' },
+    cat: 'social',
     title: { ar: 'مجموعة تصاميم سوشيال', en: 'Social design set' },
     desc: {
       ar: 'لوحة فيها تسع تصاميم سوشيال مع بعض: كارت مندوب عقاري، كارت عيادة أسنان بالمراجعات، إعلان دونتس، بوست نجومنا، عرض بيتزا ١+١، إعلان مجوهرات، إعلان تنظيف أسنان، صفحة كاروسيل تغذية، وكارت فيديو.',
@@ -56,6 +60,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
     tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    cat: 'social',
     title: { ar: 'إعلان تنظيف أسنان', en: 'Dental cleaning ad' },
     desc: {
       ar: 'إعلان تنظيف جير لمركز أسنان: تقسيم نص وصورة، الشمال فيه اللوجو والهيدلاين بتنظيف الجير بـ ١٥٠ جنية لحامل الإعلان، بادج كشف مجانًا، وبلوك CONTACT US برقم التليفون والموقع، واليمين كلوز-أب لمريض على الكرسي.',
@@ -69,6 +74,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'بريزنتيشن', en: 'Deck' },
     tag: { ar: 'تصميم بريزنتيشن', en: 'Presentation design' },
+    cat: 'presentation',
     title: { ar: 'بريزنتيشن - خطة تسويق', en: 'Presentation - marketing plan' },
     desc: {
       ar: 'بريزنتيشن خطة تسويق من ٩ سلايدات: غلاف أسود بهوية العلامة، أجندة، أهداف الحملة، خطة أسبوعية على ٤ أسابيع، مؤشرات أداء شهرية، وسلايد ختامي.',
@@ -82,6 +88,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'بريزنتيشن', en: 'Deck' },
     tag: { ar: 'سلايدات محتوى', en: 'Content slides' },
+    cat: 'presentation',
     title: { ar: 'بريزنتيشن - أفكار محتوى', en: 'Presentation - content ideas' },
     desc: {
       ar: 'ديك من ١٠ سلايدات على شكل كاروسيل: كل صفحة فكرة محتوى صحّي (فيديوهات، أكل، هرمونات، قهوة، مناعة) بنفس الألوان والخطوط، وغلاف أزرق بعنوان VIDEOS FOR CONTENT.',
@@ -95,6 +102,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'شعار', en: 'Logo' },
     tag: { ar: 'هوية بصرية', en: 'Brand identity' },
+    cat: 'design',
     title: { ar: 'شعار مركز أسنان', en: 'Dental centre logo' },
     desc: {
       ar: 'شعار لمركز أسنان: ضرس متحدد بخط أزرق، مع خط أخضر رفيع داخل الجذر وشرايط خضراء متدرجة على الجانب، والاسم Ghanem Dental Center بخط أزرق تحته، على خلفية رمادية فاتحة.',
@@ -108,6 +116,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'شعار', en: 'Logo' },
     tag: { ar: 'هوية بصرية', en: 'Brand identity' },
+    cat: 'design',
     title: { ar: 'شعار FUNZY - علامة أطفال', en: 'FUNZY logo - kids brand' },
     desc: {
       ar: 'تلات نسخ من نفس الشعار لعلامة أطفال: كلمة FUNZY بحروف تلاتية الأبعاد كل حرف بلونه، وكل نسخة معاها شخصية كرتونية مختلفة (طفل ناطط على ترامبولين، طفل ماسك بالونات، وكائن صغير طاير بطيّارة ورقي)، ومونوجرام AB في دايرة سودا في الركن.',
@@ -121,6 +130,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
     tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    cat: 'social',
     title: { ar: 'إعلان مجوهرات - أسورة', en: 'Jewellery ad - bracelet' },
     desc: {
       ar: 'بوست إعلان لمجوهرات: أسورة ذهب وردي متصوّرة جوّه فريم أبيض مدوّر، على خلفية رمادية دافية، مع هيدلاين NEW ARRIVAL وسطر WE HAVE SPECIAL THE LATEST MODELS.',
@@ -134,6 +144,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
     tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    cat: 'social',
     title: { ar: 'إعلان مجوهرات - سلسلة', en: 'Jewellery ad - necklace' },
     desc: {
       ar: 'بوست تاني من نفس الحملة: موديل ببروفايل لابسة سلسلة ذهب تقيلة جوّه فريم أبيض، بنفس معالجة الهيدلاين NEW ARRIVAL ونفس الخلفية الهادية.',
@@ -147,6 +158,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
     tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    cat: 'social',
     title: { ar: 'إعلان دونتس - وردي', en: 'Donut ad - pink' },
     desc: {
       ar: 'إعلان لدونتس على خلفية وردي بأشعة: أربع دونتس بالسبرينكلز، هيدلاين عربي كبير، وTRY OUR NEW ITEMS بخط الإيد، وكارت تواصل في الركن.',
@@ -160,6 +172,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
     tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    cat: 'social',
     title: { ar: 'إعلان دونتس - كرة أرضية', en: 'Donut ad - globe' },
     desc: {
       ar: 'بوست تاني لنفس البراند: دونتس شوكولاتة على ستاند نحاسي بشكل الكرة الأرضية، بخلفية بيج هادية، وكلام على شكل قوس حوالين الدونتس.',
@@ -173,6 +186,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'بوست', en: 'Post' },
     tag: { ar: 'هوية وإعلان', en: 'Identity + ad' },
+    cat: 'social',
     title: { ar: 'بوست نجومنا', en: 'Nojomna post' },
     desc: {
       ar: 'بوست لمنظّم مناسبات: بالونات عليها علم السعودية، سكاي لاين أخضر، وتلات شخصيات بالزي السعودي رافعين سيوف ذهبية، مع هيدلاين Nojomna ونجومنا.',
@@ -186,6 +200,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
     tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    cat: 'social',
     title: { ar: 'إعلان WEDOREMOTE', en: 'WEDOREMOTE ad' },
     desc: {
       ar: 'إعلان بتدرج أزرق لخدمات عن بعد: شخص قاعد على بيه باج بلابتوب، وحواليه دواير بيضاء بالخدمات (مالية، إدارية، محاسبة، تشغيل، تسويق، تصميم وبرمجة)، وهيدلاين عربي كبير.',
@@ -200,6 +215,7 @@ window.WORK_ITEMS = [
     skill: 'ai-ugc',
     chip: { ar: 'تصميم محتوى', en: 'Content design' },
     tag: { ar: 'فيديو ومحتوى', en: 'Video + content' },
+    cat: 'video',
     title: { ar: 'جرافيك فيديو ومحتوى', en: 'Video and content graphic' },
     desc: {
       ar: 'جرافيك عن صناعة المحتوى: فريم REC، شريط فيلم بزرار تشغيل، كلابر بورد بـ LOADING، وموبايل عليه أيقونات إنستجرام وتيك توك وفيسبوك، وإيدين على لابتوب بأيقونات 3D.',
@@ -213,6 +229,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
     tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    cat: 'social',
     title: { ar: 'إعلان بولي بروجكت', en: 'PolyProject ad' },
     desc: {
       ar: 'إعلان لخدمات تصميم المواقع: صورة مكتب ومونيتورز بمعالجة أحمر مزدوج، هيدلاين أبيض كبير، وزرار Call Now مع رقم الكويت. الكلام العربي في التصميم زي ما هو.',
@@ -226,6 +243,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
     tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    cat: 'social',
     title: { ar: 'إعلان مشهور هب', en: 'MASHHOR-HUB ad' },
     desc: {
       ar: 'إعلان لشركة دعاية وتسويق: خلفية كحلي، موبايل بيعرض فيد الشركة، شخصية قاعدة مرتاحة، وهيدلاين عربي كبير مع رقم واتساب.',
@@ -239,6 +257,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'بوست', en: 'Post' },
     tag: { ar: 'بوست سوشيال', en: 'Social post' },
+    cat: 'social',
     title: { ar: 'بوست كريسماس، أبيض', en: 'Christmas post, white' },
     desc: {
       ar: 'بوست لديكور كريسماس: السناومان المضاء، مونوجرام AB وراه، وهيدلاين بسيريف أحمر. تصميم البوست كامل.',
@@ -252,6 +271,7 @@ window.WORK_ITEMS = [
     href: '',
     chip: { ar: 'قالب', en: 'Template' },
     tag: { ar: 'بوست سوشيال', en: 'Social post' },
+    cat: 'social',
     title: { ar: 'بوست كريسماس، دهبي', en: 'Christmas post, gold' },
     desc: {
       ar: 'نفس الفكرة في مشهد داخلي دهبي، مع بادج وزر فاضيين بيتغيروا لكل عميل. قالب بوست جاهز.',
@@ -278,6 +298,7 @@ window.WORK_ITEMS = [
     href: 'https://getbitesense.github.io/',
     chip: { ar: 'موقع', en: 'Site' },
     tag: { ar: 'ويب', en: 'Web' },
+    cat: 'design',
     title: { ar: 'موقع BiteSense', en: 'The BiteSense site' },
     desc: {
       ar: 'موقع BiteSense: تتبع صيام مع حاسبة BMI.',

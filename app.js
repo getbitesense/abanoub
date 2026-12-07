@@ -35,9 +35,13 @@
     });
   }
 
+  function curLang() {
+    return html.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  }
+
   function bi(value) {
     if (value && typeof value === 'object') {
-      return '<span data-ar="' + esc(value.ar) + '" data-en="' + esc(value.en) + '">' + esc(value.en) + '</span>';
+      return '<span data-ar="' + esc(value.ar) + '" data-en="' + esc(value.en) + '">' + esc(value[curLang()] || value.en) + '</span>';
     }
     return esc(value);
   }
@@ -53,7 +57,7 @@
     var items = window.WORK_ITEMS || [];
     if (!grid || !items.length) return;
 
-    grid.innerHTML = items.map(function (item) {
+    grid.innerHTML = items.map(function (item, index) {
       var art = item.art || 'script';
       var media = '';
       if (item.video) {
@@ -75,7 +79,9 @@
         '</div>';
       var tag = item.href ? 'a' : 'article';
       var href = item.href ? ' href="' + esc(item.href) + '" target="_blank" rel="noopener"' : '';
-      return '<' + tag + ' class="work-card reveal' + (item.wide ? ' is-wide' : '') + '"' + href + '>' + card + '</' + tag + '>';
+      var meta = ' data-cat="' + esc(item.cat || 'design') + '" data-index="' + index + '"';
+      var role = item.href ? '' : ' tabindex="0" role="button"';
+      return '<' + tag + ' class="work-card reveal' + (item.wide ? ' is-wide' : '') + '"' + href + meta + role + '>' + card + '</' + tag + '>';
     }).join('');
 
     // playing videos should not start before they are on screen
@@ -138,10 +144,181 @@
     try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
   }
 
+  /* ---------------- categories + filters ---------------- */
+
+  var CATS = [
+    { id: 'all', ar: 'الكل', en: 'All' },
+    { id: 'social', ar: 'سوشيال ميديا وماركتنج', en: 'Social media & marketing' },
+    { id: 'video', ar: 'فيديو وموشن', en: 'Video & motion' },
+    { id: 'design', ar: 'تصميم جرافيك', en: 'Graphic design' },
+    { id: 'presentation', ar: 'بريزنتيشن', en: 'Presentation design' },
+    { id: 'strategy', ar: 'استراتيجية وحملات', en: 'Strategy & campaigns' }
+  ];
+
+  function renderFilters() {
+    var bar = document.getElementById('workFilters');
+    if (!bar) return;
+    bar.innerHTML = CATS.map(function (c, i) {
+      return '<button class="filter-btn' + (i === 0 ? ' is-active' : '') + '" type="button" data-cat="' + c.id + '" aria-pressed="' + (i === 0) + '">' +
+        '<span data-ar="' + c.ar + '" data-en="' + c.en + '">' + c.en + '</span></button>';
+    }).join('');
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('.filter-btn');
+      if (btn) applyFilter(btn.getAttribute('data-cat'));
+    });
+  }
+
+  function applyFilter(cat) {
+    var bar = document.getElementById('workFilters');
+    if (bar) {
+      Array.prototype.forEach.call(bar.querySelectorAll('.filter-btn'), function (b) {
+        var on = b.getAttribute('data-cat') === cat;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#workGrid .work-card'), function (card) {
+      card.classList.toggle('is-hidden', !(cat === 'all' || card.getAttribute('data-cat') === cat));
+    });
+  }
+
+  /* ---------------- preview modal ---------------- */
+
+  var modal = null;
+  var modalInner = null;
+  var lastFocus = null;
+
+  function buildModal() {
+    if (modal) return;
+    modal = document.createElement('div');
+    modal.className = 'ab-modal';
+    modal.id = 'abModal';
+    modal.hidden = true;
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Preview');
+    modal.innerHTML = '<button class="ab-modal-close" type="button" aria-label="Close preview">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<div class="ab-modal-inner"></div>';
+    document.body.appendChild(modal);
+    modalInner = modal.querySelector('.ab-modal-inner');
+    modal.querySelector('.ab-modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+  }
+
+  function openModal(markup) {
+    buildModal();
+    modalInner.innerHTML = markup;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    lastFocus = document.activeElement;
+    modal.querySelector('.ab-modal-close').focus();
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modalInner.innerHTML = '';
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  var NOTE_LABELS = {
+    objective: { ar: 'الهدف', en: 'Objective' },
+    concept: { ar: 'الفكرة', en: 'Concept' },
+    execution: { ar: 'التنفيذ', en: 'Execution' },
+    deliverables: { ar: 'التسليمات', en: 'Deliverables' }
+  };
+
+  function openWorkDetail(index) {
+    var item = (window.WORK_ITEMS || [])[index];
+    if (!item) return;
+    var media = item.video
+      ? '<video class="ab-modal-media" src="' + esc(item.video) + '" controls muted loop playsinline></video>'
+      : '<img class="ab-modal-media" src="' + esc(item.image) + '" alt="">';
+    var notes = '';
+    if (item.notes) {
+      notes = ['objective', 'concept', 'execution', 'deliverables'].map(function (k) {
+        if (!item.notes[k]) return '';
+        return '<div class="ab-note"><h4>' + bi(NOTE_LABELS[k]) + '</h4><p>' + bi(item.notes[k]) + '</p></div>';
+      }).join('');
+    }
+    openModal('<figure class="ab-modal-figure">' + media + '</figure>' +
+      '<div class="ab-modal-copy">' +
+        '<span class="work-tag">' + bi(item.tag) + '</span>' +
+        '<h3>' + bi(item.title) + '</h3>' +
+        '<p>' + bi(item.desc) + '</p>' + notes +
+      '</div>');
+  }
+
+  var workGridEl = document.getElementById('workGrid');
+  if (workGridEl) {
+    workGridEl.addEventListener('click', function (e) {
+      var card = e.target.closest('.work-card');
+      if (!card || card.tagName === 'A') return;
+      openWorkDetail(Number(card.getAttribute('data-index')));
+    });
+    workGridEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target.closest('.work-card');
+      if (!card || card.tagName === 'A') return;
+      e.preventDefault();
+      openWorkDetail(Number(card.getAttribute('data-index')));
+    });
+  }
+
+  // full-screen preview for the certificates
+  document.addEventListener('click', function (e) {
+    var zoom = e.target.closest('[data-zoom]');
+    if (!zoom) return;
+    openModal('<figure class="ab-modal-figure"><img class="ab-modal-media" src="' + esc(zoom.getAttribute('data-zoom')) + '" alt="' + esc(zoom.getAttribute('data-zoom-title') || '') + '"></figure>');
+  });
+
+  /* ---------------- case studies (only when material exists) ---------------- */
+
+  function renderCases() {
+    var all = (window.CASES || []).filter(function (c) {
+      return c && c.published && c.summary && (c.summary.en || c.summary.ar);
+    });
+    var section = document.getElementById('cases');
+    var wrap = document.getElementById('casesGrid');
+    if (!section || !wrap || !all.length) return;
+    section.hidden = false;
+    wrap.innerHTML = all.map(function (c) {
+      var rows = [['overview', 'Overview'], ['challenge', 'The challenge'], ['research', 'Research and insights'], ['strategy', 'Creative strategy'], ['execution', 'Execution'], ['deliverables', 'Deliverables'], ['results', 'Results']]
+        .filter(function (r) { return c[r[0]] && (c[r[0]].en || c[r[0]].ar); })
+        .map(function (r) {
+          return '<div class="case-row"><h4>' + esc(r[1]) + '</h4><p>' + bi(c[r[0]]) + '</p></div>';
+        }).join('');
+      return '<article class="case-card">' +
+        (c.cover ? '<div class="case-cover"><img src="' + esc(c.cover) + '" alt="" loading="lazy"></div>' : '') +
+        '<div class="case-body"><span class="work-tag">' + bi(c.kind) + '</span>' +
+        '<h3>' + esc(c.client) + '</h3><p class="case-summary">' + bi(c.summary) + '</p>' + rows + '</div></article>';
+    }).join('');
+  }
+
   /* ---------------- boot ---------------- */
+
+  // section numbers follow the sections that are actually on the page
+  function renumber() {
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('section[id]'), function (sec) {
+      if (sec.hidden) return;
+      var num = sec.querySelector('.num');
+      if (!num) return;
+      n += 1;
+      num.textContent = (n < 10 ? '0' : '') + n;
+    });
+  }
 
   renderMarquee();
   renderWork();
+  renderFilters();
+  renderCases();
+  renumber();
 
   var saved = null;
   try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
