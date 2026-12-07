@@ -49,7 +49,7 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', ar ? 'أهلاً بيك' : 'Welcome');
     box.innerHTML =
-      '<div class="entry-figure"><img src="assets/entry-figure-v1.png" alt="" aria-hidden="true"></div>' +
+      '<div class="entry-figure"><video class="entry-vid" src="assets/hero-greeting-v2.webm?v=3" muted autoplay loop playsinline aria-hidden="true"></video></div>' +
       '<div class="entry-mark">AbanouB.BassilY<span>DIGITAL MARKETING</span></div>' +
       '<p class="entry-line">' + (ar ? 'أهلاً. أنا أبانوب.' : "Hey. I'm Abanob.") + '</p>' +
       '<div class="entry-actions">' +
@@ -59,6 +59,13 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
       '<button class="entry-skip" type="button" data-enter="skip">' + (ar ? 'تخطي' : 'Skip') + '</button>';
     document.body.classList.add('is-entry');
     document.body.appendChild(box);
+    var entryVid = box.querySelector('.entry-vid');
+    if (entryVid) {
+      entryVid.addEventListener('playing', function () { entryVid.classList.add('on'); });
+      var vp = entryVid.play();
+      if (vp && vp.catch) vp.catch(function () {});
+      window.setTimeout(function () { entryVid.classList.add('on'); }, 900);
+    }
 
     var done = false;
     function close(withSound) {

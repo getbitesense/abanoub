@@ -548,6 +548,8 @@ html[dir="rtl"] .contact-title{font-family:var(--display-ar);font-weight:800;fon
   body.menu-open{overflow:hidden}
   .brand-sub{display:none}
   .header-tools .entry-figure{width:min(56vw,230px);aspect-ratio:1/1;overflow:hidden;position:relative;margin:0 auto 10px;background:radial-gradient(circle at 50% 35%,rgba(200,0,0,.42),transparent 68%)}
+.entry-vid{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.28);transform-origin:50% 12%;opacity:0;transition:opacity .4s ease;filter:saturate(.92) contrast(.94) drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.entry-vid.on{opacity:1}
 .entry-figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.28);transform-origin:50% 12%;filter:saturate(.92) contrast(.94) drop-shadow(0 18px 30px rgba(0,0,0,.6))}
 .entry-figure::after{content:"";position:absolute;inset:0;background:radial-gradient(125% 85% at 50% 4%,rgba(6,5,8,.55),rgba(6,5,8,.12) 46%,transparent 72%);pointer-events:none}
 .entry.is-speaking .entry-actions,.entry.is-speaking .entry-skip{opacity:0;pointer-events:none;transition:opacity .35s ease}
