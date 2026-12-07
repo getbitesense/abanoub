@@ -925,6 +925,7 @@ body.is-entry .hero-title .line-inner{animation-play-state:paused}
 /* entry moment: the whole figure steps in from the side edge */
 .entry{justify-content:center}
 .entry-body{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vw,26px);text-align:center;max-width:620px;padding:24px;z-index:2;margin-inline-end:min(30vw,400px)}
+.entry.is-speaking .entry-skip{opacity:.55}
 .entry-figure{
   position:absolute;inset-block-end:0;inset-inline-end:0;height:min(78vh,640px);width:auto;z-index:1;
   pointer-events:none;opacity:0;transform:translateX(104%);
