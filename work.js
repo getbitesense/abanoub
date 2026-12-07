@@ -23,6 +23,19 @@
 window.WORK_ITEMS = [
   {
     art: 'identity',
+    image: 'assets/work/social-design-set.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'مجموعة', en: 'Set' },
+    tag: { ar: 'تصاميم سوشيال', en: 'Social designs' },
+    title: { ar: 'مجموعة تصاميم سوشيال', en: 'Social design set' },
+    desc: {
+      ar: 'لوحة فيها تسع تصاميم سوشيال مع بعض: كارت مندوب عقاري، كارت عيادة أسنان بالمراجعات، إعلان دونتس، بوست نجومنا، عرض بيتزا ١+١، إعلان مجوهرات، إعلان تنظيف أسنان، صفحة كاروسيل تغذية، وكارت فيديو.',
+      en: 'A board of nine social designs together: a real estate agent card, a dental clinic card with patient reviews, the donut ad, the Nojomna post, a pizza buy-one-get-one offer, the jewellery ad, the dental cleaning ad, a nutrition carousel page and a video card.'
+    }
+  },
+  {
+    art: 'identity',
     image: 'assets/work/dental-cleaning-ad.webp',
     video: '',
     href: '',
