@@ -586,3 +586,21 @@ html[dir="rtl"] .contact-title{font-family:var(--display-ar);font-weight:800;fon
 /* wide slot: pieces whose own layout needs the full row */
 .work-card.is-wide{grid-column:1 / -1}
 .work-card.is-wide .work-visual{aspect-ratio:16 / 9}
+
+/* credentials: Edraak certificates, shown exactly as issued */
+.cred-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,26px);margin-top:clamp(24px,3vw,38px)}
+.cred-card{background:var(--bg-2);border:1px solid var(--line-soft);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .35s ease,box-shadow .35s ease}
+.cred-card:hover{border-color:rgba(200,0,0,.55);box-shadow:0 24px 60px -34px rgba(200,0,0,.5)}
+.cred-shot{display:block;background:#f4f2ef;line-height:0}
+.cred-shot img{width:100%;height:auto;transition:transform .55s ease}
+.cred-card:hover .cred-shot img{transform:scale(1.012)}
+.cred-meta{padding:clamp(16px,2vw,22px);display:flex;flex-direction:column;gap:9px;flex:1}
+.cred-issuer{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.cred-title{font-family:var(--display-latin);font-size:clamp(19px,2vw,23px);line-height:1.25;font-weight:400}
+.cred-sub{color:var(--muted);font-size:14px;font-weight:300;line-height:1.6}
+.cred-link{margin-top:auto;display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:8px 0 3px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;border-bottom:1px solid var(--line);transition:color .3s ease,border-color .3s ease}
+.cred-link:hover{color:var(--red-lit);border-color:var(--red)}
+.cred-note{margin-top:clamp(18px,2.4vw,26px);color:var(--muted);font-size:14px;font-weight:300;max-width:72ch}
+.lat{direction:ltr;text-align:left;unicode-bidi:isolate}
+html[dir="rtl"] .lat{text-align:right}
+@media (max-width:760px){.cred-grid{grid-template-columns:1fr}}
