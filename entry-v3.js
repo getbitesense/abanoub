@@ -42,7 +42,8 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
     if (headerTools && window.matchMedia('(max-width:760px)').matches) headerTools.insertBefore(mute, headerTools.firstChild);
     else document.body.appendChild(mute);
 
-    if (get(ENTERED) === '1') return;
+    var forced = /[?&]welcome=1(?:&|$)/.test(window.location.search);
+    if (get(ENTERED) === '1' && !forced) return;
 
     var ar = isAr();
     var box = document.createElement('div');
