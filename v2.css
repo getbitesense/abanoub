@@ -710,12 +710,12 @@ html[lang="ar"] .cine-hint{letter-spacing:.02em;text-transform:none;font-size:11
 /* ------------------------------------------------------ phone: red neon frames */
 @media (max-width:860px){
   :is(.card,.disc,.step,.cred-list>li,.gauge,.email-feature,.contact-actions,.contact-mail){
-    border:1px solid rgba(200,0,0,.60);
+    border:1.5px solid rgba(255,23,53,.78);
     box-shadow:
-      0 0 0 1px rgba(255,23,53,.14),
-      0 0 16px rgba(200,0,0,.40),
-      0 0 40px rgba(200,0,0,.16),
-      inset 0 0 24px rgba(200,0,0,.10);
+      0 0 0 1px rgba(255,23,53,.25),
+      0 0 14px rgba(255,23,53,.55),
+      0 0 34px rgba(200,0,0,.38),
+      inset 0 0 20px rgba(200,0,0,.14);
   }
   :is(.card,.disc,.step,.cred-list>li,.gauge,.email-feature,.contact-actions,.contact-mail){
     border-radius:14px;
