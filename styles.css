@@ -867,7 +867,8 @@ html[dir="rtl"] .hero-hello{font-family:var(--display-ar);font-style:normal;font
 .hero-greet-video img{display:block;width:100%}
 .hero-3d{display:none}          /* the greeting replaces the 3D mark in the hero */
 @media (max-width:1023px){
-  .hero-inner > .hero-greet{position:static;transform:none;width:min(56vw,240px);margin:26px auto 4px}
+  .hero{padding-block:clamp(78px,11vh,110px) clamp(44px,7vw,72px)}
+  .hero-inner > .hero-greet{position:static;transform:none;width:min(66vw,268px);margin:2px auto 10px}
 }
 
 /* ---------- voice welcome entry ---------- */
