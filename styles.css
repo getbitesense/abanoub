@@ -872,12 +872,13 @@ html[dir="rtl"] .hero-inner > .hero-greet{inset-inline-end:auto;inset-inline-sta
 @media (max-width:1023px){
   .hero{padding-block:clamp(74px,10vh,104px) clamp(44px,7vw,72px)}
   .hero-inner > .hero-greet{
-    position:relative;top:auto;bottom:auto;inset-inline-end:auto;height:min(27vh,232px);width:auto;
-    margin:0 -12% 4px auto;transform:translateX(30%);
+    position:relative;top:auto;bottom:auto;inset-inline-end:auto;height:auto;width:min(44vw,190px);
+    margin:0 -10% 6px auto;transform:translateX(30%);
     -webkit-mask-image:linear-gradient(to bottom,#000 84%,rgba(0,0,0,.55) 96%,transparent);
     mask-image:linear-gradient(to bottom,#000 84%,rgba(0,0,0,.55) 96%,transparent);
   }
-  html[dir="rtl"] .hero-inner > .hero-greet{margin:0 auto 4px -12%;transform:translateX(-30%)}
+  .hero-greet img{width:100%;height:auto}
+  html[dir="rtl"] .hero-inner > .hero-greet{margin:0 auto 6px -10%;transform:translateX(-30%)}
   .hero-inner > .hero-greet.in{transform:none}
 }
 @media (prefers-reduced-motion:reduce){ .hero-inner > .hero-greet{transition:none} }
