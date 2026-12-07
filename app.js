@@ -213,6 +213,7 @@
     buildModal();
     modalInner.innerHTML = markup;
     modal.hidden = false;
+    window.requestAnimationFrame(function () { modal.classList.add('is-open'); });
     document.body.classList.add('modal-open');
     lastFocus = document.activeElement;
     modal.querySelector('.ab-modal-close').focus();
@@ -220,6 +221,7 @@
 
   function closeModal() {
     if (!modal || modal.hidden) return;
+    modal.classList.remove('is-open');
     modal.hidden = true;
     modalInner.innerHTML = '';
     document.body.classList.remove('modal-open');
@@ -524,3 +526,47 @@
 
   window.__abReady = true;
 })();
+
+
+  /* ---------------- boldness pass: cursor light + work parallax ---------------- */
+
+  (function heroCursorLight() {
+    var hero = document.querySelector('.hero');
+    var light = document.getElementById('heroCursor');
+    if (!hero || !light) return;
+    if (reduceMotion || !window.matchMedia('(hover: hover)').matches) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null, started = false;
+    function loop() {
+      cx += (tx - cx) * 0.09;
+      cy += (ty - cy) * 0.09;
+      light.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) translate(-50%,-50%)';
+      if (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) raf = window.requestAnimationFrame(loop);
+      else raf = null;
+    }
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+      if (!started) { started = true; cx = tx; cy = ty; light.classList.add('is-on'); }
+      if (!raf) raf = window.requestAnimationFrame(loop);
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () { light.classList.remove('is-on'); });
+  })();
+
+  (function workMediaParallax() {
+    if (reduceMotion || !window.matchMedia('(hover: hover)').matches) return;
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target.closest && e.target.closest('.work-card');
+      if (!card) return;
+      var media = card.querySelector('.work-media');
+      if (!media) return;
+      var r = card.getBoundingClientRect();
+      media.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5) * -14);
+      media.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5) * -14);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () {
+      document.querySelectorAll('.work-media').forEach(function (m) {
+        m.style.setProperty('--mx', 0); m.style.setProperty('--my', 0);
+      });
+    }, { passive: true });
+  })();
