@@ -49,7 +49,7 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', ar ? 'أهلاً بيك' : 'Welcome');
     box.innerHTML =
-      '<div class="entry-figure"><img src="assets/hero-greeting-v2-poster.png" alt="" aria-hidden="true"></div>' +
+      '<div class="entry-figure"><img src="assets/entry-figure-v1.png" alt="" aria-hidden="true"></div>' +
       '<div class="entry-mark">AbanouB.BassilY<span>DIGITAL MARKETING</span></div>' +
       '<p class="entry-line">' + (ar ? 'أهلاً. أنا أبانوب.' : "Hey. I'm Abanob.") + '</p>' +
       '<div class="entry-actions">' +
