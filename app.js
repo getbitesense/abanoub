@@ -588,6 +588,7 @@
 
   /* ---------------- voice welcome entry ---------------- */
   (function voiceEntry() {
+    if (!document.body) { document.addEventListener('DOMContentLoaded', voiceEntry, { once: true }); return; }
     var ENTERED = 'ab-entered', MUTED = 'ab-muted';
     function get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
     function set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
