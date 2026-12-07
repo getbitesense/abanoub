@@ -871,9 +871,7 @@ html[dir="rtl"] .hero-hello{font-family:var(--display-ar);font-style:normal;font
 @media (max-width:1023px){
   .hero{padding-block:clamp(78px,11vh,110px) clamp(44px,7vw,72px)}
   .hero-inner > .hero-greet{position:static;transform:none;width:min(56vw,230px);margin:2px auto 10px}
-  /* reserve a clear band at the bottom of the hero for the fixed mute control */
-  .hero{padding-bottom:calc(clamp(76px,16vw,104px) + env(safe-area-inset-bottom,0px))}
-  .hero-facts{padding-bottom:8px}
+
 }
 
 /* ---------- voice welcome entry ---------- */
