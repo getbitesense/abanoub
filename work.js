@@ -2,14 +2,90 @@
    ملف الشغل / Work items
    -------------------------------------------------------------------------
    كل حاجة في قسم "مختارات" بتتكتب هنا. عشان تضيف شغل حقيقي:
-   1) حطّ الملف في assets/work/ (صورة .jpg/.webp أو فيديو .mp4)
-   2) زوّد عنصر جديد في اللستة تحت بنفس الشكل
-   3) image أو video بياخدوا الأولوية على art
-   To add real work: drop the file in assets/work/, then add an item below.
-   `image` or `video` overrides the built-in `art` placeholder.
+   1) حطّ الصورة في assets/work/ (مقاس 1600x1100 أو قريب منه، .webp)
+   2) زوّد عنصر جديد في أول اللستة بنفس الشكل اللي تحت
+   To add a piece: drop the image in assets/work/ and add one object at the
+   top of the list below.
+
+   شكل العنصر / one entry:
+   {
+     art:   'identity' | 'video' | 'web' | 'script'   // رسم بديل لو مفيش صورة
+     image: 'assets/work/file.webp',                  // صورة الشغل (سيبها '' لو في فيديو)
+     video: '',                                       // 'assets/work/clip.mp4' بدل الصورة
+     href:  '',                                       // لينك الشغل، أو '' لو مفيش
+     chip:  'Post' أو { ar: 'بوست', en: 'Post' },      // الشيب الصغير على الصورة
+     tag:   { ar: '...', en: '...' },
+     title: { ar: '...', en: '...' },
+     desc:  { ar: '...', en: '...' }
+   }
    ========================================================================= */
 
 window.WORK_ITEMS = [
+  {
+    art: 'video',
+    image: 'assets/work/video-content-design.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'تصميم محتوى', en: 'Content design' },
+    tag: { ar: 'فيديو ومحتوى', en: 'Video + content' },
+    title: { ar: 'جرافيك فيديو ومحتوى', en: 'Video and content graphic' },
+    desc: {
+      ar: 'جرافيك عن صناعة المحتوى: فريم REC، شريط فيلم بزرار تشغيل، كلابر بورد بـ LOADING، وموبايل عليه أيقونات إنستجرام وتيك توك وفيسبوك، وإيدين على لابتوب بأيقونات 3D.',
+      en: 'A content-making graphic: a REC frame, a film strip with a play button, a clapperboard on LOADING, a phone with the Instagram, TikTok and Facebook icons, and hands on a laptop with 3D social icons.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/polyproject-ad.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'إعلان', en: 'Ad' },
+    tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    title: { ar: 'إعلان بولي بروجكت', en: 'PolyProject ad' },
+    desc: {
+      ar: 'إعلان لخدمات تصميم المواقع: صورة مكتب ومونيتورز بمعالجة أحمر مزدوج، هيدلاين أبيض كبير، وزرار Call Now مع رقم الكويت. الكلام العربي في التصميم زي ما هو.',
+      en: 'An advert for web design services: a desk-and-monitors photo in red duotone, a big white headline, and a Call Now button with the Kuwait number. The Arabic copy is kept as designed.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/mashhor-hub-ad.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'إعلان', en: 'Ad' },
+    tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    title: { ar: 'إعلان مشهور هب', en: 'MASHHOR-HUB ad' },
+    desc: {
+      ar: 'إعلان لشركة دعاية وتسويق: خلفية كحلي، موبايل بيعرض فيد الشركة، شخصية قاعدة مرتاحة، وهيدلاين عربي كبير مع رقم واتساب.',
+      en: 'An ad for an advertising and marketing company: a navy background, a phone showing the company feed, a seated figure, a big Arabic headline and a WhatsApp number.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/christmas-post-white.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'بوست', en: 'Post' },
+    tag: { ar: 'بوست سوشيال', en: 'Social post' },
+    title: { ar: 'بوست كريسماس، أبيض', en: 'Christmas post, white' },
+    desc: {
+      ar: 'بوست لديكور كريسماس: السناومان المضاء، مونوجرام AB وراه، وهيدلاين بسيريف أحمر. تصميم البوست كامل.',
+      en: 'A Christmas decor post: the lit snowman, the AB monogram behind it, and the headline in red serif. The whole post design.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/christmas-post-gold.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'قالب', en: 'Template' },
+    tag: { ar: 'بوست سوشيال', en: 'Social post' },
+    title: { ar: 'بوست كريسماس، دهبي', en: 'Christmas post, gold' },
+    desc: {
+      ar: 'نفس الفكرة في مشهد داخلي دهبي، مع بادج وزر فاضيين بيتغيروا لكل عميل. قالب بوست جاهز.',
+      en: 'The same idea staged in a gold interior, with a blank badge and button that change per client. A reusable post template.'
+    }
+  },
   {
     art: 'identity',
     image: '',
@@ -24,42 +100,16 @@ window.WORK_ITEMS = [
     }
   },
   {
-    art: 'video',
-    image: '',
-    video: '',
-    href: '',
-    chip: '00:38',
-    tag: { ar: 'فيديو', en: 'Video' },
-    title: { ar: 'ريل تعريفي', en: 'Intro reel' },
-    desc: {
-      ar: 'فيديو تعريفي قصير، عربي وإنجليزي، بكابشن وكروت متحركة ومونتاج على الإيقاع.',
-      en: 'A short intro video, Arabic and English, with captions, animated cards and a cut on the beat.'
-    }
-  },
-  {
     art: 'web',
     image: '',
     video: '',
-    href: '',
-    chip: '',
+    href: 'https://getbitesense.github.io/',
+    chip: { ar: 'موقع', en: 'Site' },
     tag: { ar: 'ويب', en: 'Web' },
-    title: { ar: 'أداة تفاعلية', en: 'Interactive tool' },
+    title: { ar: 'موقع BiteSense', en: 'The BiteSense site' },
     desc: {
-      ar: 'موقع فيه حاسبة BMI لكل الأعمار، مبنية من الصفر على معادلات CDC.',
-      en: 'A site with a BMI calculator for every age, built from scratch on the CDC equations.'
-    }
-  },
-  {
-    art: 'script',
-    image: '',
-    video: '',
-    href: '',
-    chip: { ar: 'هوك + سكريبت', en: 'Hook + script' },
-    tag: { ar: 'سكريبت', en: 'Script' },
-    title: { ar: 'إعلان خدمات', en: 'Services ad' },
-    desc: {
-      ar: 'سكريبت وإعلان فيديو من الفكرة للهوك للمونتاج النهائي.',
-      en: 'Script and video ad, from the idea to the hook to the final cut.'
+      ar: 'موقع BiteSense: تتبع صيام مع حاسبة BMI.',
+      en: 'The BiteSense site: a fasting tracker with a BMI calculator.'
     }
   }
 ];
