@@ -37,7 +37,7 @@
 
   function bi(value) {
     if (value && typeof value === 'object') {
-      return '<span data-ar="' + esc(value.ar) + '" data-en="' + esc(value.en) + '">' + esc(value.ar) + '</span>';
+      return '<span data-ar="' + esc(value.ar) + '" data-en="' + esc(value.en) + '">' + esc(value.en) + '</span>';
     }
     return esc(value);
   }
@@ -99,7 +99,7 @@
     var track = document.getElementById('marqueeTrack');
     if (!track) return;
     var one = MARQUEE.map(function (pair) {
-      return '<span data-ar="' + pair[0] + '" data-en="' + pair[1] + '">' + pair[0] + '</span><i>✦</i>';
+      return '<span data-ar="' + pair[0] + '" data-en="' + pair[1] + '">' + pair[1] + '</span><i>✦</i>';
     }).join('');
     track.innerHTML = one + one;
   }
@@ -117,13 +117,13 @@
       if (value !== null) el.textContent = value;
     });
 
-    document.title = TITLES[lang] || TITLES.ar;
+    document.title = TITLES[lang] || TITLES.en;
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', DESCS[lang] || DESCS.ar);
+    if (desc) desc.setAttribute('content', DESCS[lang] || DESCS.en);
 
     if (langToggle) {
       var label = langToggle.querySelector('.lang-on') || langToggle;
-      label.textContent = lang === 'ar' ? 'EN' : 'ع';
+      label.textContent = lang === 'ar' ? 'EN' : 'العربية';
       langToggle.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربية');
     }
 
@@ -139,7 +139,7 @@
   try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
   var fromUrl = null;
   try { fromUrl = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
-  applyLang(fromUrl === 'en' || fromUrl === 'ar' ? fromUrl : (saved === 'en' ? 'en' : 'ar'));
+  applyLang(fromUrl === 'en' || fromUrl === 'ar' ? fromUrl : (saved === 'ar' ? 'ar' : 'en'));
 
   if (langToggle) {
     langToggle.addEventListener('click', function () {
