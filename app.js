@@ -570,3 +570,18 @@
       });
     }, { passive: true });
   })();
+
+  /* ---------------- hero greeting clip: still frame where alpha video cannot play ---------------- */
+  (function greetFallback() {
+    var v = document.querySelector('.hero-greet-video');
+    if (!v) return;
+    var ua = navigator.userAgent || '';
+    var isSafari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Android|Edg/.test(ua);
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isSafari && !still) return;
+    var img = document.createElement('img');
+    img.src = 'assets/hero-greeting-poster.png?v=1';
+    img.alt = 'Abanob waving hello';
+    img.className = 'hero-greet-video';
+    v.replaceWith(img);
+  })();
