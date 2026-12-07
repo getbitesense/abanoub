@@ -23,6 +23,71 @@
 window.WORK_ITEMS = [
   {
     art: 'identity',
+    image: 'assets/work/jew-bracelet-ad.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'إعلان', en: 'Ad' },
+    tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    title: { ar: 'إعلان مجوهرات - أسورة', en: 'Jewellery ad - bracelet' },
+    desc: {
+      ar: 'بوست إعلان لمجوهرات: أسورة ذهب وردي متصوّرة جوّه فريم أبيض مدوّر، على خلفية رمادية دافية، مع هيدلاين NEW ARRIVAL وسطر WE HAVE SPECIAL THE LATEST MODELS.',
+      en: 'A jewellery post: a rose-gold bracelet inside a rounded white frame on a warm grey background, with a NEW ARRIVAL headline and the line WE HAVE SPECIAL THE LATEST MODELS.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/jew-necklace-ad.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'إعلان', en: 'Ad' },
+    tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    title: { ar: 'إعلان مجوهرات - سلسلة', en: 'Jewellery ad - necklace' },
+    desc: {
+      ar: 'بوست تاني من نفس الحملة: موديل ببروفايل لابسة سلسلة ذهب تقيلة جوّه فريم أبيض، بنفس معالجة الهيدلاين NEW ARRIVAL ونفس الخلفية الهادية.',
+      en: 'A second post from the same campaign: a model in profile wearing a chunky gold necklace in a white frame, with the same NEW ARRIVAL treatment and the same quiet backdrop.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/bamboline-donuts-pink.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'إعلان', en: 'Ad' },
+    tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    title: { ar: 'إعلان دونتس - وردي', en: 'Donut ad - pink' },
+    desc: {
+      ar: 'إعلان لدونتس على خلفية وردي بأشعة: أربع دونتس بالسبرينكلز، هيدلاين عربي كبير، وTRY OUR NEW ITEMS بخط الإيد، وكارت تواصل في الركن.',
+      en: 'A donut ad on a pink sunburst: four sprinkled donuts, a big Arabic headline, hand-lettered TRY OUR NEW ITEMS, and a contact card in the corner.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/bamboline-donuts-globe.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'إعلان', en: 'Ad' },
+    tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    title: { ar: 'إعلان دونتس - كرة أرضية', en: 'Donut ad - globe' },
+    desc: {
+      ar: 'بوست تاني لنفس البراند: دونتس شوكولاتة على ستاند نحاسي بشكل الكرة الأرضية، بخلفية بيج هادية، وكلام على شكل قوس حوالين الدونتس.',
+      en: 'A second post for the same brand: a chocolate donut styled as a globe on a brass stand against a soft beige backdrop, with curved type wrapping around it.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/nojomna-post.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'بوست', en: 'Post' },
+    tag: { ar: 'هوية وإعلان', en: 'Identity + ad' },
+    title: { ar: 'بوست نجومنا', en: 'Nojomna post' },
+    desc: {
+      ar: 'بوست لمنظّم مناسبات: بالونات عليها علم السعودية، سكاي لاين أخضر، وتلات شخصيات بالزي السعودي رافعين سيوف ذهبية، مع هيدلاين Nojomna ونجومنا.',
+      en: 'An event-organiser post: balloons carrying the Saudi flag, a green city skyline, and three figures in Saudi dress holding golden swords, with the Nojomna wordmark.'
+    }
+  },
+  {
+    art: 'identity',
     image: 'assets/work/wedoremote-ad.webp',
     video: '',
     href: '',
