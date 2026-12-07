@@ -29,13 +29,14 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
     function armGesture() {
       if (armed) return;
       armed = true;
-      var evs = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
+      /* WebKit only counts touchend, click, doubleclick and keydown as the gesture */
+      var evs = ['touchend', 'click', 'pointerup', 'keydown', 'touchstart', 'pointerdown', 'wheel', 'scroll'];
       function off() { evs.forEach(function (n) { window.removeEventListener(n, fire, true); document.removeEventListener(n, fire, true); }); }
       function fire() {
-        off(); armed = false;
         var a = getAudio();
-        if (!a) return;
-        a.play().catch(function () {});
+        if (!a) { off(); armed = false; return; }
+        if (!a.paused) { off(); armed = false; return; }
+        a.play().then(function () { off(); armed = false; window.__entry = 'played-on-gesture'; }).catch(function () {});
       }
       evs.forEach(function (n) { window.addEventListener(n, fire, { capture: true, passive: true, once: false }); });
     }

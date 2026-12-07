@@ -892,7 +892,6 @@ html[dir="rtl"] .hero-inner > .hero-greet.in{transform:none}
   position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:clamp(18px,3vw,26px);padding:0;text-align:center;
   background:radial-gradient(circle at 50% 38%,rgba(200,0,0,.30),rgba(6,5,9,.96) 62%),#060509;
-  animation:entryIn .5s ease both;
 }
 @keyframes entryIn{from{opacity:0}to{opacity:1}}
 .entry.is-out{animation:entryOut .45s ease forwards}
@@ -909,6 +908,7 @@ html[dir="rtl"] .entry-line{font-family:var(--display-ar);font-style:normal;font
 .entry-skip{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;letter-spacing:.02em;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px}
 .entry-skip:hover{color:var(--ink)}
 body.is-entry .hero-title .line-inner{animation-play-state:paused}
+body.is-entry .hero-hello{opacity:0}
 .mute-toggle{
   position:fixed;inset-inline-start:18px;bottom:18px;z-index:150;width:42px;height:42px;border-radius:50%;
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
@@ -926,7 +926,7 @@ body.is-entry .hero-title .line-inner{animation-play-state:paused}
 
 /* entry moment: the whole figure steps in from the side edge */
 .entry{justify-content:center}
-.entry-body{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vw,26px);text-align:center;max-width:620px;padding:24px;z-index:2;margin-inline-end:min(30vw,400px)}
+.entry-body{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vw,26px);text-align:center;max-width:620px;padding:24px;z-index:2;margin-inline-end:min(30vw,400px);animation:entryIn .45s ease both}
 .entry.is-speaking .entry-skip{opacity:.55}
 .entry-figure{
   position:absolute;inset-block-end:0;inset-inline-end:0;height:min(78vh,640px);width:auto;z-index:1;
