@@ -857,9 +857,8 @@ html[dir="rtl"] .hero-hello{font-family:var(--display-ar);font-style:normal;font
 
 /* hero greeting clip: white-background render kept inside a deliberate rounded frame */
 .hero-inner > .hero-greet{
-  position:absolute;inset-inline-end:0;bottom:0;top:auto;transform:translateX(64%);
+  position:absolute;inset-inline-end:calc((100vw - 100%) / -2 - 3.5vw);bottom:0;top:auto;transform:translateX(64%);
   width:auto;height:min(76vh,680px);margin:0;
-  margin-inline-end:calc(min(0px,calc((100vw - 100%) / -2)) - 3.5vw);
   padding:0;background:none;border:0;overflow:visible;z-index:0;
   opacity:0;transition:transform 1.05s cubic-bezier(.16,.84,.24,1),opacity .8s ease;
 }
@@ -874,8 +873,8 @@ html[dir="rtl"] .hero-inner > .hero-greet{transform:translateX(-64%)}
 @media (max-width:1023px){
   .hero{padding-block:clamp(74px,10vh,104px) clamp(44px,7vw,72px)}
   .hero-inner > .hero-greet{
-    position:absolute;top:auto;bottom:0;inset-inline-end:0;height:min(50vh,430px);width:auto;
-    margin:0;margin-inline-end:-5vw;transform:translateX(45%);
+    position:absolute;top:auto;bottom:0;inset-inline-end:-5vw;height:min(50vh,430px);width:auto;
+    margin:0;transform:translateX(45%);
   }
   html[dir="rtl"] .hero-inner > .hero-greet{transform:translateX(-45%)}
   .hero-inner > .hero-greet.in{transform:none}
