@@ -23,7 +23,7 @@
 window.WORK_ITEMS = [
   {
     art: 'identity',
-    image: 'assets/work/funzy-logo-suite.webp',
+    image: 'assets/work/funzy-logo-suite-2.webp',
     video: '',
     href: '',
     chip: { ar: 'شعار', en: 'Logo' },
