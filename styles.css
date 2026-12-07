@@ -858,7 +858,7 @@ html[dir="rtl"] .hero-hello{font-family:var(--display-ar);font-style:normal;font
 /* hero greeting clip: white-background render kept inside a deliberate rounded frame */
 .hero-inner > .hero-greet{
   position:absolute;inset-inline-end:0;bottom:0;top:auto;transform:translateX(64%);
-  width:auto;height:min(64vh,560px);margin:0;margin-inline-end:min(0px,calc((100vw - 100%) / -2));padding:0;background:none;border:0;overflow:visible;z-index:0;
+  width:auto;height:min(38vh,360px);margin:0;margin-inline-end:min(0px,calc((100vw - 100%) / -2));padding:0;background:none;border:0;overflow:visible;z-index:0;
   opacity:0;transition:transform 1.05s cubic-bezier(.16,.84,.24,1),opacity .8s ease;
 }
 html[dir="rtl"] .hero-inner > .hero-greet{inset-inline-end:auto;inset-inline-start:0;transform:translateX(-64%)}
