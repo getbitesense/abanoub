@@ -664,9 +664,9 @@ html[dir="rtl"] .ab-modal-copy h3{font-family:var(--display-ar);font-weight:700;
 }
 
 /* process: seven stages */
-.steps{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-@media (max-width:1040px){.steps{grid-template-columns:repeat(4,1fr)}}
-@media (max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1040px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.steps{grid-template-columns:1fr}}
 
 /* about: the approach line */
