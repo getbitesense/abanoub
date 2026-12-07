@@ -303,53 +303,9 @@
   var modalBody = document.getElementById('modalBody');
   var modalClose = document.getElementById('modalClose');
 
-  function boardHTML(it) {
-    var b = it.board;
-    var pal = (b.palette || []).map(function (p) {
-      return '<div class="idb-sw"><span class="idb-chip" style="background:' + esc(p.hex) + '"></span>' +
-        '<span class="idb-hex">' + esc(p.hex) + '</span><span class="idb-pct">' + esc(p.pct) + '</span></div>';
-    }).join('');
-    var apps = (b.apps || []).map(function (a) {
-      return '<figure class="idb-app"><img src="' + esc(a.img) + '" alt="' + esc(pair(a.label)[lang()]) + '" loading="lazy">' +
-        '<figcaption>' + langSpan(pair(a.label)) + '</figcaption></figure>';
-    }).join('');
-    return '<div class="idb">' +
-      '<div class="idb-head">' +
-        '<span class="modal-cat">' + langSpan(CATS[it.group] || CATS.design) + '</span>' +
-        '<h2 class="modal-title" id="modalTitle">' + langSpan(pair(it.title)) + '</h2>' +
-        '<p class="modal-desc">' + langSpan(pair(it.desc)) + '</p>' +
-        '<p class="idb-note">' + langSpan(pair(b.note)) + '</p>' +
-      '</div>' +
-      '<div class="idb-grid">' +
-        '<div class="idb-card idb-card--logo"><img src="' + esc(b.lockup) + '" alt="' + esc(pair(b.lockupCap)[lang()]) + '">' +
-          '<span class="idb-cap">' + langSpan(pair(b.lockupCap)) + '</span></div>' +
-        '<div class="idb-card"><span class="idb-cap">' + langSpan(pair(b.paletteCap)) + '</span>' +
-          '<div class="idb-pal">' + pal + '</div></div>' +
-      '</div>' +
-      '<div class="idb-types">' +
-        '<div class="idb-card"><img src="' + esc(b.latin) + '" alt="' + esc(pair(b.latinCap)[lang()]) + '">' +
-          '<span class="idb-cap">' + langSpan(pair(b.latinCap)) + '</span></div>' +
-        '<div class="idb-card"><img src="' + esc(b.arabic) + '" alt="' + esc(pair(b.arabicCap)[lang()]) + '">' +
-          '<span class="idb-cap">' + langSpan(pair(b.arabicCap)) + '</span></div>' +
-      '</div>' +
-      '<div class="idb-apps-head"><span class="idb-cap idb-cap--plain">' + langSpan(pair(b.appsCap)) + '</span></div>' +
-      '<div class="idb-apps">' + apps + '</div>' +
-    '</div>';
-  }
-
   function openModal(index) {
     var it = items[index];
     if (!it || !modal) return;
-    if (it.board) {
-      modalBody.innerHTML = boardHTML(it);
-      modal.classList.add('is-board');
-      modal.hidden = false;
-      document.body.style.overflow = 'hidden';
-      requestAnimationFrame(function () { modal.classList.add('in'); });
-      if (modalClose) modalClose.focus();
-      return;
-    }
-    modal.classList.remove('is-board');
     var title = pair(it.title);
     var desc = pair(it.desc);
     var cat = CATS[it.group] || CATS.design;
@@ -381,7 +337,6 @@
   function closeModal() {
     if (!modal || modal.hidden) return;
     modal.classList.remove('in');
-    modal.classList.remove('is-board');
     document.body.style.overflow = '';
     setTimeout(function () { modal.hidden = true; modalBody.innerHTML = ''; }, 380);
   }
