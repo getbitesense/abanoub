@@ -565,7 +565,8 @@
       var r = sec.getBoundingClientRect();
       var span = sec.offsetHeight - window.innerHeight;
       var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-      grid.style.transform = 'translate3d(' + (-(p * travel)).toFixed(1) + 'px,0,0)';
+      var rtl = document.documentElement.getAttribute('dir') === 'rtl';
+      grid.style.transform = 'translate3d(' + ((rtl ? 1 : -1) * p * travel).toFixed(1) + 'px,0,0)';
       if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
       if (count) {
         var n = [].filter.call(grid.children, function (c) { return c.offsetParent !== null; }).length;
