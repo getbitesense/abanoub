@@ -423,13 +423,39 @@ html[dir="rtl"] .about-text h2{font-family:var(--display-ar);font-weight:700;fon
 html[dir="rtl"] .contact-title{font-family:var(--display-ar);font-weight:800;font-size:clamp(1.9rem,5vw,3.6rem);line-height:1.4}
 .contact-sub{position:relative;color:var(--muted);margin-top:18px;font-size:16px;font-weight:300}
 .contact-actions{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:clamp(28px,4vw,44px)}
-.contact-email{
+.contact-email{display:inline-flex;align-items:center;justify-content:center;gap:16px}
+.contact-email-unit{
   display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;
   border:1px solid var(--line-soft);border-radius:999px;
   padding-block:8px;padding-inline:22px 9px;background:rgba(255,255,255,.02);
 }
-.contact-email .copy-btn{border-color:transparent;background:rgba(255,255,255,.07);padding:9px 16px}
-.contact-email .copy-btn:hover{background:rgba(200,0,0,.22);color:#fff}
+.contact-email-unit .copy-btn{border-color:transparent;background:rgba(255,255,255,.07);padding:9px 16px}
+.contact-email-unit .copy-btn:hover{background:rgba(200,0,0,.22);color:#fff}
+
+/* animated avatar beside the email: portrait, dim, cut to black, logo fades up, hold, loop */
+.email-avatar{
+  position:relative;flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;
+  background:#000;border:1px solid var(--line-soft);
+}
+.avatar-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.avatar-portrait{animation:avatarPortrait 6.5s linear infinite;animation-play-state:paused}
+.avatar-logo{opacity:0;animation:avatarLogo 6.5s linear infinite;animation-play-state:paused}
+.contact-email.is-live .avatar-portrait,
+.contact-email.is-live .avatar-logo{animation-play-state:running}
+
+@keyframes avatarPortrait{
+  0%,35.8%{opacity:1;filter:brightness(1)}
+  38.5%{opacity:1;filter:brightness(.45)}
+  38.6%{opacity:0;filter:brightness(.45)}
+  100%{opacity:0;filter:brightness(.45)}
+}
+@keyframes avatarLogo{
+  0%,47.7%{opacity:0}
+  55.4%{opacity:1}
+  86.2%{opacity:1}
+  91.2%{opacity:0}
+  100%{opacity:0}
+}
 .mail{
   font-family:var(--mono);font-size:clamp(13px,1.8vw,17px);letter-spacing:-.01em;
   border-bottom:1px solid var(--red);padding-bottom:5px;transition:color .2s,border-color .2s;
@@ -472,9 +498,11 @@ html[dir="rtl"] .contact-title{font-family:var(--display-ar);font-weight:800;fon
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
-  .contact-email{border:0;background:none;padding:0;gap:12px}
-  .contact-email .copy-btn{border-color:var(--line);background:transparent;padding:11px 18px}
-  .contact-email .copy-btn:hover{border-color:var(--red);background:transparent}
+  .contact-email{flex-direction:column;gap:14px}
+  .email-avatar{width:56px;height:56px;border-radius:12px}
+  .contact-email-unit{border:0;background:none;padding:0;gap:12px}
+  .contact-email-unit .copy-btn{border-color:var(--line);background:transparent;padding:11px 18px}
+  .contact-email-unit .copy-btn:hover{border-color:var(--red);background:transparent}
   .menu-item{grid-template-columns:auto 1fr}
   .menu-motion{grid-column:1/-1;justify-self:stretch;width:100%;height:152px;margin-top:16px}
   .work-grid{grid-template-columns:1fr}
@@ -530,6 +558,8 @@ html[dir="rtl"] .contact-title{font-family:var(--display-ar);font-weight:800;fon
 }
 
 @media (prefers-reduced-motion:reduce){
+  .avatar-portrait{animation:none;opacity:0}
+  .avatar-logo{animation:none;opacity:1}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
   .hero-title .line-inner{transform:none!important;opacity:1!important}

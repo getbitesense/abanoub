@@ -326,5 +326,16 @@
     document.body.removeChild(ta);
   }
 
+  /* ---------------- animated email avatar ---------------- */
+
+  var emailCard = document.getElementById('contactEmail');
+  if (emailCard && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        emailCard.classList.toggle('is-live', entry.isIntersecting);
+      });
+    }, { threshold: 0.25 }).observe(emailCard);
+  }
+
   window.__abReady = true;
 })();
