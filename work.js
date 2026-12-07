@@ -22,6 +22,19 @@
 
 window.WORK_ITEMS = [
   {
+    art: 'identity',
+    image: 'assets/work/dental-cleaning-ad.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'إعلان', en: 'Ad' },
+    tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    title: { ar: 'إعلان تنظيف أسنان', en: 'Dental cleaning ad' },
+    desc: {
+      ar: 'إعلان تنظيف جير لمركز أسنان: تقسيم نص وصورة، الشمال فيه اللوجو والهيدلاين بتنظيف الجير بـ ١٥٠ جنية لحامل الإعلان، بادج كشف مجانًا، وبلوك CONTACT US برقم التليفون والموقع، واليمين كلوز-أب لمريض على الكرسي.',
+      en: 'A dental cleaning ad: a split between type and picture, the left side carrying the centre logo and the headline offering cleaning for 150 EGP to the ad carrier, a free check-up badge and a CONTACT US block with phone and site, the right side a close-up of a patient in the chair.'
+    }
+  },
+  {
     art: 'web',
     image: 'assets/work/deck-nojomn.webp',
     video: '',
