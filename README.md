@@ -11,6 +11,7 @@ Static site, no build step. GitHub Pages serves `main` from the repo root.
 - `app.js` — language toggle, mobile menu, scroll reveals, parallax, card tilt, scroll progress, and the switch that runs the service motion graphics only while the menu is on screen.
 - `sparkle3d.js` — the real 3D sparkle in the hero. Loads three.js from a CDN only when the canvas is about to be seen, stops drawing off-screen, and does nothing under prefers-reduced-motion. Hidden under 1024px.
 - `work.js` — the work/portfolio items. This is the only file to touch when adding real work.
+- The contact email lives in one block in `index.html`, marked with a `CONTACT EMAIL` comment: the address link plus the copy button inside `#contactEmail`. Replace that whole div to change how the email is presented, and keep `data-copy` in step with the address.
 - The six service motion graphics are inline SVG in `index.html` (`.mg--video`, `.mg--design`, `.mg--slides`, `.mg--brand`, `.mg--id`, `.mg--script`) animated from `styles.css`. Their base states are the finished compositions, so they still read with animation off.
 - `assets/logo-mark.png` — logo with transparency, cut from the original logo. `assets/favicon.png` from the same source.
 
