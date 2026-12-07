@@ -23,7 +23,20 @@
 window.WORK_ITEMS = [
   {
     art: 'identity',
-    image: 'assets/work/jew-bracelet-v2.webp',
+    image: 'assets/work/funzy-logo-suite.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'شعار', en: 'Logo' },
+    tag: { ar: 'هوية بصرية', en: 'Brand identity' },
+    title: { ar: 'شعار FUNZY - علامة أطفال', en: 'FUNZY logo - kids brand' },
+    desc: {
+      ar: 'تلات نسخ من نفس الشعار لعلامة أطفال: كلمة FUNZY بحروف تلاتية الأبعاد كل حرف بلونه، وكل نسخة معاها شخصية كرتونية مختلفة (طفل ناطط على ترامبولين، طفل ماسك بالونات، وكائن صغير طاير بطيّارة ورقي)، ومونوجرام AB في دايرة سودا في الركن.',
+      en: 'Three lockups of the same kids-brand mark: FUNZY in fat 3D letters, one colour per letter, each version with a different cartoon character (a kid bouncing on a trampoline, a kid holding balloons, a small creature flying a paper plane), with the AB monogram in a black circle in the corner.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/jew-bracelet-v3.webp',
     video: '',
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
@@ -36,7 +49,7 @@ window.WORK_ITEMS = [
   },
   {
     art: 'identity',
-    image: 'assets/work/jew-necklace-v2.webp',
+    image: 'assets/work/jew-necklace-v3.webp',
     video: '',
     href: '',
     chip: { ar: 'إعلان', en: 'Ad' },
