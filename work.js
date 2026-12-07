@@ -224,20 +224,6 @@ window.WORK_ITEMS = [
   },
   {
     art: 'identity',
-    image: 'assets/work/mashhor-hub-ad.webp',
-    video: '',
-    href: '',
-    chip: { ar: 'إعلان', en: 'Ad' },
-    tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
-    cat: 'social',
-    title: { ar: 'إعلان مشهور هب', en: 'MASHHOR-HUB ad' },
-    desc: {
-      ar: 'إعلان لشركة دعاية وتسويق: خلفية كحلي، موبايل بيعرض فيد الشركة، شخصية قاعدة مرتاحة، وهيدلاين عربي كبير مع رقم واتساب.',
-      en: 'An ad for an advertising and marketing company: a navy background, a phone showing the company feed, a seated figure, a big Arabic headline and a WhatsApp number.'
-    }
-  },
-  {
-    art: 'identity',
     image: 'assets/work/christmas-post-white.webp',
     video: '',
     href: '',
