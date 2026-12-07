@@ -41,6 +41,48 @@ window.WORK_ITEMS = [
   },
   {
     art: 'identity',
+    image: 'assets/work/pizza-offer-ad.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'إعلان', en: 'Ad' },
+    tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    cat: 'social',
+    title: { ar: 'إعلان بيتزا - اشتري واحدة وخد التانية', en: 'Pizza ad - buy one get one free' },
+    desc: {
+      ar: 'إعلان عرض بيتزا على خلفية برتقالية دافئة: هيدلاين BUY 1 GET FREE PIZZA وتحته ENJOY، وبيتزا بيبروني على لوح خشب في النص. لوجو Pizza (Fresh and Tasty / Classic Recipes) فوق وفي الركن الشمال تحت، وشارة LIMITED OFFER بساعة في الركن اليمين تحت.',
+      en: 'A pizza offer ad on a warm orange background: the BUY 1 GET FREE PIZZA headline with ENJOY under it, and a pepperoni pizza on a wooden board in the middle. The round Pizza logo (Fresh and Tasty / Classic Recipes) sits at the top and in the bottom-left corner, with a LIMITED OFFER badge and clock in the bottom-right.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/tabba3-wordmark.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'شعار', en: 'Logo' },
+    tag: { ar: 'هوية بصرية', en: 'Visual identity' },
+    cat: 'design',
+    title: { ar: 'TABBA3 - شعار طباعي', en: 'TABBA3 - typographic wordmark' },
+    desc: {
+      ar: 'شعار حروفي لـ TABBA3 على قصاصات ورق ممزق: حروف نبيتي وذهبي، نقطة حبر أزرق جوه حرف الـ A، وختمين عربيين في الأركان، حواليهم أدوات طباعة: ماكينة حروف ومكبس ورق وعلبة حبر وقلم، وقطرات حبر نبيتي وذهبي وأزرق.',
+      en: 'A typographic wordmark for TABBA3 built on torn paper strips: oxblood and gold letterforms, a blue ink blot inside the A, and two Arabic seals in the corners, surrounded by letterpress and typewriter props and oxblood, gold and blue ink drips.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/polyproject-services-ad.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'إعلان', en: 'Ad' },
+    tag: { ar: 'إعلان سوشيال', en: 'Social ad' },
+    cat: 'social',
+    title: { ar: 'إعلان بولي بروجكت - قائمة الخدمات', en: 'PolyProject ad - services list' },
+    desc: {
+      ar: 'إعلان أحمر وأبيض لبولي بروجكت: هيدلاين «محتاج شريك علشان مشروعك يكبر؟»، وتحته «بدل ما تروح لعشر مكاتب، احنا عندك كل حاجة تحت سقف واحد»، وقائمة خدمات (مواقع إلكترونية، كاميرات مراقبة، تقارير مالية وسنوية، إدارة رواتب الموظفين، شبكات وبرمجة)، وصورة فريق جوه شكل سداسي، واللينك polyproject-kw.com ورقم 95552902.',
+      en: 'A red and white PolyProject ad: the headline "محتاج شريك علشان مشروعك يكبر؟" with a line about not needing ten offices because everything sits under one roof, a services list (websites, CCTV, financial and annual reports, payroll, networks and programming), a team photo inside a hexagon, plus polyproject-kw.com and 95552902.'
+    }
+  },
+  {
+    art: 'identity',
     image: 'assets/work/social-design-set.webp',
     video: '',
     href: '',
