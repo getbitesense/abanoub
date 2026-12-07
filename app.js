@@ -326,7 +326,7 @@
   try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
   var fromUrl = null;
   try { fromUrl = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
-  applyLang(fromUrl === 'en' || fromUrl === 'ar' ? fromUrl : (saved === 'ar' ? 'ar' : 'en'));
+  applyLang(fromUrl === 'en' || fromUrl === 'ar' ? fromUrl : (saved === 'en' ? 'en' : 'ar'));
 
   if (langToggle) {
     langToggle.addEventListener('click', function () {

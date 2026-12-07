@@ -2,6 +2,12 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<script>
+(function(){try{var s=localStorage.getItem("abanoub.lang");var q=null;
+try{q=new URLSearchParams(location.search).get("lang");}catch(e){}
+var l=(q==="en"||q==="ar")?q:(s==="en"?"en":"ar");
+document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"ltr";}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abanob Bassily - Creative Digital Marketer</title>
 <meta name="description" content="Abanob Bassily: creative digital marketing, visual storytelling and digital experiences. Social media management, content strategy, design, video editing, presentations, copy and performance analysis.">
@@ -497,7 +503,7 @@
 <script src="work.js?v=71"></script>
 <script src="cases.js?v=71"></script>
 <script src="app.js?v=71"></script>
-<script src="entry-v4.js?v=1"></script>
+<script src="entry-v5.js?v=1"></script>
 <script>
 (function(){var f=document.querySelector(".hero-greet");if(!f)return;
  var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
