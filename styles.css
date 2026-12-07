@@ -775,8 +775,8 @@ html[dir="rtl"] .hero-hello{font-family:var(--display-ar);font-style:normal;font
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* --- hero: the 3D mark at real size with weight --- */
-.hero-3d{width:min(38vw,520px);opacity:0;filter:drop-shadow(0 0 60px rgba(200,0,0,.35))}
-.hero-3d.is-ready{opacity:.95}
+.hero-3d{width:min(31vw,420px);inset-inline-end:-2vw;opacity:0;filter:drop-shadow(0 0 60px rgba(200,0,0,.3))}
+.hero-3d.is-ready{opacity:.82}
 @media (max-width:1023px){.hero-3d{display:none}}
 
 /* --- hero: cursor-reactive red light --- */
