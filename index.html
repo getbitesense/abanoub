@@ -29,7 +29,7 @@ document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"l
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v2.css?v=5">
+<link rel="stylesheet" href="v2.css?v=6">
 </head>
 <body>
 
@@ -140,7 +140,14 @@ document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"l
         <button class="chip" type="button" data-filter="web"><span data-ar="تجارب رقمية" data-en="Digital experiences">تجارب رقمية</span></button>
       </div>
 
-      <div class="work-grid" id="workGrid"></div>
+      <div class="cine-stage">
+        <div class="work-grid" id="workGrid"></div>
+      </div>
+      <div class="cine-rail" id="cineRail" aria-hidden="true">
+        <span class="cine-count" id="cineCount"></span>
+        <span class="cine-bar"><i></i></span>
+        <span class="cine-hint"><span data-ar="اسحب بالأسكرول" data-en="Scroll to travel">اسحب بالأسكرول</span></span>
+      </div>
     </div>
   </section>
 
@@ -395,6 +402,6 @@ document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"l
 </div>
 
 <script src="work.js?v=77"></script>
-<script src="v2.js?v=2"></script>
+<script src="v2.js?v=3"></script>
 </body>
 </html>
