@@ -886,7 +886,7 @@ html[dir="rtl"] .hero-inner > .hero-greet{inset-inline-end:auto;inset-inline-sta
 /* ---------- voice welcome entry ---------- */
 .entry{
   position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:clamp(18px,3vw,26px);padding:32px 24px;text-align:center;
+  gap:clamp(18px,3vw,26px);padding:0;text-align:center;
   background:radial-gradient(circle at 50% 38%,rgba(200,0,0,.30),rgba(6,5,9,.96) 62%),#060509;
   animation:entryIn .5s ease both;
 }
