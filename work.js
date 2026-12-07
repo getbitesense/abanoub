@@ -75,6 +75,19 @@ window.WORK_ITEMS = [
   },
   {
     art: 'identity',
+    image: 'assets/work/ghanem-logo-2.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'شعار', en: 'Logo' },
+    tag: { ar: 'هوية بصرية', en: 'Brand identity' },
+    title: { ar: 'شعار مركز أسنان', en: 'Dental centre logo' },
+    desc: {
+      ar: 'شعار لمركز أسنان: ضرس متحدد بخط أزرق، مع خط أخضر رفيع داخل الجذر وشرايط خضراء متدرجة على الجانب، والاسم Ghanem Dental Center بخط أزرق تحته، على خلفية رمادية فاتحة.',
+      en: 'A dental centre logo: a tooth outlined in blue with a thin green line running into the root and tapered green bars on its side, the name Ghanem Dental Center set in blue beneath it on a light grey background.'
+    }
+  },
+  {
+    art: 'identity',
     image: 'assets/work/funzy-logo-suite-2.webp',
     video: '',
     href: '',
