@@ -883,6 +883,10 @@ html[dir="rtl"] .hero-inner > .hero-greet{
   html[dir="rtl"] .hero-inner > .hero-greet{margin-inline-end:0;margin-inline-start:-5vw;transform:translateX(-45%)}
   .hero-inner > .hero-greet.in{transform:none}
 }
+@media (max-width:760px){
+  .hero-sub{max-width:min(60%,236px)}
+  .hero-facts{max-width:min(76%,306px)}
+}
 @media (prefers-reduced-motion:reduce){ .hero-inner > .hero-greet{transition:none} }
 
 /* ---------- voice welcome entry ---------- */
