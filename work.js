@@ -22,6 +22,32 @@
 
 window.WORK_ITEMS = [
   {
+    art: 'web',
+    image: 'assets/work/deck-nojomn.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'بريزنتيشن', en: 'Deck' },
+    tag: { ar: 'تصميم بريزنتيشن', en: 'Presentation design' },
+    title: { ar: 'بريزنتيشن - خطة تسويق', en: 'Presentation - marketing plan' },
+    desc: {
+      ar: 'بريزنتيشن خطة تسويق من ٩ سلايدات: غلاف أسود بهوية العلامة، أجندة، أهداف الحملة، خطة أسبوعية على ٤ أسابيع، مؤشرات أداء شهرية، وسلايد ختامي.',
+      en: 'A nine-slide marketing plan deck: a black branded cover, agenda, campaign goals, a four-week weekly plan, monthly performance figures, and a closing slide.'
+    }
+  },
+  {
+    art: 'web',
+    image: 'assets/work/deck-content-ideas.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'بريزنتيشن', en: 'Deck' },
+    tag: { ar: 'سلايدات محتوى', en: 'Content slides' },
+    title: { ar: 'بريزنتيشن - أفكار محتوى', en: 'Presentation - content ideas' },
+    desc: {
+      ar: 'ديك من ١٠ سلايدات على شكل كاروسيل: كل صفحة فكرة محتوى صحّي (فيديوهات، أكل، هرمونات، قهوة، مناعة) بنفس الألوان والخطوط، وغلاف أزرق بعنوان VIDEOS FOR CONTENT.',
+      en: 'A ten-page deck built as a carousel: one health content idea per page (videos, food, hormones, coffee, immunity) in one colour and type system, opening on a blue VIDEOS FOR CONTENT cover.'
+    }
+  },
+  {
     art: 'identity',
     image: 'assets/work/funzy-logo-suite-2.webp',
     video: '',
