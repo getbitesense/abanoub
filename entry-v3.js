@@ -37,7 +37,9 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
       set(MUTED, now);
       if (now === '1' && audio) audio.pause();
     });
-    document.body.appendChild(mute);
+    var headerTools = document.querySelector('.header-tools');
+    if (headerTools && window.matchMedia('(max-width:760px)').matches) headerTools.insertBefore(mute, headerTools.firstChild);
+    else document.body.appendChild(mute);
 
     if (get(ENTERED) === '1') return;
 
