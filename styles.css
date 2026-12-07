@@ -711,3 +711,14 @@ html[dir="rtl"] .contact-title{font-family:var(--display-ar);font-weight:700;fon
 }
 @keyframes mgBar{0%,12%{transform:scaleY(.22)}52%,78%{transform:scaleY(1)}100%{transform:scaleY(.22)}}
 @keyframes mgTrend{0%,12%{stroke-dashoffset:230}52%,78%{stroke-dashoffset:0}100%{stroke-dashoffset:230}}
+
+/* website building motion */
+.mg--web .mg-win{fill:none;stroke:rgba(244,241,236,.28);stroke-width:1.5}
+.mg--web .mg-winbar{stroke:rgba(244,241,236,.16);stroke-width:1}
+.mg--web .mg-dot{fill:rgba(244,241,236,.35)}
+.mg--web .mg-block{fill:rgba(244,241,236,.16);transform-box:fill-box;transform-origin:left center;animation:mgBlock 3.6s ease-in-out infinite}
+.mg--web .mg-block:nth-of-type(6){animation-delay:.12s}
+.mg--web .mg-block:nth-of-type(7){animation-delay:.24s}
+.mg--web .mg-cta{fill:var(--red);animation:mgCta 3.6s ease-in-out infinite}
+@keyframes mgBlock{0%,14%{transform:scaleX(.35);opacity:.55}48%,80%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.35);opacity:.55}}
+@keyframes mgCta{0%,38%{opacity:0}56%,80%{opacity:1}100%{opacity:0}}
