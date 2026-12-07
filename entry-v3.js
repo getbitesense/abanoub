@@ -111,7 +111,7 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') close(false);
     });
-    window.setTimeout(function () { close(false); }, 9000);
+    window.setTimeout(function () { if (!done) close(false); }, 9000);
   })();
 
 window.__ve = 'done';
