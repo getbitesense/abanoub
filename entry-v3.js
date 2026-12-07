@@ -49,6 +49,7 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', ar ? 'أهلاً بيك' : 'Welcome');
     box.innerHTML =
+'<div class="entry-figure"><video class="entry-vid" src="assets/hero-greeting-v2.webm?v=3" muted playsinline preload="auto" aria-hidden="true"></video></div>' +
       '<div class="entry-mark">AbanouB.BassilY<span>DIGITAL MARKETING</span></div>' +
       '<p class="entry-line">' + (ar ? 'أهلاً. أنا أبانوب.' : "Hey. I'm Abanob.") + '</p>' +
       '<div class="entry-actions">' +
@@ -73,9 +74,11 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
       set(ENTERED, '1');
       if (withSound) {
         playWelcome();
+        var ev = box.querySelector('.entry-vid');
+        if (ev) { ev.muted = true; try { ev.currentTime = 0; } catch (e) {} var vp = ev.play(); if (vp && vp.catch) vp.catch(function () {}); }
         box.classList.add('is-speaking');
-        window.setTimeout(function () { box.classList.add('is-out'); }, 2600);
-        window.setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); document.body.classList.remove('is-entry'); }, 3100);
+        window.setTimeout(function () { box.classList.add('is-out'); }, 6000);
+        window.setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); document.body.classList.remove('is-entry'); }, 6600);
         return;
       }
       box.classList.add('is-out');
