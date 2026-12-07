@@ -578,7 +578,7 @@
     var ua = navigator.userAgent || '';
     var isSafari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Android|Edg/.test(ua);
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!isSafari && !still) return;
+    if (!isSafari && !still) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); return; }
     var img = document.createElement('img');
     img.src = 'assets/hero-greeting-poster.png?v=1';
     img.alt = 'Abanob waving hello';
