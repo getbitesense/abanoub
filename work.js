@@ -22,6 +22,20 @@
 
 window.WORK_ITEMS = [
   {
+    art: 'script',
+    image: 'assets/work/noore-brand-concept.webp',
+    video: '',
+    href: '',
+    wide: true,
+    chip: { ar: 'كونسبت', en: 'Concept' },
+    tag: { ar: 'بناء أفكار براند', en: 'Brand ideation' },
+    title: { ar: 'كونسبت براند - Noore', en: 'Brand concept - Noore' },
+    desc: {
+      ar: 'بورد فكرة براند لماركة ملابس، تلات اتجاهات إبداعية جانب بعض: كل اتجاه بعنوانه، تلات فريمات ستوري بورد بالتوقيتات، وهوك وسطر طريقة تصوير وهدف، مع اسكتشات وماركات للوجو.',
+      en: 'A brand idea board for a fashion label, three creative directions side by side: each with its own title, three storyboard frames with timecodes, a hook, a shooting approach and a goal, plus sketches and logo marks.'
+    }
+  },
+  {
     art: 'identity',
     image: 'assets/work/social-design-set.webp',
     video: '',

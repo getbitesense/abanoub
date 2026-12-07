@@ -67,7 +67,7 @@
         '</div>';
       var tag = item.href ? 'a' : 'article';
       var href = item.href ? ' href="' + esc(item.href) + '" target="_blank" rel="noopener"' : '';
-      return '<' + tag + ' class="work-card reveal"' + href + '>' + card + '</' + tag + '>';
+      return '<' + tag + ' class="work-card reveal' + (item.wide ? ' is-wide' : '') + '"' + href + '>' + card + '</' + tag + '>';
     }).join('');
 
     // playing videos should not start before they are on screen

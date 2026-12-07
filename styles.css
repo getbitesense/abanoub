@@ -582,3 +582,7 @@ html[dir="rtl"] .contact-title{font-family:var(--display-ar);font-weight:800;fon
 @media (max-width: 560px) {
   .work-hero { border-radius: 12px; }
 }
+
+/* wide slot: pieces whose own layout needs the full row */
+.work-card.is-wide{grid-column:1 / -1}
+.work-card.is-wide .work-visual{aspect-ratio:16 / 9}
