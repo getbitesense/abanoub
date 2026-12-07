@@ -70,6 +70,33 @@ window.WORK_ITEMS = [
     "desc": {
       "ar": "بورد فكرة براند لماركة ملابس، تلات اتجاهات إبداعية جانب بعض: كل اتجاه بعنوانه، تلات فريمات ستوري بورد بالتوقيتات، وهوك وسطر طريقة تصوير وهدف، مع اسكتشات وماركات للوجو.",
       "en": "A brand idea board for a fashion label, three creative directions side by side: each with its own title, three storyboard frames with timecodes, a hook, a shooting approach and a goal, plus sketches and logo marks."
+    },
+    "board": {
+      "note": {
+        "ar": "بورد الهوية: اللوجو، الألوان، الخطوط، والتطبيقات. الألوان متاخدة بالعين من التصميم نفسه، والنسبة جنب كل لون هي مساحته في البورد، والخطوط معروضة زي ما هي مرسومة في الشغل مش بأسماء.",
+        "en": "The identity board: logo, colour, type and applications. Colours are sampled directly from the artwork, each percentage is that colour's share of the board, and the typefaces are shown as rendered in the work rather than named."
+      },
+      "lockup": "assets/work/noore-board/lockup.webp",
+      "lockupCap": { "ar": "اللوجو والتاجلاين", "en": "Logo lockup" },
+      "latin": "assets/work/noore-board/type-latin.webp",
+      "latinCap": { "ar": "الخط اللاتيني — زي ما هو في الشغل", "en": "Latin display — as rendered" },
+      "arabic": "assets/work/noore-board/type-arabic.webp",
+      "arabicCap": { "ar": "الخط العربي — زي ما هو في الشغل", "en": "Arabic — as rendered" },
+      "paletteCap": { "ar": "الألوان — عينات من البورد", "en": "Colours — sampled from the board" },
+      "palette": [
+        { "hex": "#EBE2D6", "pct": "29%" },
+        { "hex": "#090705", "pct": "26%" },
+        { "hex": "#443222", "pct": "13%" },
+        { "hex": "#6D5843", "pct": "9%" },
+        { "hex": "#9A8268", "pct": "8%" },
+        { "hex": "#D6BEA1", "pct": "7%" }
+      ],
+      "appsCap": { "ar": "التطبيقات — من الشغل الأصلي", "en": "Applications — from the original work" },
+      "apps": [
+        { "img": "assets/work/noore-board/dir-1.webp", "label": { "ar": "الاتجاه الأول", "en": "Direction 01" } },
+        { "img": "assets/work/noore-board/dir-2.webp", "label": { "ar": "الاتجاه التاني", "en": "Direction 02" } },
+        { "img": "assets/work/noore-board/dir-3.webp", "label": { "ar": "الاتجاه التالت", "en": "Direction 03" } }
+      ]
     }
   },
   {
