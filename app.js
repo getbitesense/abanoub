@@ -43,7 +43,7 @@
   }
 
   // skill badges: a label on the work, not a claim about how it was made
-  var SPARK = '<svg class="skill-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.2l1.55 4.35 4.35 1.55-4.35 1.55L10.5 15l-1.55-4.35L4.6 9.1l4.35-1.55L10.5 3.2z"/><path d="M18.2 14.4l.72 2.02 2.02.72-2.02.72-.72 2.02-.72-2.02-2.02-.72 2.02-.72.72-2.02z"/></svg>';
+  var SPARK = '<svg class="skill-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10 5.2-.7 9.3-4.8 10-10z" fill="currentColor"/></svg>';
   var SKILLS = {
     'ai-ugc': '<span class="skill-badge" dir="ltr">' + SPARK + 'AI UGC Creator</span>'
   };
