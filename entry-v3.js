@@ -49,7 +49,6 @@ window.addEventListener('error', function (e) { window.__veErr = String(e.messag
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', ar ? 'أهلاً بيك' : 'Welcome');
     box.innerHTML =
-      '<div class="entry-figure"><video class="entry-vid" src="assets/hero-greeting-v2.webm?v=3" muted autoplay loop playsinline aria-hidden="true"></video></div>' +
       '<div class="entry-mark">AbanouB.BassilY<span>DIGITAL MARKETING</span></div>' +
       '<p class="entry-line">' + (ar ? 'أهلاً. أنا أبانوب.' : "Hey. I'm Abanob.") + '</p>' +
       '<div class="entry-actions">' +
