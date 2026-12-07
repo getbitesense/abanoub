@@ -83,7 +83,21 @@ window.WORK_ITEMS = [
   },
   {
     art: 'identity',
-    image: 'assets/work/social-design-set.webp',
+    image: 'assets/work/nancy-clinic-set.webp',
+    video: '',
+    href: '',
+    chip: { ar: 'مجموعة', en: 'Set' },
+    tag: { ar: 'تصاميم سوشيال', en: 'Social designs' },
+    cat: 'social',
+    title: { ar: 'عيادة نانسي - مجموعة تصاميم', en: 'Nancy Clinic - social design set' },
+    desc: {
+      ar: 'مجموعة تصاميم لعيادة نانسي في تلات لوحات: لوحة تعريف بصورة الطبيبة وخلفية صفراء واسم العيادة ومواعيد العمل من ٩ ص إلى ٦ م من السبت إلى الأربعاء، لوحة تواصل بكارت مشمشي فيه الهاندل والإيميل والعنوان، ولوحة آراء عملاء بتقييمين وعلامة AB.',
+      en: 'A three-panel social set for Nancy Clinic: an intro panel with the doctor photo, a yellow shape, the clinic name and hours (9 am to 6 pm, Saturday to Wednesday); a contact panel on a peach card with the handle, the email and the address; and a testimonials panel with two quotes and the AB mark.'
+    }
+  },
+  {
+    art: 'identity',
+    image: 'assets/work/social-design-set-v2.webp',
     video: '',
     href: '',
     chip: { ar: 'مجموعة', en: 'Set' },
