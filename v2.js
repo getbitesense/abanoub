@@ -175,9 +175,11 @@
           var dur = (a.duration && isFinite(a.duration) && a.duration > 0) ? a.duration : 12;
           guard = setTimeout(closeEntry, Math.round((dur + 2) * 1000));
         }).catch(function (err) {
-          /* the browser refused this attempt: the next gesture tries again */
+          /* the browser refused this attempt: the next gesture tries again,
+             and the escape hatch is re-armed so a refusal cannot strand the visitor */
           window.__entry = 'retry:' + (err && err.name ? err.name : 'error');
           if (hint) hint.style.opacity = '';
+          if (!auto) auto = setTimeout(function () { if (!played) closeEntry(); }, 7000);
         });
       } else {
         played = true;
@@ -206,6 +208,9 @@
     setTimeout(function () { startSound('autoplay'); }, 350);
     /* nobody gets stuck behind the overlay */
     auto = setTimeout(function () { if (!played) closeEntry(); }, 7000);
+    /* last resort, and deliberately not held in a variable: no code path can cancel
+       this one, so the site opens on a bounded timer whatever the audio does */
+    setTimeout(closeEntry, 12000);
   })();
 
   /* ---------------------------------------------------------------- works */

@@ -767,3 +767,17 @@ html[dir="rtl"] .section.sweep-in::after,html[dir="rtl"] .band.sweep-in::after{a
   .hero-title .ch{transform:none !important;opacity:1 !important}
   .section::after,.band::after{display:none}
 }
+
+/* ------------------------------------------------- horizontal overflow guard */
+/* .section::after / .band::after is the light sweep: an inset:-2px pseudo-element
+   translated -125%..+125% of the section width, so it paints ~625px past each
+   section. Nothing clipped it, so every section widened the document to ~2.4x the
+   viewport and a phone zoomed the whole page out to fit. Clipping the sections
+   keeps the sweep inside its own section and the document at the viewport width.
+   `clip` and not `hidden`: it creates no scroll container. The html element is
+   deliberately left alone — overflow-x:clip there kills the sticky work stage. */
+.section,.band{overflow-x:clip}
+/* the marquee track is width:max-content; as a flex item its min-width:auto let
+   that intrinsic width widen the row it sits in */
+.marquee{min-width:0}
+
