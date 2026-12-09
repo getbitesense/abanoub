@@ -210,26 +210,29 @@
     background:var(--cream);
     color:var(--ink);
     min-height:auto;
-    justify-content:flex-start;
-    padding-block:clamp(34px,9vw,64px);
-    gap:clamp(12px,3vw,18px);
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding-block:clamp(52px,14vw,86px);
+    gap:clamp(16px,5vw,26px);
   }
-  .s5 .badge{ align-self:flex-start; width:clamp(64px,17vw,92px); }
+  .s5 .badge{ align-self:center; width:clamp(72px,19vw,104px); }
   .credit{
     margin:0;
     font-size:clamp(20px,5.6vw,32px);
     font-weight:900;
     line-height:1.35;
   }
-  .fine{
-    margin:0;
-    font-size:clamp(12px,3.3vw,15px);
-    line-height:1.7;
-    font-weight:500;
-    max-width:52ch;
-    opacity:.85;
+  /* ---------- scroll-driven motion (transform/opacity only) ---------- */
+  @media (prefers-reduced-motion: no-preference){
+    [data-mo]{
+      transform-origin:50% 50%;
+      rotate:calc((var(--ra,0) + (var(--rb,0) - var(--ra,0)) * var(--p,0)) * 1deg);
+      scale:calc(var(--sa,1) + (var(--sb,1) - var(--sa,1)) * var(--p,0));
+      translate:0 calc((var(--ta,0) + (var(--tb,0) - var(--ta,0)) * var(--p,0)) * 1px);
+      will-change:rotate, scale, translate;
+    }
   }
-  .fine--2{ opacity:.6; font-size:clamp(11px,3vw,13px); }
 
   /* ---------- reveal ---------- */
   .reveal{
@@ -302,14 +305,12 @@
     .s4 .shot{ grid-area:img; width:100%; max-width:487px; margin-inline:auto;
                margin-bottom:calc(clamp(26px,5vw,36px) * -1); }
 
-    .s5{ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start;
-         gap:clamp(16px,1.6vw,24px) clamp(20px,3vw,40px); min-height:auto;
-         padding-block:clamp(56px,9vh,96px);
-         padding-inline:max(var(--pad), calc((100% - 840px) / 2)); }
-    .s5 .credit{ font-size:clamp(30px,2.7vw,42px); }
-    .s5 .badge{ grid-row:1 / 5; align-self:start; width:clamp(72px,7vw,104px); }
-    .s5 .credit{ grid-column:2; }
-    .s5 .fine{ grid-column:2; max-width:56ch; }
+    .s5{ display:flex; flex-direction:row; align-items:center; justify-content:center;
+         gap:clamp(20px,3vw,38px); min-height:auto; text-align:start;
+         padding-block:clamp(64px,11vh,120px);
+         padding-inline:max(var(--pad), calc((100% - 900px) / 2)); }
+    .s5 .badge{ align-self:center; width:clamp(84px,7vw,108px); }
+    .s5 .credit{ font-size:clamp(32px,3vw,48px); }
   }
 </style>
 </head>
@@ -325,7 +326,8 @@
     <div class="hero-top">
       <h1 class="display d-pizza reveal" id="t1" style="--i:1">بيتزا</h1>
       <figure class="shot reveal reveal--img" style="--i:2">
-        <img src="assets/dish.png" width="737" height="431" fetchpriority="high"
+        <img class="mo" data-mo style="--ra:-4;--rb:2;--sa:.94;--sb:1;--ta:30;--tb:-10"
+             src="assets/dish.png" width="737" height="431" fetchpriority="high"
              alt="بيتزا بيبروني على لوح خشب">
       </figure>
     </div>
@@ -348,7 +350,8 @@
     <p class="lede reveal" style="--i:2">واحدة عليك وواحدة علينا. العرض شغال كل يوم من ٦ لـ ١١ بالليل، في الفرع أو على التوصيل.</p>
 
     <figure class="shot reveal reveal--img" style="--i:3">
-      <img src="assets/dish.png" width="737" height="431"
+      <img class="mo" data-mo style="--ra:3.5;--rb:-2;--sa:.94;--sb:1;--ta:14;--tb:-8"
+           src="assets/dish.png" width="737" height="431"
            alt="بيتزا بيبروني على لوح خشب">
     </figure>
   </section>
@@ -365,7 +368,7 @@
     <p class="lede reveal" style="--i:2">الطماطم والريحان بيوصلوا الفرع كل صبح، والعجينة بتتعمل في نفس اليوم. مفيش فريزر ومفيش تسخين.</p>
 
     <div class="s3-foot">
-    <img class="badge reveal" style="--i:3" src="assets/badge.png" width="320" height="320"
+    <img class="badge reveal" data-mo style="--i:3;--ra:0;--rb:40;--sa:1;--sb:1;--ta:0;--tb:0" src="assets/badge.png" width="320" height="320"
          alt="شعار بيتزا الشارع">
 
     <div class="band">
@@ -391,7 +394,8 @@
     <p class="lede reveal" style="--i:2">بيبروني، موتزاريلا، وصلصة بيتية. خمس مكونات بس، والباقي كله في العجينة.</p>
 
     <figure class="shot reveal reveal--img" style="--i:3">
-      <img src="assets/dish-close-soft.png" width="487" height="431"
+      <img class="mo" data-mo style="--ra:0;--rb:0;--sa:.985;--sb:1;--ta:6;--tb:-2"
+           src="assets/dish-close-soft.png" width="487" height="431"
            alt="قُصاصة قريبة من البيتزا">
     </figure>
   </section>
@@ -400,8 +404,6 @@
   <section class="block s5" id="s5" aria-labelledby="t5">
     <img class="badge reveal" style="--i:0" src="assets/badge.png" width="320" height="320" alt="">
     <p class="credit reveal" id="t5" style="--i:1">كونسبت · أبانوب باسيلي</p>
-    <p class="fine reveal" style="--i:2">صفحة تجريبية للتصميم. مفيش مطعم حقيقي، ولا أسعار، ولا نتايج، ولا عميل.</p>
-    <p class="fine fine--2 reveal" style="--i:3">الصور والنصوص من لوحة إعلان بيتزا من شغله، معاد تركيبها للعرض.</p>
   </section>
 
 <script>
@@ -431,6 +433,38 @@
     sweep();
     window.addEventListener('scroll', sweep, { passive: true });
     window.addEventListener('resize', sweep);
+  })();
+
+  // scroll-driven motion: one rAF-throttled listener, cached block geometry, --p only
+  (function(){
+    var mo = document.querySelectorAll('[data-mo]');
+    if (!mo.length) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches) return;
+    var boxes = [], vh = window.innerHeight, ticking = false;
+    function measure(){
+      vh = window.innerHeight;
+      boxes = Array.prototype.map.call(mo, function(el){
+        var sec = el.closest('.block') || el;
+        var r = sec.getBoundingClientRect();
+        return { el: el, top: r.top + window.scrollY, h: r.height };
+      });
+    }
+    function update(){
+      ticking = false;
+      var y = window.scrollY;
+      for (var i = 0; i < boxes.length; i++){
+        var b = boxes[i];
+        var p = (y + vh - b.top) / (b.h + vh);
+        if (p < 0) p = 0; else if (p > 1) p = 1;
+        b.el.style.setProperty('--p', p.toFixed(4));
+      }
+    }
+    function onScroll(){ if (ticking) return; ticking = true; window.requestAnimationFrame(update); }
+    measure(); update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function(){ measure(); update(); });
+    window.addEventListener('load', function(){ measure(); update(); });
   })();
 </script>
 </body>
