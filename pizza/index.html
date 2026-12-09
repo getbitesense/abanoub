@@ -28,6 +28,8 @@
     --green:#0E7C3A;
     --yellow:#FFC61A;
     --cream:#F3E3C6;
+    --slate:#23262B;
+    --paper:#F2F0EC;
 
     --pad: clamp(16px, 4.6vw, 34px);
 
@@ -205,8 +207,22 @@
     margin-bottom:calc(clamp(26px,5vw,36px) * -1);
   }
 
-  /* ---------- 05 credit ---------- */
-  .s5{
+  /* ---------- 05 preparation ---------- */
+  .s5{ background:var(--slate); color:var(--paper); }
+  .prep-stage{ position:relative; display:flex; flex-direction:column; gap:clamp(14px,4vw,22px); }
+  .prep-dish{ width:100%; max-width:640px; margin-inline:auto; display:block; }
+  .prep-lines{ display:none; }
+  .prep-list{ display:flex; flex-direction:column; gap:clamp(9px,2.8vw,13px); }
+  .prep-item{ display:flex; align-items:center; gap:10px; margin:0; font-size:clamp(12px,3.4vw,14px);
+              line-height:1.35; font-weight:500; }
+  .prep-item .dot{ width:5px; height:5px; border-radius:50%; background:currentColor; flex:none; }
+  .prep-item .rule{ width:clamp(14px,5vw,22px); height:1px; background:currentColor; opacity:.5;
+                    flex:none; transform:scaleX(0); transform-origin:100% 50%;
+                    transition:transform .7s var(--ease); }
+  .prep-item.in .rule{ transform:scaleX(1); }
+
+  /* ---------- 06 credit ---------- */
+  .s6{
     background:var(--cream);
     color:var(--ink);
     min-height:auto;
@@ -216,7 +232,7 @@
     padding-block:clamp(52px,14vw,86px);
     gap:clamp(16px,5vw,26px);
   }
-  .s5 .badge{ align-self:center; width:clamp(72px,19vw,104px); }
+  .s6 .badge{ align-self:center; width:clamp(72px,19vw,104px); }
   .credit{
     margin:0;
     font-size:clamp(20px,5.6vw,32px);
@@ -305,12 +321,27 @@
     .s4 .shot{ grid-area:img; width:100%; max-width:487px; margin-inline:auto;
                margin-bottom:calc(clamp(26px,5vw,36px) * -1); }
 
-    .s5{ display:flex; flex-direction:row; align-items:center; justify-content:center;
+    .s5 .prep-stage{ display:grid; align-items:center;
+      grid-template-columns:minmax(0,1fr) minmax(0,min(58vw,660px)) minmax(0,1fr); }
+    .s5 .prep-stage{ margin-block:auto; }
+    .s5 .prep-dish{ grid-column:2; grid-row:1; }
+    .s5 .prep-list{ display:contents; }
+    .s5 .prep-item{ position:absolute; max-width:16ch; font-size:14px; align-items:flex-start; }
+    .s5 .prep-item .dot, .s5 .prep-item .rule{ display:none; }
+    .s5 .prep-item:nth-child(1){ top:17%; inset-inline-start:0; }
+    .s5 .prep-item:nth-child(2){ top:42%; inset-inline-end:0; }
+    .s5 .prep-item:nth-child(3){ bottom:17%; inset-inline-start:0; }
+    .s5 .prep-lines{ display:block; position:absolute; inset:0; width:100%; height:100%;
+                     overflow:visible; pointer-events:none; }
+    .s5 .prep-lines line{ stroke:currentColor; stroke-width:1; opacity:.55; }
+    .s5 .prep-lines circle{ fill:currentColor; opacity:0; }
+
+    .s6{ display:flex; flex-direction:row; align-items:center; justify-content:center;
          gap:clamp(20px,3vw,38px); min-height:auto; text-align:start;
          padding-block:clamp(64px,11vh,120px);
          padding-inline:max(var(--pad), calc((100% - 900px) / 2)); }
-    .s5 .badge{ align-self:center; width:clamp(84px,7vw,108px); }
-    .s5 .credit{ font-size:clamp(32px,3vw,48px); }
+    .s6 .badge{ align-self:center; width:clamp(84px,7vw,108px); }
+    .s6 .credit{ font-size:clamp(32px,3vw,48px); }
   }
 </style>
 </head>
@@ -320,7 +351,7 @@
   <section class="block s1" id="s1" aria-labelledby="t1">
     <div class="bar reveal" style="--i:0">
       <span class="tag">كونسبت</span>
-      <span class="idx">01 / 05</span>
+      <span class="idx">01 / 06</span>
     </div>
 
     <div class="hero-top">
@@ -342,7 +373,7 @@
   <section class="block s2" id="s2" aria-labelledby="t2">
     <div class="bar reveal" style="--i:0">
       <span class="tag">كونسبت</span>
-      <span class="idx">02 / 05</span>
+      <span class="idx">02 / 06</span>
     </div>
 
     <h2 class="display d-num reveal" id="t2" style="--i:1">١+١</h2>
@@ -360,7 +391,7 @@
   <section class="block s3" id="s3" aria-labelledby="t3">
     <div class="bar reveal" style="--i:0">
       <span class="tag">كونسبت</span>
-      <span class="idx">03 / 05</span>
+      <span class="idx">03 / 06</span>
     </div>
 
     <h2 class="display d-fresh reveal" id="t3" style="--i:1">طازة</h2>
@@ -386,7 +417,7 @@
   <section class="block s4" id="s4" aria-labelledby="t4">
     <div class="bar reveal" style="--i:0">
       <span class="tag">كونسبت</span>
-      <span class="idx">04 / 05</span>
+      <span class="idx">04 / 06</span>
     </div>
 
     <h2 class="display d-classic reveal" id="t4" style="--i:1">كلاسيك</h2>
@@ -400,10 +431,31 @@
     </figure>
   </section>
 
-  <!-- 05 -->
-  <section class="block s5" id="s5" aria-labelledby="t5">
+  <!-- 05 preparation -->
+  <section class="block s5" id="s5" aria-label="مراحل التحضير">
+    <div class="bar reveal" style="--i:0">
+      <span class="tag">كونسبت</span>
+      <span class="idx">05 / 06</span>
+    </div>
+
+    <div class="prep-stage">
+      <img class="prep-dish" src="assets/dish.png" width="737" height="431" alt="بيتزا بيبروني على لوح خشب">
+      <svg class="prep-lines" aria-hidden="true">
+        <line data-line="0"></line><line data-line="1"></line><line data-line="2"></line>
+        <circle data-dot="0" r="2.5"></circle><circle data-dot="1" r="2.5"></circle><circle data-dot="2" r="2.5"></circle>
+      </svg>
+      <div class="prep-list">
+        <p class="prep-item reveal" style="--i:1"><span class="dot"></span><span class="rule"></span><span class="txt">عجينة بتتخمر ٤٨ ساعة</span></p>
+        <p class="prep-item reveal" style="--i:2"><span class="dot"></span><span class="rule"></span><span class="txt">موتزاريلا طازة كل يوم</span></p>
+        <p class="prep-item reveal" style="--i:3"><span class="dot"></span><span class="rule"></span><span class="txt">فرن حجر على ٤٠٠ درجة</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="block s6" id="s6" aria-labelledby="t6">
     <img class="badge reveal" style="--i:0" src="assets/badge.png" width="320" height="320" alt="">
-    <p class="credit reveal" id="t5" style="--i:1">كونسبت · أبانوب باسيلي</p>
+    <p class="credit reveal" id="t6" style="--i:1">كونسبت · أبانوب باسيلي</p>
   </section>
 
 <script>
@@ -465,6 +517,63 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', function(){ measure(); update(); });
     window.addEventListener('load', function(){ measure(); update(); });
+  })();
+
+  // preparation block: draw the three connectors from each label to the dish
+  (function(){
+    var stage = document.querySelector('.s5 .prep-stage');
+    if (!stage) return;
+    var svg = stage.querySelector('.prep-lines');
+    var dish = stage.querySelector('.prep-dish');
+    var items = [].slice.call(stage.querySelectorAll('.prep-item'));
+    var lines = [].slice.call(svg.querySelectorAll('line'));
+    var dots = [].slice.call(svg.querySelectorAll('circle'));
+    var FR = [0.34, 0.46, 0.74];
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var drawn = false;
+    function place(animate){
+      var s = stage.getBoundingClientRect();
+      if (!s.width || !s.height) return;
+      svg.setAttribute('viewBox', '0 0 ' + s.width + ' ' + s.height);
+      svg.setAttribute('width', s.width); svg.setAttribute('height', s.height);
+      var d = dish.getBoundingClientRect();
+      var dcx = d.left + d.width / 2 - s.left;
+      items.forEach(function(it, i){
+        var r = it.getBoundingClientRect();
+        var cx = r.left + r.width / 2 - s.left;
+        var onRight = cx > dcx;
+        var x1 = onRight ? (r.left - s.left) : (r.right - s.left);
+        var y1 = r.top + r.height / 2 - s.top;
+        var x2 = onRight ? (d.right - s.left - d.width * 0.06) : (d.left - s.left + d.width * 0.06);
+        var y2 = d.top - s.top + d.height * FR[i];
+        lines[i].setAttribute('x1', x1); lines[i].setAttribute('y1', y1);
+        lines[i].setAttribute('x2', x2); lines[i].setAttribute('y2', y2);
+        dots[i].setAttribute('cx', x2); dots[i].setAttribute('cy', y2);
+        var len = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+        lines[i].style.strokeDasharray = len;
+        lines[i].style.strokeDashoffset = animate ? len : 0;
+        dots[i].style.opacity = animate ? 0 : 1;
+      });
+      if (animate) requestAnimationFrame(function(){
+        lines.forEach(function(ln, i){
+          ln.style.transition = 'stroke-dashoffset .85s cubic-bezier(.2,.7,.2,1) ' + (0.2 + i * 0.2) + 's';
+          ln.style.strokeDashoffset = 0;
+        });
+        dots.forEach(function(dt, i){
+          dt.style.transition = 'opacity .35s ease ' + (0.95 + i * 0.2) + 's';
+          dt.style.opacity = 1;
+        });
+      });
+    }
+    function show(){ if (drawn) return; drawn = true; place(!reduce); }
+    if ('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if (e.isIntersecting){ show(); io.disconnect(); } });
+      }, { threshold: 0.2 });
+      io.observe(stage);
+    } else { show(); }
+    window.addEventListener('resize', function(){ place(false); });
+    window.addEventListener('load', function(){ if (drawn) place(false); });
   })();
 </script>
 </body>
