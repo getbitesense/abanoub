@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صالح — متابعة تواريخ الصلاحية</title>
+<meta name="description" content="متابعة تواريخ انتهاء المنتجات: تنبيه قبل ما التاريخ يخلص، وقائمة مرتبة بالأقرب للانتهاء.">
+<meta name="theme-color" content="#C80000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صالح">
+<link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.6l4.2 4.2L19 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="brand-txt">
+      <b>صالح</b>
+      <small>متابعة تواريخ الصلاحية</small>
+    </span>
+  </div>
+  <button class="bell" id="bellBtn" type="button" aria-label="التنبيهات">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9a6 6 0 1112 0c0 4 1.4 5.4 1.9 6.1.3.4 0 .9-.5.9H4.6c-.5 0-.8-.5-.5-.9C4.6 14.4 6 13 6 9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19.2a2.2 2.2 0 004 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <i class="dot" id="bellDot" hidden></i>
+  </button>
+</header>
+
+<div class="pop" id="bellPop" hidden>
+  <p id="bellText">نبّهني أول ما منتج يقرّب من تاريخه.</p>
+  <button class="btn-mini" id="bellEnable" type="button">شغّل التنبيهات</button>
+</div>
+
+<main>
+  <section class="summary" id="summary" aria-live="polite">
+    <div class="sum-head">
+      <div class="sum-main">
+        <span class="sum-num" id="sumNum">0</span>
+        <span class="sum-lbl" id="sumLbl">محتاجين تدخل دلوقتي</span>
+      </div>
+      <svg class="sum-ico" id="sumIco" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.5v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.25" fill="currentColor"/><path d="M10.3 3.9L2.9 17a2 2 0 001.7 3h14.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="sum-pills">
+      <div class="pill bad"><b id="cBad">0</b><span>منتهي</span></div>
+      <div class="pill warn"><b id="cWarn">0</b><span>قرب يخلص</span></div>
+      <div class="pill ok"><b id="cOk">0</b><span>سليم</span></div>
+    </div>
+  </section>
+
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="دوّر باسم المنتج أو الباركود" autocomplete="off" enterkeyhint="search">
+    <button id="qClear" type="button" aria-label="مسح البحث" hidden>&times;</button>
+  </div>
+
+  <ul class="list" id="list"></ul>
+
+  <section class="empty" id="empty">
+    <svg class="empty-art" viewBox="0 0 120 96" fill="none" aria-hidden="true">
+      <rect x="10" y="34" width="100" height="50" rx="8" fill="#fff" stroke="#DED7CF" stroke-width="2"/>
+      <path d="M10 50h100" stroke="#EDE7E0" stroke-width="2"/>
+      <rect x="30" y="18" width="24" height="24" rx="5" fill="#FDEBEA" stroke="#F3C9C7" stroke-width="2"/>
+      <rect x="62" y="24" width="28" height="18" rx="5" fill="#E9F6EF" stroke="#BFE3CE" stroke-width="2"/>
+      <path d="M36 30l4 4 7-7" stroke="#C80000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M70 33h12" stroke="#0B7A45" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <h2 id="emptyTitle">لسه مفيش منتجات</h2>
+    <p id="emptyTxt">أضف أول منتج، وهتلاقيه هنا مرتّب بالأقرب للانتهاء. البيانات بتتخزن على الجهاز ده والشغل بيكمل من غير نت.</p>
+    <button class="btn-primary" id="emptyAdd" type="button">أضف أول منتج</button>
+  </section>
+
+  <p class="foot">البيانات محفوظة على الجهاز ده بس. مفيش حساب، ومفيش نت مطلوب.</p>
+</main>
+
+<button class="fab" id="addBtn" type="button" aria-label="إضافة منتج">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+</button>
+
+<dialog class="sheet" id="sheet">
+  <form id="form" novalidate>
+    <div class="sheet-top">
+      <h2>منتج جديد</h2>
+      <button class="x" id="sheetClose" type="button" aria-label="إغلاق">&times;</button>
+    </div>
+    <p class="ok-line" id="sheetOk" hidden></p>
+
+    <label class="field">
+      <span>اسم المنتج</span>
+      <input id="fName" type="text" required autocomplete="off" placeholder="مثال: جبنة رومي">
+    </label>
+
+    <label class="field">
+      <span>الباركود <em>اختياري</em></span>
+      <div class="row-in">
+        <input id="fBarcode" type="text" inputmode="numeric" autocomplete="off" placeholder="امسحه أو اكتبه">
+        <button class="scan" id="scanBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M7 12h10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          امسح
+        </button>
+      </div>
+    </label>
+
+    <div class="two">
+      <label class="field">
+        <span>الكمية</span>
+        <input id="fQty" type="number" inputmode="numeric" min="1" step="1" value="1">
+      </label>
+      <label class="field">
+        <span>تاريخ الانتهاء</span>
+        <input id="fDate" type="date" required>
+      </label>
+    </div>
+
+    <div class="quick" id="quick">
+      <button type="button" data-days="7">أسبوع</button>
+      <button type="button" data-days="30">شهر</button>
+      <button type="button" data-days="90">٣ شهور</button>
+      <button type="button" data-days="180">٦ شهور</button>
+      <button type="button" data-days="365">سنة</button>
+    </div>
+    <p class="hint" id="dateHint">اختار التاريخ، أو دوس على واحد من اللي فوق.</p>
+    <p class="err" id="formErr" hidden></p>
+
+    <div class="actions">
+      <button class="btn-primary" type="submit">حفظ</button>
+      <button class="btn-ghost" id="saveNext" type="button">حفظ وإضافة تاني</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="cam" id="camWrap" hidden>
+  <video id="cam" playsinline muted></video>
+  <div class="cam-frame" aria-hidden="true"></div>
+  <p class="cam-hint" id="camHint">قرّب الباركود من الكاميرا</p>
+  <button class="cam-x" id="camClose" type="button">إلغاء</button>
+</div>
+
+<div class="toast" id="toast" hidden>
+  <span id="toastTxt"></span>
+  <button id="toastAct" type="button" hidden></button>
+</div>
+
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
