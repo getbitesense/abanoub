@@ -1,6 +1,6 @@
-var CACHE = 'saleh-v1';
+var CACHE = 'saleh-v2';
 var ASSETS = [
-  './', './index.html', './styles.css?v=1', './app.js?v=1',
+  './', './index.html', './styles.css?v=2', './app.js?v=2',
   './manifest.webmanifest', './favicon.svg', './icon-192.png', './icon-512.png',
   './fonts/plex-ar-400.woff2', './fonts/plex-ar-500.woff2', './fonts/plex-ar-700.woff2'
 ];

@@ -381,16 +381,25 @@
     try { localStorage.setItem(NKEY, JSON.stringify(Array.from(known))); } catch (e) {}
 
     fresh.slice(0, 3).forEach(function (x) {
-      var body = notifPhrase(x.d);
-      try {
-        new Notification(x.it.name, {
-          body: body,
-          tag: 'saleh-' + x.it.id,
-          icon: 'icon-192.png',
-          badge: 'icon-192.png'
-        });
-      } catch (e) {}
+      notify(x.it.name, notifPhrase(x.d), 'saleh-' + x.it.id);
     });
+  }
+
+  function notify(title, body, tag) {
+    var opts = { body: body, tag: tag, icon: 'icon-192.png', badge: 'icon-192.png' };
+    var viaCtor = function () {
+      try { new Notification(title, opts); } catch (e) {}
+    };
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+      navigator.serviceWorker.ready.then(function (reg) {
+        if (reg && reg.showNotification) {
+          try { reg.showNotification(title, opts); return; } catch (e) {}
+        }
+        viaCtor();
+      }).catch(viaCtor);
+    } else {
+      viaCtor();
+    }
   }
 
   function bellUi() {
@@ -429,7 +438,7 @@
   $('bellEnable').addEventListener('click', function () {
     if (!('Notification' in window)) return;
     if (Notification.permission === 'granted') {
-      try { new Notification('صالح', { body: 'التنبيهات شغالة. كده هتشوف تنبيه أول ما منتج يقرّب من تاريخه.', icon: 'icon-192.png' }); } catch (e) {}
+      notify('صالح', 'التنبيهات شغالة. كده هتشوف تنبيه أول ما منتج يقرّب من تاريخه.', 'saleh-test');
       return;
     }
     Notification.requestPermission().then(function () {
